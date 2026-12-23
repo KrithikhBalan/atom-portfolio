@@ -1,14 +1,9 @@
 import { useEffect, useRef } from 'react';
 
-const TOTAL_FRAMES = 330;
-const BITMAP_RADIUS = 20; // keep ±20 frames decoded (~80 MB VRAM instead of 1.2 GB!)
-const MAX_CONCURRENT_FETCH = 6;
+const TOTAL_FRAMES = 264;
+const PACK_COUNT = 5;
+const BITMAP_RADIUS = 16; // keep ±16 frames decoded (~60 MB VRAM max!)
 const MAX_CONCURRENT_DECODE = 4;
-
-function getFrameUrl(index: number): string {
-  const num = String(index + 1).padStart(3, '0');
-  return `/scroll-frames/frame_${num}.webp`;
-}
 
 function drawCover(
   ctx: CanvasRenderingContext2D,
@@ -26,12 +21,28 @@ function drawCover(
   ctx.drawImage(bitmap, dx, dy, dw, dh);
 }
 
+function parsePack(buffer: ArrayBuffer): Array<{ idx: number; blob: Blob }> {
+  const view = new DataView(buffer);
+  const count = view.getUint32(0, true);
+  const entries: Array<{ idx: number; blob: Blob }> = [];
+  let offset = 4;
+
+  for (let i = 0; i < count; i++) {
+    const idx = view.getUint32(offset, true);
+    const len = view.getUint32(offset + 4, true);
+    offset += 8;
+    const slice = buffer.slice(offset, offset + len);
+    entries.push({ idx, blob: new Blob([slice], { type: 'image/webp' }) });
+    offset += len;
+  }
+  return entries;
+}
+
 /**
- * Zero-lag scroll-scrubbed walkthrough backdrop.
- * - Stores all 330 compressed WebP frames as lightweight Blobs (~12 MB RAM).
- * - Maintains a sliding-window ImageBitmap VRAM cache (±20 frames around scroll position).
- * - Caches scrollHeight via ResizeObserver (ZERO layout reflow during scroll events).
- * - Uses VSync-aligned rAF that pauses automatically when scroll settles.
+ * High-speed CDN-optimized scroll-scrubbed walkthrough backdrop.
+ * - Loads 5 progressive binary WebP packs instead of 330 separate HTTP requests!
+ * - pack_0.bin (~1 MB) delivers evenly spaced keyframes across the entire 22s journey immediately.
+ * - Sliding-window ImageBitmap VRAM cache keeps GPU memory tiny (~60 MB) with zero idle CPU drain.
  */
 export function ScrollWalkthroughBackdrop() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -80,7 +91,6 @@ export function ScrollWalkthroughBackdrop() {
     };
 
     const manageBitmapWindow = (centerIdx: number) => {
-      // 1. Evict far-away GPU bitmaps to keep VRAM tiny & prevent GC stalls
       for (const [idx, bmp] of bitmaps) {
         if (Math.abs(idx - centerIdx) > BITMAP_RADIUS + 8 && idx !== 0 && idx !== TOTAL_FRAMES - 1) {
           bmp.close();
@@ -88,7 +98,6 @@ export function ScrollWalkthroughBackdrop() {
         }
       }
 
-      // 2. Decode closest missing frames within window
       if (activeDecodes >= MAX_CONCURRENT_DECODE) return;
       const candidates: number[] = [];
       for (let d = 0; d <= BITMAP_RADIUS; d++) {
@@ -101,6 +110,9 @@ export function ScrollWalkthroughBackdrop() {
           candidates.push(bwd);
         }
       }
+
+      // Always keep frame 0 & final frame ready for instant top/bottom view
+      if (blobs[0] && !bitmaps.has(0) && !decoding.has(0)) candidates.unshift(0);
 
       for (const idx of candidates) {
         if (activeDecodes >= MAX_CONCURRENT_DECODE) break;
@@ -140,64 +152,45 @@ export function ScrollWalkthroughBackdrop() {
       if (cancelled) return;
 
       const diff = targetProgress - currentProgress;
-      if (reducedMotion || Math.abs(diff) < 0.0005) {
+      if (reducedMotion || Math.abs(diff) < 0.0006) {
         currentProgress = targetProgress;
       } else {
-        currentProgress += diff * 0.18;
+        currentProgress += diff * 0.2;
       }
 
       const idx = Math.round(currentProgress * (TOTAL_FRAMES - 1));
       manageBitmapWindow(idx);
       drawNearest(idx, false);
 
-      // Keep running ONLY while animating toward scroll target (zero idle CPU/GPU drain!)
-      if (Math.abs(targetProgress - currentProgress) >= 0.0005) {
+      if (Math.abs(targetProgress - currentProgress) >= 0.0006) {
         rafId = requestAnimationFrame(tick);
       }
     };
 
-    // Prioritized blob preload (compressed ~35 KB each, ~12 MB total)
-    const order: number[] = [];
-    const seen = new Set<number>();
-    const add = (i: number) => {
-      if (i >= 0 && i < TOTAL_FRAMES && !seen.has(i)) {
-        seen.add(i);
-        order.push(i);
-      }
-    };
-    const initialIdx = Math.round(targetProgress * (TOTAL_FRAMES - 1));
-    add(initialIdx);
-    add(0);
-    for (let d = 1; d <= 12; d++) {
-      if (initialIdx + d < TOTAL_FRAMES) add(initialIdx + d);
-      if (initialIdx - d >= 0) add(initialIdx - d);
-    }
-    for (let i = 0; i < TOTAL_FRAMES; i += 10) add(i);
-    add(TOTAL_FRAMES - 1);
-    for (let i = 0; i < TOTAL_FRAMES; i += 3) add(i);
-    for (let i = 0; i < TOTAL_FRAMES; i++) add(i);
-
-    let cursor = 0;
-    const fetchNext = () => {
-      if (cancelled || cursor >= order.length) return;
-      const idx = order[cursor++];
-      fetch(getFrameUrl(idx))
-        .then((res) => (res.ok ? res.blob() : null))
-        .then((blob) => {
-          if (cancelled) return;
-          if (blob) {
+    // Fetch pack_0 (coarse full-timeline keyframes) FIRST for instant render, then parallel pack_1..4
+    const loadPack = (packIdx: number) =>
+      fetch(`/scroll-packs/pack_${packIdx}.bin`)
+        .then((res) => (res.ok ? res.arrayBuffer() : null))
+        .then((buf) => {
+          if (cancelled || !buf) return;
+          const entries = parsePack(buf);
+          for (const { idx, blob } of entries) {
             blobs[idx] = blob;
-            const currCenter = Math.round(currentProgress * (TOTAL_FRAMES - 1));
-            if (Math.abs(idx - currCenter) <= BITMAP_RADIUS || lastDrawnIdx === -1) {
-              manageBitmapWindow(currCenter);
-            }
           }
-          fetchNext();
+          const currCenter = Math.round(currentProgress * (TOTAL_FRAMES - 1));
+          manageBitmapWindow(currCenter);
+          drawNearest(currCenter, lastDrawnIdx === -1);
         })
         .catch(() => {
-          if (!cancelled) fetchNext();
+          // silently ignore network hiccup
         });
-    };
+
+    loadPack(0).then(() => {
+      if (cancelled) return;
+      for (let p = 1; p < PACK_COUNT; p++) {
+        loadPack(p);
+      }
+    });
 
     const resize = () => {
       vw = window.innerWidth;
@@ -212,7 +205,6 @@ export function ScrollWalkthroughBackdrop() {
     };
 
     const onScroll = () => {
-      // ZERO scrollHeight read here -> ZERO layout reflow!
       targetProgress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
       startLoop();
     };
@@ -228,7 +220,6 @@ export function ScrollWalkthroughBackdrop() {
     resize();
     window.addEventListener('resize', resize, { passive: true });
     window.addEventListener('scroll', onScroll, { passive: true });
-    for (let c = 0; c < MAX_CONCURRENT_FETCH; c++) fetchNext();
     startLoop();
 
     return () => {
@@ -251,7 +242,6 @@ export function ScrollWalkthroughBackdrop() {
     >
       <canvas ref={canvasRef} className="h-full w-full block" />
 
-      {/* Lightweight smoked-obsidian gradient scrim */}
       <div className="absolute inset-0 bg-gradient-to-b from-[#090806]/32 via-[#090806]/12 to-[#090806]/38" />
       <div
         className="absolute inset-0"

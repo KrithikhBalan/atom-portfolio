@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
 interface LogoProps {
@@ -8,27 +7,17 @@ interface LogoProps {
 
 /**
  * Reusable brand Logo component for Smart Intelligent Solution.
- * Renders the geometric 3D hexagonal ribbon "S" mark in brushed silver & champagne gold.
- * Automatically uses `/public/logo.png` if present, otherwise renders crisp vector SVG.
+ * Renders the crisp vector 3D hexagonal ribbon "S" mark in brushed silver & champagne gold
+ * (no /logo.png probe so live deployments avoid unnecessary 404 requests).
  */
 export function Logo({ className = '', compact = false }: LogoProps) {
-  const [imgError, setImgError] = useState(false);
-
   return (
     <Link
       to="/"
       className={`group inline-flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C451] rounded-lg ${className}`}
       aria-label="Smart Intelligent Solution Home"
     >
-      {!imgError ? (
-        <img
-          src="/logo.png"
-          alt="Smart Intelligent Solution Logo"
-          className="h-10 w-auto object-contain"
-          onError={() => setImgError(true)}
-        />
-      ) : (
-        <div className="relative flex h-10 w-10 shrink-0 items-center justify-center transition-transform duration-300 group-hover:scale-105">
+      <div className="relative flex h-10 w-10 shrink-0 items-center justify-center transition-transform duration-300 group-hover:scale-105">
           <svg
             viewBox="0 0 64 64"
             fill="none"
@@ -71,7 +60,6 @@ export function Logo({ className = '', compact = false }: LogoProps) {
             />
           </svg>
         </div>
-      )}
 
       {!compact && (
         <div className="flex flex-col leading-[1.06] tracking-[0.07em] font-heading">

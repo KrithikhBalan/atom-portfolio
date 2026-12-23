@@ -11,7 +11,7 @@
   ],
   "headers": [
     {
-      "source": "/scroll-frames/(.*)",
+      "source": "/scroll-packs/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

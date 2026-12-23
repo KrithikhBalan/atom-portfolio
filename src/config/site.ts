@@ -1,0 +1,36 @@
+export const siteConfig = {
+  name: 'Smart Intelligent Solution',
+  shortName: 'SIS',
+  tagline: 'Software Development & Digital Solutions Startup',
+  description:
+    'We design, develop and deliver modern software, web and mobile solutions that help businesses grow in a digital world.',
+  url: 'https://smartintelligentsolution.com',
+  copyright: '© 2026 Smart Intelligent Solution. All rights reserved.',
+  contact: {
+    email: 'contact@smartintelligentsolution.com',
+    emailNote: 'To be updated with live inbox',
+    phone: 'To be updated',
+    address: 'Location details to be updated',
+    hours: 'Monday – Friday, 9:00 AM – 6:00 PM',
+  },
+  formEndpoint: import.meta.env.VITE_FORMSPREE_ENDPOINT || '',
+  socials: [
+    { name: 'LinkedIn', href: 'https://www.linkedin.com', label: 'LinkedIn' },
+    { name: 'Instagram', href: 'https://www.instagram.com', label: 'Instagram' },
+    { name: 'Facebook', href: 'https://www.facebook.com', label: 'Facebook' },
+    { name: 'X', href: 'https://x.com', label: 'X (Twitter)' },
+    { name: 'GitHub', href: 'https://github.com', label: 'GitHub' },
+    { name: 'YouTube', href: 'https://www.youtube.com', label: 'YouTube' },
+  ],
+  navLinks: [
+    { label: 'Home', to: '/' },
+    { label: 'About Us', to: '/about' },
+    { label: 'Services', to: '/services' },
+    { label: 'Industries', to: '/industries' },
+    { label: 'Products', to: '/products' },
+    { label: 'Projects', to: '/projects' },
+    { label: 'Technology', to: '/technology' },
+    { label: 'Insights', to: '/insights' },
+    { label: 'Careers', to: '/careers' },
+  ],
+} as const;

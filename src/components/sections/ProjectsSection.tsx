@@ -38,7 +38,7 @@ export function ProjectsSection() {
               <motion.div
                 key={project.slug}
                 variants={fadeUp}
-                className="rounded-3xl border border-[#F5C451]/22 bg-[#0A0805]/74 p-6 sm:p-8 shadow-glass hover:border-[#F5C451]/55 transition-colors"
+                className="rounded-3xl ios-glass p-6 sm:p-8 hover:border-[#F5C451]/60 transition-colors"
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                   <div className={`lg:col-span-5 ${!isEven ? 'lg:order-2' : ''}`}>

@@ -27,7 +27,7 @@ export function PageHero({
   children,
 }: PageHeroProps) {
   return (
-    <section className="relative overflow-hidden bg-[#0A0805]/68 pt-32 pb-20 sm:pt-36 sm:pb-24 border-b border-[#F5C451]/15">
+    <section className="relative overflow-hidden ios-glass-strong pt-32 pb-20 sm:pt-36 sm:pb-24 border-b">
       {/* Radial ambient glows matching Obsidian & Gold */}
       <div
         aria-hidden="true"

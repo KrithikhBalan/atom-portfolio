@@ -26,7 +26,7 @@ export function Navbar() {
     <header
       className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 ${
         scrolled
-          ? 'bg-[#0A0805]/80 border-b border-[#F5C451]/20 shadow-[0_10px_35px_rgba(6,5,3,0.6)] py-3'
+          ? 'ios-glass-strong border-b py-3'
           : 'bg-transparent py-5'
       }`}
     >
@@ -92,7 +92,7 @@ export function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25 }}
-            className="lg:hidden overflow-hidden bg-[#0A0805]/86 border-b border-[#F5C451]/20"
+            className="lg:hidden overflow-hidden ios-glass-strong border-b"
           >
             <nav aria-label="Mobile navigation" className="mx-auto max-w-7xl px-4 py-6 space-y-1">
               {siteConfig.navLinks.map((link) => (

@@ -67,7 +67,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative border-t border-[#F5C451]/20 bg-[#090705]/86 pt-16 pb-10">
+    <footer className="relative border-t ios-glass-strong pt-16 pb-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand & Newsletter */}

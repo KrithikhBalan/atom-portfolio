@@ -72,7 +72,7 @@ export function ServicesSection() {
           className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
         >
           {/* Left: Clean editorial rows */}
-          <div className="lg:col-span-7 divide-y divide-white/10 rounded-3xl border border-[#F5C451]/22 bg-[#0A0805]/74 overflow-hidden shadow-glass">
+          <div className="lg:col-span-7 divide-y divide-white/10 rounded-3xl ios-glass overflow-hidden">
             {servicesData.map((service, idx) => {
               const Icon = serviceIconMap[service.iconName];
               const isActive = idx === activeIndex;
@@ -133,7 +133,7 @@ export function ServicesSection() {
 
           {/* Right: Sticky Spotlight Panel */}
           <div className="lg:col-span-5 lg:sticky lg:top-28">
-            <div className="rounded-3xl border border-[#F5C451]/30 bg-[#0A0805]/76 p-7 sm:p-8 shadow-glass space-y-6">
+            <div className="rounded-3xl ios-glass border-[#F5C451]/35 p-7 sm:p-8 space-y-6">
               <div className="flex items-center justify-between">
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#F5C451]/25 to-[#D99B26]/15 border border-[#F5C451]/45 text-[#FDE68A]">
                   <ActiveIcon className="h-6 w-6" />

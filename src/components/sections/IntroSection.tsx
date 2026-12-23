@@ -14,7 +14,7 @@ export function IntroSection() {
             initial="hidden"
             whileInView="visible"
             viewport={defaultViewport}
-            className="lg:col-span-6 space-y-6 rounded-3xl border border-[#F5C451]/22 bg-[#0A0805]/74 p-8 sm:p-10 shadow-glass"
+            className="lg:col-span-6 space-y-6 rounded-3xl ios-glass p-8 sm:p-10"
           >
             <div className="inline-flex items-center gap-3">
               <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-[#F5C451]">
@@ -49,7 +49,7 @@ export function IntroSection() {
             viewport={defaultViewport}
             className="lg:col-span-6 space-y-5"
           >
-            <div className="rounded-3xl border border-[#F5C451]/22 border-l-4 border-l-[#F5C451] bg-[#0A0805]/74 p-7 shadow-glass transition-transform duration-300 hover:-translate-y-1">
+            <div className="rounded-3xl ios-glass border-l-4 border-l-[#F5C451] p-7 transition-transform duration-300 hover:-translate-y-1">
               <div className="flex items-start gap-4">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#D99B26]/20 border border-[#F5C451]/40 text-[#FDE68A]">
                   <Compass className="h-5 w-5" />
@@ -67,7 +67,7 @@ export function IntroSection() {
               </div>
             </div>
 
-            <div className="rounded-3xl border border-[#F5C451]/22 border-l-4 border-l-[#FDE68A] bg-[#0A0805]/74 p-7 shadow-glass transition-transform duration-300 hover:-translate-y-1">
+            <div className="rounded-3xl ios-glass border-l-4 border-l-[#FDE68A] p-7 transition-transform duration-300 hover:-translate-y-1">
               <div className="flex items-start gap-4">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#F5C451]/20 border border-[#FDE68A]/40 text-[#FDE68A]">
                   <Eye className="h-5 w-5" />

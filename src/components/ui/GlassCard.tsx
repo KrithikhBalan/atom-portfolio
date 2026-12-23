@@ -19,9 +19,9 @@ export function GlassCard({
       onClick={onClick}
       whileHover={hoverGlow ? { y: -5 } : undefined}
       transition={{ duration: 0.25, ease: 'easeOut' }}
-      className={`relative rounded-2xl bg-[#0A0805]/76 border border-[#F5C451]/20 p-6 shadow-glass transition-all duration-300 ${
+      className={`relative rounded-2xl ios-glass p-6 transition-all duration-300 ${
         hoverGlow
-          ? 'hover:border-[#F5C451]/60 hover:bg-[#120E09]/68 hover:shadow-[0_14px_42px_rgba(217,155,38,0.24)]'
+          ? 'hover:border-[#F5C451]/60 hover:shadow-[0_16px_44px_rgba(217,155,38,0.24)]'
           : ''
       } ${className}`}
     >

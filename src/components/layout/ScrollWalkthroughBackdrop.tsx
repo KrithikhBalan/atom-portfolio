@@ -242,12 +242,13 @@ export function ScrollWalkthroughBackdrop() {
     >
       <canvas ref={canvasRef} className="h-full w-full block" />
 
-      <div className="absolute inset-0 bg-gradient-to-b from-[#090806]/32 via-[#090806]/12 to-[#090806]/38" />
+      {/* Balanced dark tint scrim so bright sunlight windows never wash out white/gold typography */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#080604]/40 via-[#080604]/24 to-[#080604]/48" />
       <div
         className="absolute inset-0"
         style={{
           background:
-            'radial-gradient(circle at 55% 48%, rgba(11, 9, 7, 0.04) 0%, rgba(8, 7, 5, 0.34) 100%)',
+            'radial-gradient(circle at 55% 48%, rgba(8, 6, 4, 0.12) 0%, rgba(6, 5, 3, 0.44) 100%)',
         }}
       />
     </div>

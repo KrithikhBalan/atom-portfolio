@@ -42,7 +42,7 @@ export function TechnologySection() {
           variants={fadeUp}
           initial="hidden"
           animate="visible"
-          className="mt-8 rounded-3xl border border-[#F5C451]/20 bg-[#0A0805]/80 p-6 sm:p-8 shadow-glass"
+          className="mt-8 rounded-3xl ios-glass p-6 sm:p-8"
         >
           <p className="text-center text-sm text-silver-300 max-w-2xl mx-auto mb-7">
             {activeCategory.description}
@@ -77,7 +77,7 @@ export function TechnologySection() {
           <p className="text-center text-[11px] font-semibold uppercase tracking-[0.22em] text-silver-400 mb-5">
             CORE TECHNOLOGIES WE ENGINEER WITH
           </p>
-          <div className="rounded-3xl border border-[#F5C451]/20 bg-[#0A0805]/80 py-5 shadow-glass">
+          <div className="rounded-3xl ios-glass py-5">
             <Marquee>
               {marqueeTechnologies.map((tech) => (
                 <div

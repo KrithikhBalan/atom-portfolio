@@ -81,7 +81,7 @@ export function TechnologyPage() {
             variants={fadeUp}
             initial="hidden"
             animate="visible"
-            className="mt-8 rounded-3xl border border-[#F5C451]/22 bg-[#0A0805]/74 p-6 sm:p-8 shadow-glass"
+            className="mt-8 rounded-3xl ios-glass p-6 sm:p-8"
           >
             <p className="text-center text-sm sm:text-base text-silver-300 max-w-2xl mx-auto mb-8">
               {current.description}
@@ -104,7 +104,7 @@ export function TechnologyPage() {
             </div>
           </motion.div>
 
-          <div className="mt-14 rounded-3xl border border-[#F5C451]/22 bg-[#0A0805]/74 py-5 shadow-glass">
+          <div className="mt-14 rounded-3xl ios-glass py-5">
             <Marquee>
               {marqueeTechnologies.map((tech) => (
                 <div

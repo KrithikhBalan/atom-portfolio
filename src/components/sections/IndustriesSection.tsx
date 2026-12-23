@@ -62,7 +62,7 @@ export function IndustriesSection() {
               <motion.div key={industry.id} variants={fadeUp}>
                 <Link
                   to="/industries"
-                  className="group flex items-center gap-3 rounded-2xl border border-[#F5C451]/20 bg-[#0A0805]/74 px-4 py-4 shadow-glass hover:border-[#F5C451]/60 hover:bg-[#120E09]/68 transition-all"
+                  className="group flex items-center gap-3 rounded-2xl ios-glass px-4 py-4 hover:border-[#F5C451]/60 transition-all"
                 >
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#D99B26]/15 border border-[#F5C451]/35 text-[#F5C451] group-hover:scale-105 transition-transform">
                     <Icon className="h-5 w-5" />

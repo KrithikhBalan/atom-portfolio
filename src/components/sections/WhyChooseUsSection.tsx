@@ -65,7 +65,7 @@ export function WhyChooseUsSection() {
           initial="hidden"
           whileInView="visible"
           viewport={defaultViewport}
-          className="mt-14 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6 rounded-3xl border border-[#F5C451]/22 bg-[#0A0805]/74 p-6 sm:p-10 shadow-glass"
+          className="mt-14 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6 rounded-3xl ios-glass p-6 sm:p-10"
         >
           {valuePoints.map((point, idx) => {
             const Icon = point.icon;

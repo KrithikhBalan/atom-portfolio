@@ -12,7 +12,7 @@ export function JoinTeamSection() {
           initial="hidden"
           whileInView="visible"
           viewport={defaultViewport}
-          className="relative overflow-hidden rounded-3xl border border-[#F5C451]/22 bg-[#0A0805]/80 p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 shadow-glass"
+          className="relative overflow-hidden rounded-3xl ios-glass p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6"
         >
           <div className="flex items-start gap-4 max-w-2xl">
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#D99B26]/20 border border-[#F5C451]/40 text-[#F5C451]">

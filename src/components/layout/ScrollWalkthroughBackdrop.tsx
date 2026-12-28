@@ -210,14 +210,15 @@ export function HeroWalkthroughBackdrop() {
       style={{ contain: 'strict', transform: 'translateZ(0)' }}
     >
       <canvas ref={canvasRef} className="h-full w-full block" />
+      {/* Light natural scrim — keeps the golden entrance bright, lush & crisp like the approved screenshot */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            'linear-gradient(95deg, rgba(11,10,8,0.88) 0%, rgba(11,10,8,0.68) 48%, rgba(11,10,8,0.34) 100%)',
+            'linear-gradient(95deg, rgba(11,9,7,0.42) 0%, rgba(11,9,7,0.18) 52%, rgba(11,9,7,0.08) 100%)',
         }}
       />
-      <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#0B0A08]/85 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#090806]/36 via-transparent to-[#090806]/34" />
     </div>
   );
 }

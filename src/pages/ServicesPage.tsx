@@ -69,14 +69,14 @@ export function ServicesPage() {
                     <GlassCard className="h-full flex flex-col justify-between p-6">
                       <div>
                         <div className="mb-5 flex items-center justify-between">
-                          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#F5C451]/22 to-[#D99B26]/12 border border-bronze-200 text-[#8C6310]">
+                          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#3B82F6]/22 to-[#D99B26]/12 border border-bronze-200 text-[#1D4ED8]">
                             <Icon className="h-6 w-6" />
                           </div>
                           <span className="text-[11px] font-medium uppercase tracking-wider text-ink-500">
                             {service.category}
                           </span>
                         </div>
-                        <h2 className="font-heading text-xl font-semibold text-ink-900 group-hover:text-[#8C6310] transition-colors">
+                        <h2 className="font-heading text-xl font-semibold text-ink-900 group-hover:text-[#1D4ED8] transition-colors">
                           {service.title}
                         </h2>
                         <p className="mt-2.5 text-sm text-ink-600 leading-relaxed">
@@ -88,7 +88,7 @@ export function ServicesPage() {
                         <span className="text-ink-500">
                           {service.deliverables.length} Key Deliverables
                         </span>
-                        <span className="inline-flex items-center gap-1 font-semibold text-[#8C6310]">
+                        <span className="inline-flex items-center gap-1 font-semibold text-[#1D4ED8]">
                           View Details <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
                         </span>
                       </div>

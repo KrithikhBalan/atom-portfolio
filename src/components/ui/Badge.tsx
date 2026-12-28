@@ -9,9 +9,9 @@ interface BadgeProps {
 }
 
 const variantClasses: Record<BadgeVariant, string> = {
-  blue: 'bg-bronze-50 text-[#7A540B] border-bronze-200',
+  blue: 'bg-bronze-50 text-[#1E40AF] border-bronze-200',
   cyan: 'bg-alabaster-200 text-ink-700 border-alabaster-300',
-  sample: 'bg-[#FFF8E6] text-[#8C6310] border-[#E7CE8A]',
+  sample: 'bg-[#EFF6FF] text-[#1D4ED8] border-[#BFDBFE]',
   neutral: 'bg-alabaster-100 text-ink-600 border-alabaster-300',
 };
 

@@ -58,7 +58,7 @@ export function InsightsPage() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search articles..."
               aria-label="Search insight articles"
-              className="w-full rounded-full bg-white border border-alabaster-300 pl-11 pr-4 py-2.5 text-sm text-ink-900 placeholder:text-ink-500 focus:outline-none focus:border-[#8C6310]"
+              className="w-full rounded-full bg-white border border-alabaster-300 pl-11 pr-4 py-2.5 text-sm text-ink-900 placeholder:text-ink-500 focus:outline-none focus:border-[#1D4ED8]"
             />
           </div>
 
@@ -93,7 +93,7 @@ export function InsightsPage() {
                             <Clock className="h-3.5 w-3.5" /> {article.readTime}
                           </span>
                         </div>
-                        <h2 className="font-heading text-xl sm:text-2xl font-semibold text-ink-900 group-hover:text-[#8C6310] transition-colors">
+                        <h2 className="font-heading text-xl sm:text-2xl font-semibold text-ink-900 group-hover:text-[#1D4ED8] transition-colors">
                           {article.title}
                         </h2>
                         <p className="mt-3 text-sm text-ink-600 leading-relaxed">
@@ -105,7 +105,7 @@ export function InsightsPage() {
                         <span className="inline-flex items-center gap-1.5 text-ink-500">
                           <Calendar className="h-3.5 w-3.5" /> {article.publishedDate}
                         </span>
-                        <span className="inline-flex items-center gap-1.5 font-semibold text-[#8C6310]">
+                        <span className="inline-flex items-center gap-1.5 font-semibold text-[#1D4ED8]">
                           Read Article <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
                         </span>
                       </div>

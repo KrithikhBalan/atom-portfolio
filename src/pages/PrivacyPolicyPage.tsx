@@ -50,7 +50,7 @@ export function PrivacyPolicyPage() {
               <p>
                 You may request deletion or correction of your contact details at any time by
                 emailing{' '}
-                <a href="mailto:contact@atomaitech.com" className="text-[#8C6310] underline">
+                <a href="mailto:contact@atomaitech.com" className="text-[#1D4ED8] underline">
                   contact@atomaitech.com
                 </a>
                 .

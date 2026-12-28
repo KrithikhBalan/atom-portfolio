@@ -5,18 +5,18 @@
 @layer base {
   :root {
     --surface-white: #ffffff;
-    --surface-alabaster: #f7f5f0;
-    --surface-obsidian: #11100d;
-    --ink-primary: #141311;
-    --ink-secondary: #4a4741;
-    --border-hairline: #e5dfd3;
-    --bronze-accent: #8c6310;
-    --gold-highlight: #d9a438;
+    --surface-slate: #f4f6f9;
+    --surface-navy: #0f172a;
+    --ink-primary: #0f172a;
+    --ink-secondary: #475569;
+    --border-hairline: #dde4ec;
+    --accent-blue: #1d4ed8;
+    --accent-sky: #38bdf8;
   }
 
   html {
     background-color: #ffffff;
-    color: #141311;
+    color: #0f172a;
     font-family: 'Inter', system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -25,7 +25,7 @@
   body {
     overflow-x: hidden;
     background-color: #ffffff;
-    color: #141311;
+    color: #0f172a;
   }
 
   h1,
@@ -35,37 +35,37 @@
   h5,
   h6 {
     font-family: 'Poppins', 'Inter', system-ui, sans-serif;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.018em;
   }
 
   ::-webkit-scrollbar {
     width: 9px;
   }
   ::-webkit-scrollbar-track {
-    background: #f3f0e9;
+    background: #f1f5f9;
   }
   ::-webkit-scrollbar-thumb {
-    background: #cbc3b4;
+    background: #cbd5e1;
     border-radius: 9999px;
-    border: 2px solid #f3f0e9;
+    border: 2px solid #f1f5f9;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #8c6310;
+    background: #1d4ed8;
   }
 }
 
 @layer utilities {
-  /* High-contrast bronze accent gradient for white / light corporate sections */
+  /* Corporate Royal Blue gradient for light white/cool-gray surfaces */
   .text-gradient-blue {
-    background: linear-gradient(95deg, #8c6310 0%, #b5841f 65%, #7a540b 100%);
+    background: linear-gradient(95deg, #1e40af 0%, #2563eb 65%, #0284c7 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 
-  /* Luminous champagne gold gradient for dark Hero / PageHero / Footer / CTA */
+  /* Crisp sky-blue gradient for dark Navy Hero / PageHero / CTA */
   .text-gradient-gold {
-    background: linear-gradient(95deg, #f8e4b2 0%, #e4b550 50%, #c99224 100%);
+    background: linear-gradient(95deg, #93c5fd 0%, #60a5fa 50%, #38bdf8 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -74,8 +74,8 @@
   /* Clean executive light card */
   .card-corporate {
     background-color: #ffffff;
-    border: 1px solid #e5dfd3;
-    box-shadow: 0 1px 2px rgba(20, 19, 17, 0.04), 0 8px 24px rgba(20, 19, 17, 0.04);
+    border: 1px solid #dde4ec;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.04);
   }
 
   .card-corporate-hover {
@@ -83,30 +83,22 @@
   }
 
   .card-corporate-hover:hover {
-    border-color: #c7a04a;
-    box-shadow: 0 4px 12px rgba(20, 19, 17, 0.05), 0 18px 36px rgba(20, 19, 17, 0.08);
+    border-color: #93c5fd;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06), 0 18px 36px rgba(29, 78, 216, 0.08);
     transform: translateY(-2px);
-  }
-
-  /* Dark obsidian surfaces (kept for Hero, PageHero, CTA, Footer) */
-  .surface-obsidian-glass {
-    background: rgba(17, 16, 13, 0.86);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
   }
 
   .bg-grid-subtle {
     background-image:
-      linear-gradient(to right, rgba(20, 19, 17, 0.04) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(20, 19, 17, 0.04) 1px, transparent 1px);
+      linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
     background-size: 48px 48px;
   }
 
   .bg-grid-dark {
     background-image:
-      linear-gradient(to right, rgba(217, 164, 56, 0.06) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(217, 164, 56, 0.06) 1px, transparent 1px);
+      linear-gradient(to right, rgba(96, 165, 250, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(96, 165, 250, 0.08) 1px, transparent 1px);
     background-size: 48px 48px;
   }
 }
@@ -118,6 +110,20 @@
   100% {
     transform: translateX(-50%);
   }
+}
+
+@keyframes subtleZoom {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.06);
+  }
+}
+
+.animate-ken-burns {
+  animation: subtleZoom 16s ease-in-out infinite alternate;
+  will-change: transform;
 }
 
 .animate-marquee {
@@ -137,7 +143,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
-  .animate-marquee-slow {
+  .animate-marquee-slow,
+  .animate-ken-burns {
     animation: none !important;
   }
 }

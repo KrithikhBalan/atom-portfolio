@@ -85,7 +85,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={s.label}
-                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-[#C4BDB0] hover:border-[#D9A438] hover:text-[#F0C665] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D9A438]"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-[#C4BDB0] hover:border-[#2563EB] hover:text-[#60A5FA] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
                 >
                   <SocialIcon name={s.name} />
                 </a>
@@ -93,11 +93,11 @@ export function Footer() {
             </div>
 
             <div className="pt-2">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E6BF67] mb-2">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#93C5FD] mb-2">
                 Updates &amp; Insights
               </p>
               {subscribed ? (
-                <div className="flex items-center gap-2 rounded-lg border border-[#D9A438]/40 bg-[#D9A438]/10 px-3.5 py-2.5 text-xs text-[#F7E3B0]">
+                <div className="flex items-center gap-2 rounded-lg border border-[#2563EB]/40 bg-[#2563EB]/10 px-3.5 py-2.5 text-xs text-[#BFDBFE]">
                   <CheckCircle2 className="h-4 w-4 shrink-0" />
                   <span>Thank you! You are subscribed for company updates.</span>
                 </div>
@@ -113,12 +113,12 @@ export function Footer() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="Work email address"
-                      className="w-full rounded-lg bg-white/[0.06] border border-white/15 px-3.5 py-2 text-xs text-white placeholder:text-[#9A9387] focus:outline-none focus:border-[#D9A438]"
+                      className="w-full rounded-lg bg-white/[0.06] border border-white/15 px-3.5 py-2 text-xs text-white placeholder:text-[#9A9387] focus:outline-none focus:border-[#2563EB]"
                     />
                     <button
                       type="submit"
                       aria-label="Subscribe to newsletter"
-                      className="inline-flex shrink-0 items-center justify-center rounded-lg bg-[#D9A438] px-4 py-2 text-xs font-semibold text-obsidian-950 hover:bg-[#F0C665] transition-colors"
+                      className="inline-flex shrink-0 items-center justify-center rounded-lg bg-[#2563EB] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1D4ED8] transition-colors"
                     >
                       <Send className="h-3.5 w-3.5" />
                     </button>
@@ -137,13 +137,13 @@ export function Footer() {
             <ul className="space-y-2.5 text-sm text-[#C4BDB0]">
               {siteConfig.navLinks.map((link) => (
                 <li key={link.to}>
-                  <Link to={link.to} className="hover:text-[#F0C665] transition-colors">
+                  <Link to={link.to} className="hover:text-[#60A5FA] transition-colors">
                     {link.label}
                   </Link>
                 </li>
               ))}
               <li>
-                <Link to="/contact" className="hover:text-[#F0C665] transition-colors">
+                <Link to="/contact" className="hover:text-[#60A5FA] transition-colors">
                   Contact Us
                 </Link>
               </li>
@@ -160,14 +160,14 @@ export function Footer() {
                 <li key={service.slug}>
                   <Link
                     to={`/services/${service.slug}`}
-                    className="hover:text-[#F0C665] transition-colors"
+                    className="hover:text-[#60A5FA] transition-colors"
                   >
                     {service.title}
                   </Link>
                 </li>
               ))}
               <li>
-                <Link to="/services" className="text-[#E6BF67] font-medium hover:underline">
+                <Link to="/services" className="text-[#93C5FD] font-medium hover:underline">
                   View all 11 services →
                 </Link>
               </li>
@@ -183,7 +183,7 @@ export function Footer() {
               <ul className="grid grid-cols-2 gap-x-3 gap-y-2 text-sm text-[#C4BDB0]">
                 {industriesData.slice(0, 6).map((ind) => (
                   <li key={ind.id}>
-                    <Link to="/industries" className="hover:text-[#F0C665] transition-colors">
+                    <Link to="/industries" className="hover:text-[#60A5FA] transition-colors">
                       {ind.name}
                     </Link>
                   </li>
@@ -197,7 +197,7 @@ export function Footer() {
               </h3>
               <ul className="space-y-2.5 text-xs sm:text-sm text-[#C4BDB0]">
                 <li className="flex items-start gap-2.5">
-                  <Mail className="h-4 w-4 text-[#E6BF67] shrink-0 mt-0.5" />
+                  <Mail className="h-4 w-4 text-[#93C5FD] shrink-0 mt-0.5" />
                   <a
                     href={`mailto:${siteConfig.contact.email}`}
                     className="hover:text-white transition-colors break-all"
@@ -206,11 +206,11 @@ export function Footer() {
                   </a>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <Phone className="h-4 w-4 text-[#E6BF67] shrink-0 mt-0.5" />
+                  <Phone className="h-4 w-4 text-[#93C5FD] shrink-0 mt-0.5" />
                   <span>{siteConfig.contact.phone}</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <MapPin className="h-4 w-4 text-[#E6BF67] shrink-0 mt-0.5" />
+                  <MapPin className="h-4 w-4 text-[#93C5FD] shrink-0 mt-0.5" />
                   <span>{siteConfig.contact.address}</span>
                 </li>
               </ul>

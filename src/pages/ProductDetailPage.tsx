@@ -85,7 +85,7 @@ export function ProductDetailPage() {
               <ul className="space-y-3">
                 {product.keyFeatures.map((feat) => (
                   <li key={feat} className="flex items-start gap-3 text-sm text-ink-700">
-                    <CheckCircle2 className="h-4 w-4 text-[#8C6310] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="h-4 w-4 text-[#1D4ED8] shrink-0 mt-0.5" />
                     <span>{feat}</span>
                   </li>
                 ))}

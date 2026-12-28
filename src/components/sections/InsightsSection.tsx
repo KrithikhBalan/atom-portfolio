@@ -44,7 +44,7 @@ export function InsightsSection() {
                       </span>
                     </div>
 
-                    <h3 className="font-heading text-lg font-semibold text-ink-900 group-hover:text-[#8C6310] transition-colors leading-snug">
+                    <h3 className="font-heading text-lg font-semibold text-ink-900 group-hover:text-[#1D4ED8] transition-colors leading-snug">
                       {article.title}
                     </h3>
 
@@ -57,7 +57,7 @@ export function InsightsSection() {
                     <span className="inline-flex items-center gap-1.5 text-ink-500">
                       <Calendar className="h-3.5 w-3.5" /> {article.publishedDate}
                     </span>
-                    <span className="inline-flex items-center gap-1 font-semibold text-[#8C6310]">
+                    <span className="inline-flex items-center gap-1 font-semibold text-[#1D4ED8]">
                       Read Article <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
                     </span>
                   </div>

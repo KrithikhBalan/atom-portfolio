@@ -92,7 +92,7 @@ export function TechnologyPage() {
                   key={item.name}
                   className="flex items-center gap-4 rounded-2xl border border-alabaster-300 bg-alabaster-100 p-4"
                 >
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-bronze-50 border border-bronze-200 text-[#8C6310]">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-bronze-50 border border-bronze-200 text-[#1D4ED8]">
                     <Cpu className="h-4 w-4" />
                   </div>
                   <div>
@@ -111,7 +111,7 @@ export function TechnologyPage() {
                   key={tech}
                   className="flex items-center gap-2.5 rounded-full border border-alabaster-300 bg-white px-5 py-2.5 shadow-sm hover:border-bronze-200 hover:bg-bronze-50 transition-colors"
                 >
-                  <span className="h-2 w-2 rounded-full bg-gradient-to-r from-[#FDE68A] to-[#D99B26]" />
+                  <span className="h-2 w-2 rounded-full bg-gradient-to-r from-[#93C5FD] to-[#D99B26]" />
                   <span className="font-heading text-sm font-medium text-ink-900 whitespace-nowrap">
                     {tech}
                   </span>
@@ -144,7 +144,7 @@ export function TechnologyPage() {
                 <motion.div key={prac.title} variants={fadeUp}>
                   <GlassCard className="h-full p-7">
                     <div className="flex items-start gap-4">
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-bronze-50 border border-bronze-200 text-[#8C6310]">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-bronze-50 border border-bronze-200 text-[#1D4ED8]">
                         <Icon className="h-6 w-6" />
                       </div>
                       <div>

@@ -18,15 +18,15 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    'bg-obsidian-900 text-white hover:bg-[#8C6310] border border-obsidian-900 hover:border-[#8C6310] shadow-card',
+    'bg-obsidian-900 text-white hover:bg-[#1D4ED8] border border-obsidian-900 hover:border-[#1D4ED8] shadow-card',
   gold:
-    'bg-[#D9A438] text-obsidian-950 font-semibold hover:bg-[#F0C665] border border-[#E6BF67]/40 shadow-[0_6px_22px_rgba(217,164,56,0.3)]',
+    'bg-[#2563EB] text-white font-semibold hover:bg-[#1D4ED8] border border-[#60A5FA]/30 shadow-[0_6px_22px_rgba(37,99,235,0.35)]',
   white:
     'bg-white text-obsidian-950 hover:bg-alabaster-100 shadow-card font-semibold border border-white',
   secondary:
-    'bg-white text-ink-900 border border-alabaster-300 hover:border-[#B5841F] hover:text-[#8C6310] hover:bg-bronze-50/60',
+    'bg-white text-ink-900 border border-alabaster-300 hover:border-[#2563EB] hover:text-[#1D4ED8] hover:bg-bronze-50/60',
   heroOutline:
-    'bg-white/10 text-white border border-white/30 hover:border-[#E6BF67] hover:bg-white/15',
+    'bg-white/10 text-white border border-white/30 hover:border-[#93C5FD] hover:bg-white/15',
   ghost:
     'bg-transparent text-ink-700 hover:text-ink-950 hover:bg-alabaster-100',
 };
@@ -51,7 +51,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
   },
   ref
 ) {
-  const baseClasses = `inline-flex items-center justify-center gap-2 rounded-full font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B5841F] focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none ${variantClasses[variant]} ${sizeClasses[size]} ${className}`;
+  const baseClasses = `inline-flex items-center justify-center gap-2 rounded-full font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none ${variantClasses[variant]} ${sizeClasses[size]} ${className}`;
 
   const content = (
     <>

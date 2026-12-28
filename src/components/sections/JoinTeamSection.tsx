@@ -15,11 +15,11 @@ export function JoinTeamSection() {
           className="rounded-2xl card-corporate p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6"
         >
           <div className="flex items-start gap-4 max-w-2xl">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-bronze-50 border border-bronze-200 text-[#8C6310]">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-bronze-50 border border-bronze-200 text-[#1D4ED8]">
               <Users className="h-6 w-6" />
             </div>
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#8C6310] mb-1">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#1D4ED8] mb-1">
                 JOIN OUR TEAM
               </p>
               <h2 className="font-heading text-2xl sm:text-3xl font-bold text-ink-900">

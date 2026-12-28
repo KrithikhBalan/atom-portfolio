@@ -24,10 +24,10 @@ export function IntroSection() {
             className="lg:col-span-6 space-y-6"
           >
             <div className="inline-flex items-center gap-3">
-              <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#8C6310]">
+              <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#1D4ED8]">
                 ABOUT ATOM AI TECH
               </span>
-              <span className="h-px w-8 bg-gradient-to-r from-[#B5841F] to-transparent" />
+              <span className="h-px w-8 bg-gradient-to-r from-[#2563EB] to-transparent" />
             </div>
 
             <h2 className="font-heading text-3xl sm:text-4xl lg:text-[2.6rem] font-bold text-ink-900 leading-[1.15]">
@@ -48,7 +48,7 @@ export function IntroSection() {
                 'Security-conscious architecture built to scale smoothly as you grow',
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
-                  <CheckCircle2 className="h-4 w-4 text-[#8C6310] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="h-4 w-4 text-[#1D4ED8] shrink-0 mt-0.5" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -69,13 +69,13 @@ export function IntroSection() {
             viewport={defaultViewport}
             className="lg:col-span-6 space-y-5"
           >
-            <div className="rounded-2xl card-corporate border-l-4 border-l-[#B5841F] p-7">
+            <div className="rounded-2xl card-corporate border-l-4 border-l-[#2563EB] p-7">
               <div className="flex items-start gap-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-bronze-50 border border-bronze-200 text-[#8C6310]">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-bronze-50 border border-bronze-200 text-[#1D4ED8]">
                   <Compass className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8C6310]">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#1D4ED8]">
                     OUR MISSION
                   </p>
                   <h3 className="mt-1 font-heading text-lg font-semibold text-ink-900">
@@ -121,7 +121,7 @@ export function IntroSection() {
         >
           {processSteps.map((step) => (
             <div key={step.num} className="space-y-2">
-              <span className="font-heading text-xs font-bold tracking-wider text-[#8C6310]">
+              <span className="font-heading text-xs font-bold tracking-wider text-[#1D4ED8]">
                 STEP {step.num}
               </span>
               <h3 className="font-heading text-base font-semibold text-ink-900">{step.title}</h3>

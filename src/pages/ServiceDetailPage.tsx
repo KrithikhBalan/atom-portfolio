@@ -73,7 +73,7 @@ export function ServiceDetailPage() {
             >
               <GlassCard hoverGlow={false} className="p-7 h-full">
                 <div className="flex items-center gap-3 mb-5">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-bronze-50 border border-bronze-200 text-[#8C6310]">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-bronze-50 border border-bronze-200 text-[#1D4ED8]">
                     <Icon className="h-5 w-5" />
                   </div>
                   <h2 className="font-heading text-2xl font-bold text-ink-900">Key Deliverables</h2>
@@ -81,7 +81,7 @@ export function ServiceDetailPage() {
                 <ul className="space-y-3.5">
                   {service.deliverables.map((item) => (
                     <li key={item} className="flex items-start gap-3 text-sm sm:text-base text-ink-700">
-                      <CheckCircle2 className="h-5 w-5 text-[#8C6310] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="h-5 w-5 text-[#1D4ED8] shrink-0 mt-0.5" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -129,7 +129,7 @@ export function ServiceDetailPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {service.process.map((p, idx) => (
                 <GlassCard key={p.step} className="p-6">
-                  <span className="font-heading text-xs font-bold uppercase tracking-widest text-[#8C6310]">
+                  <span className="font-heading text-xs font-bold uppercase tracking-widest text-[#1D4ED8]">
                     Step 0{idx + 1}
                   </span>
                   <h3 className="mt-2 font-heading text-lg font-semibold text-ink-900">{p.step}</h3>
@@ -154,7 +154,7 @@ export function ServiceDetailPage() {
               {related.map((r) => (
                 <Link key={r.slug} to={`/services/${r.slug}`} className="group block">
                   <GlassCard className="p-5 h-full">
-                    <h3 className="font-heading text-base font-semibold text-ink-900 group-hover:text-[#8C6310] transition-colors">
+                    <h3 className="font-heading text-base font-semibold text-ink-900 group-hover:text-[#1D4ED8] transition-colors">
                       {r.title}
                     </h3>
                     <p className="mt-2 text-xs text-ink-600 line-clamp-2">{r.shortDescription}</p>

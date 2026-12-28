@@ -88,7 +88,7 @@ export function CareersPage() {
             {careerBenefits.map((b) => (
               <motion.div key={b.title} variants={fadeUp}>
                 <GlassCard className="h-full p-6">
-                  <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-bronze-50 border border-bronze-200 text-[#8C6310]">
+                  <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-bronze-50 border border-bronze-200 text-[#1D4ED8]">
                     <Sparkles className="h-5 w-5" />
                   </div>
                   <h3 className="font-heading text-base font-semibold text-ink-900">{b.title}</h3>
@@ -169,14 +169,14 @@ export function CareersPage() {
       >
         {submitted ? (
           <div className="py-8 text-center space-y-4">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-bronze-50 border border-bronze-200 text-[#8C6310]">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-bronze-50 border border-bronze-200 text-[#1D4ED8]">
               <CheckCircle2 className="h-7 w-7" />
             </div>
             <h4 className="font-heading text-xl font-bold text-ink-900">Application Recorded</h4>
             <p className="text-sm text-ink-600 max-w-md mx-auto">
               Thank you for your interest in ATOM AI TECH! You can also email your CV
               or portfolio directly to{' '}
-              <a href={`mailto:${siteConfig.contact.email}`} className="text-[#8C6310] underline">
+              <a href={`mailto:${siteConfig.contact.email}`} className="text-[#1D4ED8] underline">
                 {siteConfig.contact.email}
               </a>
               .
@@ -188,7 +188,7 @@ export function CareersPage() {
         ) : (
           <form onSubmit={handleApplySubmit} className="space-y-4" noValidate>
             <div className="flex items-center gap-2 rounded-xl bg-alabaster-100 border border-alabaster-300 px-4 py-2.5 text-xs text-ink-600">
-              <Briefcase className="h-4 w-4 text-[#8C6310]" />
+              <Briefcase className="h-4 w-4 text-[#1D4ED8]" />
               <span>
                 Role: <strong className="text-ink-900">{selectedRole?.title}</strong> ({selectedRole?.location})
               </span>

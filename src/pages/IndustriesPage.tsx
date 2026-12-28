@@ -65,7 +65,7 @@ export function IndustriesPage() {
                   <GlassCard className="h-full p-6 flex flex-col justify-between">
                     <div>
                       <div className="flex items-center justify-between mb-4">
-                        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-bronze-50 border border-bronze-200 text-[#8C6310]">
+                        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-bronze-50 border border-bronze-200 text-[#1D4ED8]">
                           <Icon className="h-6 w-6" />
                         </div>
                         <Badge variant="neutral">{ind.sectorGroup}</Badge>
@@ -78,7 +78,7 @@ export function IndustriesPage() {
                     <ul className="mt-5 pt-4 border-t border-alabaster-300 space-y-2">
                       {ind.solutions.map((sol) => (
                         <li key={sol} className="flex items-center gap-2 text-xs text-ink-700">
-                          <CheckCircle2 className="h-3.5 w-3.5 text-[#8C6310] shrink-0" />
+                          <CheckCircle2 className="h-3.5 w-3.5 text-[#1D4ED8] shrink-0" />
                           <span>{sol}</span>
                         </li>
                       ))}

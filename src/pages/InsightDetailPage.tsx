@@ -42,10 +42,10 @@ export function InsightDetailPage() {
         <div className="flex flex-wrap items-center gap-4 text-xs text-ink-600">
           <Badge variant="blue">{article.category}</Badge>
           <span className="inline-flex items-center gap-1.5">
-            <Calendar className="h-3.5 w-3.5 text-[#8C6310]" /> {article.publishedDate}
+            <Calendar className="h-3.5 w-3.5 text-[#1D4ED8]" /> {article.publishedDate}
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <Clock className="h-3.5 w-3.5 text-[#8C6310]" /> {article.readTime}
+            <Clock className="h-3.5 w-3.5 text-[#1D4ED8]" /> {article.readTime}
           </span>
         </div>
       </PageHero>
@@ -63,7 +63,7 @@ export function InsightDetailPage() {
             <ul className="space-y-3">
               {article.keyTakeaways.map((point) => (
                 <li key={point} className="flex items-start gap-3 text-sm text-ink-700">
-                  <CheckCircle2 className="h-4 w-4 text-[#8C6310] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="h-4 w-4 text-[#1D4ED8] shrink-0 mt-0.5" />
                   <span>{point}</span>
                 </li>
               ))}
@@ -84,7 +84,7 @@ export function InsightDetailPage() {
                 <Link key={m.slug} to={`/insights/${m.slug}`} className="group block">
                   <GlassCard className="p-5 h-full">
                     <Badge variant="blue" className="mb-2.5">{m.category}</Badge>
-                    <h3 className="font-heading text-base font-semibold text-ink-900 group-hover:text-[#8C6310] transition-colors">
+                    <h3 className="font-heading text-base font-semibold text-ink-900 group-hover:text-[#1D4ED8] transition-colors">
                       {m.title}
                     </h3>
                   </GlassCard>

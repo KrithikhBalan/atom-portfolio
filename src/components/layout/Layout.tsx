@@ -37,7 +37,7 @@ export function Layout({ children }: LayoutProps) {
           exit={{ opacity: 0, scale: 0.85 }}
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           aria-label="Back to top"
-          className="fixed bottom-6 right-6 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-alabaster-300 bg-obsidian-900 text-[#F0C665] shadow-card-hover hover:bg-[#8C6310] hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B5841F]"
+          className="fixed bottom-6 right-6 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-alabaster-300 bg-obsidian-900 text-[#60A5FA] shadow-card-hover hover:bg-[#1D4ED8] hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
         >
           <ArrowUp className="h-5 w-5" />
         </motion.button>

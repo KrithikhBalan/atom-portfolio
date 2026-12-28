@@ -110,7 +110,7 @@ export function ContactPage() {
                 {submitStatus === 'success' ? (
                   <div className="rounded-2xl border border-bronze-200 bg-bronze-50 p-6 space-y-4">
                     <div className="flex items-start gap-3">
-                      <CheckCircle2 className="h-6 w-6 text-[#8C6310] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="h-6 w-6 text-[#1D4ED8] shrink-0 mt-0.5" />
                       <div>
                         <h3 className="font-heading text-lg font-semibold text-ink-900">
                           Message Ready / Received
@@ -257,14 +257,14 @@ export function ContactPage() {
 
                 <div className="space-y-4 text-sm">
                   <div className="flex items-start gap-3.5">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-bronze-50 border border-bronze-200 text-[#8C6310]">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-bronze-50 border border-bronze-200 text-[#1D4ED8]">
                       <Mail className="h-5 w-5" />
                     </div>
                     <div>
                       <p className="text-xs text-ink-500">Email</p>
                       <a
                         href={`mailto:${siteConfig.contact.email}`}
-                        className="font-medium text-ink-900 hover:text-[#8C6310] transition-colors break-all"
+                        className="font-medium text-ink-900 hover:text-[#1D4ED8] transition-colors break-all"
                       >
                         {siteConfig.contact.email}
                       </a>
@@ -273,7 +273,7 @@ export function ContactPage() {
                   </div>
 
                   <div className="flex items-start gap-3.5">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-bronze-50 border border-bronze-200 text-[#8C6310]">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-bronze-50 border border-bronze-200 text-[#1D4ED8]">
                       <Phone className="h-5 w-5" />
                     </div>
                     <div>
@@ -283,7 +283,7 @@ export function ContactPage() {
                   </div>
 
                   <div className="flex items-start gap-3.5">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-bronze-50 border border-bronze-200 text-[#8C6310]">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-bronze-50 border border-bronze-200 text-[#1D4ED8]">
                       <MapPin className="h-5 w-5" />
                     </div>
                     <div>
@@ -293,7 +293,7 @@ export function ContactPage() {
                   </div>
 
                   <div className="flex items-start gap-3.5">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-bronze-50 border border-bronze-200 text-[#8C6310]">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-bronze-50 border border-bronze-200 text-[#1D4ED8]">
                       <Clock className="h-5 w-5" />
                     </div>
                     <div>

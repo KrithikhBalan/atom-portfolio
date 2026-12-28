@@ -64,10 +64,10 @@ export function IndustriesSection() {
                   to="/industries"
                   className="group flex items-center gap-3 rounded-xl card-corporate card-corporate-hover px-4 py-4"
                 >
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-bronze-50 border border-bronze-200 text-[#8C6310] group-hover:bg-obsidian-900 group-hover:text-[#F0C665] group-hover:border-obsidian-900 transition-colors">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-bronze-50 border border-bronze-200 text-[#1D4ED8] group-hover:bg-obsidian-900 group-hover:text-[#60A5FA] group-hover:border-obsidian-900 transition-colors">
                     <Icon className="h-5 w-5" />
                   </div>
-                  <span className="font-heading text-xs sm:text-sm font-semibold text-ink-900 group-hover:text-[#8C6310] transition-colors">
+                  <span className="font-heading text-xs sm:text-sm font-semibold text-ink-900 group-hover:text-[#1D4ED8] transition-colors">
                     {industry.name}
                   </span>
                 </Link>

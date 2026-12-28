@@ -73,7 +73,7 @@ export function ProjectsSection() {
                     </div>
                     <Link
                       to={`/projects/${project.slug}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#8C6310] hover:text-ink-950 transition-colors"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1D4ED8] hover:text-ink-950 transition-colors"
                     >
                       <span>View Case Study</span>
                       <ArrowRight className="h-3.5 w-3.5" />

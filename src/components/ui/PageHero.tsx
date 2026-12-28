@@ -32,14 +32,14 @@ export function PageHero({
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-grid-dark opacity-70" />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#D9A438]/50 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#2563EB]/50 to-transparent"
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <nav aria-label="Breadcrumb" className="mb-6">
           <ol className="flex flex-wrap items-center gap-1.5 text-xs text-[#B5AEA2]">
             <li>
-              <Link to="/" className="hover:text-[#F0C665] transition-colors">
+              <Link to="/" className="hover:text-[#60A5FA] transition-colors">
                 Home
               </Link>
             </li>
@@ -47,7 +47,7 @@ export function PageHero({
               <li key={crumb.label} className="inline-flex items-center gap-1.5">
                 <ChevronRight className="h-3.5 w-3.5 text-[#7A746A]" />
                 {crumb.to ? (
-                  <Link to={crumb.to} className="hover:text-[#F0C665] transition-colors">
+                  <Link to={crumb.to} className="hover:text-[#60A5FA] transition-colors">
                     {crumb.label}
                   </Link>
                 ) : (
@@ -65,10 +65,10 @@ export function PageHero({
           className="max-w-3xl"
         >
           <div className="inline-flex items-center gap-3 mb-4">
-            <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#E6BF67]">
+            <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#93C5FD]">
               {eyebrow}
             </span>
-            <span className="h-px w-8 bg-gradient-to-r from-[#E6BF67] to-transparent" />
+            <span className="h-px w-8 bg-gradient-to-r from-[#93C5FD] to-transparent" />
           </div>
 
           <h1 className="font-heading text-3xl sm:text-5xl font-bold leading-[1.15] text-white">

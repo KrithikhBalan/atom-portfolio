@@ -37,13 +37,13 @@ export function CTABanner({
           {/* Subtle top gold rule */}
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-transparent via-[#D9A438] to-transparent"
+            className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-transparent via-[#2563EB] to-transparent"
           />
 
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
             <div className="max-w-2xl">
               <div className="inline-flex items-center gap-3 mb-3">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#E6BF67]">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#93C5FD]">
                   {eyebrow}
                 </span>
                 <span className="h-px w-8 bg-white/25" />

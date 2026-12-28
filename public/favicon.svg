@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="g" x1="12" y1="6" x2="54" y2="56" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#F0C665" />
-      <stop offset="55%" stop-color="#D9A438" />
-      <stop offset="100%" stop-color="#8C6310" />
+    <linearGradient id="atom-b" x1="12" y1="6" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60A5FA" />
+      <stop offset="55%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#1E3A8A" />
     </linearGradient>
   </defs>
-  <rect x="4" y="4" width="56" height="56" rx="14" fill="#11100D" stroke="url(#g)" stroke-width="3" />
-  <path d="M32 14L49 48H40.5L32 30.5L23.5 48H15L32 14Z" fill="url(#g)" />
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="#0F172A" stroke="url(#atom-b)" stroke-width="3" />
+  <path d="M32 14L49 48H40.5L32 30.5L23.5 48H15L32 14Z" fill="url(#atom-b)" />
   <path d="M24 39.5H40L37.5 45H26.5L24 39.5Z" fill="#FFFFFF" />
 </svg>

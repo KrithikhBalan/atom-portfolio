@@ -49,7 +49,7 @@ export function TermsPage() {
               </h2>
               <p>
                 Questions regarding these terms may be sent to{' '}
-                <a href="mailto:contact@atomaitech.com" className="text-[#8C6310] underline">
+                <a href="mailto:contact@atomaitech.com" className="text-[#1D4ED8] underline">
                   contact@atomaitech.com
                 </a>
                 .

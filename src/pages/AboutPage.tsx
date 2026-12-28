@@ -113,7 +113,7 @@ export function AboutPage() {
               viewport={defaultViewport}
               className="lg:col-span-6 space-y-5"
             >
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8C6310]">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#1D4ED8]">
                 OUR STORY
               </p>
               <h2 className="font-heading text-3xl sm:text-4xl font-bold text-ink-900 leading-tight">
@@ -142,7 +142,7 @@ export function AboutPage() {
               <motion.div variants={fadeUp}>
                 <GlassCard className="p-6">
                   <div className="flex items-start gap-4">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-bronze-50 border border-bronze-200 text-[#8C6310]">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-bronze-50 border border-bronze-200 text-[#1D4ED8]">
                       <Compass className="h-5 w-5" />
                     </div>
                     <div>
@@ -160,7 +160,7 @@ export function AboutPage() {
               <motion.div variants={fadeUp}>
                 <GlassCard className="p-6">
                   <div className="flex items-start gap-4">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-bronze-50 border border-[#FDE68A]/40 text-[#8C6310]">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-bronze-50 border border-[#93C5FD]/40 text-[#1D4ED8]">
                       <Eye className="h-5 w-5" />
                     </div>
                     <div>
@@ -199,7 +199,7 @@ export function AboutPage() {
               return (
                 <motion.div key={v.title} variants={fadeUp}>
                   <GlassCard className="h-full p-6">
-                    <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-bronze-50 border border-bronze-200 text-[#8C6310]">
+                    <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-bronze-50 border border-bronze-200 text-[#1D4ED8]">
                       <Icon className="h-5 w-5" />
                     </div>
                     <h3 className="font-heading text-base font-semibold text-ink-900">{v.title}</h3>
@@ -235,7 +235,7 @@ export function AboutPage() {
                 <motion.div key={step.phase} variants={fadeUp}>
                   <GlassCard className="h-full p-5 relative">
                     <div className="flex items-center justify-between mb-4">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-bronze-50 border border-bronze-200 text-[#8C6310]">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-bronze-50 border border-bronze-200 text-[#1D4ED8]">
                         <Icon className="h-5 w-5" />
                       </div>
                       <span className="font-heading text-xl font-bold text-ink-900/20">
@@ -259,7 +259,7 @@ export function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <GlassCard hoverGlow={false} className="p-8 sm:p-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
             <div className="flex items-start gap-4 max-w-2xl">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-bronze-50 border border-bronze-200 text-[#8C6310]">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-bronze-50 border border-bronze-200 text-[#1D4ED8]">
                 <Users className="h-6 w-6" />
               </div>
               <div>

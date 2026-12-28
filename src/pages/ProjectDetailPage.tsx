@@ -98,7 +98,7 @@ export function ProjectDetailPage() {
               <ul className="space-y-3">
                 {project.scope.map((item) => (
                   <li key={item} className="flex items-start gap-3 text-sm text-ink-700">
-                    <CheckCircle2 className="h-4 w-4 text-[#8C6310] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="h-4 w-4 text-[#1D4ED8] shrink-0 mt-0.5" />
                     <span>{item}</span>
                   </li>
                 ))}

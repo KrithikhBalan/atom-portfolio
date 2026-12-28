@@ -45,9 +45,9 @@ export function TechnologySection() {
             {activeCategory.items.map((item) => (
               <div
                 key={item.name}
-                className="flex items-center gap-3.5 rounded-xl border border-alabaster-300 bg-alabaster-50 px-4 py-3.5 hover:border-[#C7A04A] transition-colors"
+                className="flex items-center gap-3.5 rounded-xl border border-alabaster-300 bg-alabaster-50 px-4 py-3.5 hover:border-[#93C5FD] transition-colors"
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-bronze-50 border border-bronze-200 text-[#8C6310]">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-bronze-50 border border-bronze-200 text-[#1D4ED8]">
                   <Cpu className="h-4 w-4" />
                 </div>
                 <div>
@@ -76,7 +76,7 @@ export function TechnologySection() {
                   key={tech}
                   className="flex items-center gap-2 rounded-full border border-alabaster-300 bg-white px-4 py-2 text-xs sm:text-sm font-medium text-ink-700"
                 >
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#B5841F]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" />
                   <span className="font-heading whitespace-nowrap">{tech}</span>
                 </div>
               ))}

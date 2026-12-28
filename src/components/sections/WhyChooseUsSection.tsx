@@ -76,7 +76,7 @@ export function WhyChooseUsSection() {
                 className="rounded-2xl card-corporate p-6 sm:p-7 space-y-4"
               >
                 <div className="flex items-center justify-between">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-bronze-50 border border-bronze-200 text-[#8C6310]">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-bronze-50 border border-bronze-200 text-[#1D4ED8]">
                     <Icon className="h-5 w-5" />
                   </div>
                   <span className="font-heading text-xs font-bold tracking-wider text-ink-400">

@@ -80,7 +80,7 @@ export function ProductsPage() {
                         <ul className="mt-3 space-y-1.5">
                           {product.keyFeatures.slice(0, 3).map((feat) => (
                             <li key={feat} className="flex items-start gap-2 text-xs text-ink-700">
-                              <CheckCircle2 className="h-3.5 w-3.5 text-[#8C6310] shrink-0 mt-0.5" />
+                              <CheckCircle2 className="h-3.5 w-3.5 text-[#1D4ED8] shrink-0 mt-0.5" />
                               <span>{feat}</span>
                             </li>
                           ))}
@@ -89,7 +89,7 @@ export function ProductsPage() {
                       <div className="mt-5 pt-3 border-t border-alabaster-300">
                         <Link
                           to={`/products/${product.slug}`}
-                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#8C6310] hover:text-ink-900 transition-colors"
+                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1D4ED8] hover:text-ink-900 transition-colors"
                         >
                           <span>Explore Platform</span>
                           <ArrowRight className="h-3.5 w-3.5" />

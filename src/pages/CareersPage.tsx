@@ -58,11 +58,11 @@ export function CareersPage() {
       <SEO
         title="Careers"
         path="/careers"
-        description="Explore open software engineering, UI/UX design, and mobile development roles at AUTUMN AI TECH."
+        description="Explore open software engineering, UI/UX design, and mobile development roles at ATOM AI TECH."
       />
 
       <PageHero
-        eyebrow="CAREERS AT AUTUMN AI TECH"
+        eyebrow="CAREERS AT ATOM AI TECH"
         title="Grow With a Modern"
         highlight="Technology Startup"
         description="We value thoughtful builders who care about clean code, intuitive user experiences, and solving real-world problems."
@@ -174,7 +174,7 @@ export function CareersPage() {
             </div>
             <h4 className="font-heading text-xl font-bold text-ink-900">Application Recorded</h4>
             <p className="text-sm text-ink-600 max-w-md mx-auto">
-              Thank you for your interest in AUTUMN AI TECH! You can also email your CV
+              Thank you for your interest in ATOM AI TECH! You can also email your CV
               or portfolio directly to{' '}
               <a href={`mailto:${siteConfig.contact.email}`} className="text-[#8C6310] underline">
                 {siteConfig.contact.email}

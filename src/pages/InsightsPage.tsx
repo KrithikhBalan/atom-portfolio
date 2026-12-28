@@ -39,7 +39,7 @@ export function InsightsPage() {
       <SEO
         title="Insights & Blog"
         path="/insights"
-        description="Articles and perspectives from AUTUMN AI TECH on web development, UI/UX design systems, mobile apps, and practical AI integration."
+        description="Articles and perspectives from ATOM AI TECH on web development, UI/UX design systems, mobile apps, and practical AI integration."
       />
 
       <PageHero
@@ -121,7 +121,7 @@ export function InsightsPage() {
       <CTABanner
         title="Want to apply these ideas"
         highlight="to your product?"
-        description="Get in touch with AUTUMN AI TECH to discuss your upcoming web, mobile, or software initiative."
+        description="Get in touch with ATOM AI TECH to discuss your upcoming web, mobile, or software initiative."
         primaryLabel="Get in Touch"
         primaryTo="/contact"
       />

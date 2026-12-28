@@ -54,7 +54,7 @@ export function WhyChooseUsSection() {
     <section id="why-us" className="relative bg-white py-20 sm:py-28 border-b border-alabaster-300">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="WHY AUTUMN AI TECH"
+          eyebrow="WHY ATOM AI TECH"
           title="Built on Trust, Clarity &"
           highlight="Engineering Discipline"
           description="Our credibility is measured by the quality, readability, and long-term reliability of the software we deliver."

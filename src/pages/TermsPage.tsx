@@ -8,14 +8,14 @@ export function TermsPage() {
       <SEO
         title="Terms of Service"
         path="/terms"
-        description="Terms of Service for AUTUMN AI TECH."
+        description="Terms of Service for ATOM AI TECH."
       />
 
       <PageHero
         eyebrow="LEGAL"
         title="Terms of"
         highlight="Service"
-        description="Standard terms governing the use of the AUTUMN AI TECH website."
+        description="Standard terms governing the use of the ATOM AI TECH website."
         breadcrumbs={[{ label: 'Terms of Service' }]}
       />
 
@@ -29,7 +29,7 @@ export function TermsPage() {
               </h2>
               <p>
                 All brand assets, text, UI previews, and sample architectural blueprints on this
-                website belong to AUTUMN AI TECH unless otherwise noted. Sample
+                website belong to ATOM AI TECH unless otherwise noted. Sample
                 projects are provided purely to illustrate technical capabilities.
               </p>
             </div>
@@ -49,8 +49,8 @@ export function TermsPage() {
               </h2>
               <p>
                 Questions regarding these terms may be sent to{' '}
-                <a href="mailto:contact@autumnaitech.com" className="text-[#8C6310] underline">
-                  contact@autumnaitech.com
+                <a href="mailto:contact@atomaitech.com" className="text-[#8C6310] underline">
+                  contact@atomaitech.com
                 </a>
                 .
               </p>

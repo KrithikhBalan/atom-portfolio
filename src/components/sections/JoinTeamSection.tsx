@@ -27,7 +27,7 @@ export function JoinTeamSection() {
               </h2>
               <p className="mt-2 text-sm text-ink-600 leading-relaxed">
                 We welcome curious engineers, thoughtful UI/UX designers, and creative builders
-                looking to make a meaningful mark at AUTUMN AI TECH.
+                looking to make a meaningful mark at ATOM AI TECH.
               </p>
             </div>
           </div>

@@ -47,7 +47,7 @@ export function TechnologyPage() {
       <SEO
         title="Technology"
         path="/technology"
-        description="Explore AUTUMN AI TECH's modern technology stack, engineering principles, cloud architecture, and security practices."
+        description="Explore ATOM AI TECH's modern technology stack, engineering principles, cloud architecture, and security practices."
       />
 
       <PageHero

@@ -50,7 +50,7 @@ export function ContactPage() {
   const onSubmit = async (data: ContactFormValues) => {
     setSubmitStatus('submitting');
 
-    const subject = encodeURIComponent(`[AUTUMN AI TECH Inquiry] ${data.service} — ${data.name}`);
+    const subject = encodeURIComponent(`[ATOM AI TECH Inquiry] ${data.service} — ${data.name}`);
     const body = encodeURIComponent(
       `Name: ${data.name}\nEmail: ${data.email}\nPhone: ${data.phone || 'N/A'}\nService: ${data.service}\nBudget: ${data.budget || 'To be discussed'}\n\nMessage:\n${data.message}`
     );
@@ -83,7 +83,7 @@ export function ContactPage() {
       <SEO
         title="Contact Us"
         path="/contact"
-        description="Contact AUTUMN AI TECH to discuss custom software development, websites, web & mobile apps, UI/UX design, or technology consulting."
+        description="Contact ATOM AI TECH to discuss custom software development, websites, web & mobile apps, UI/UX design, or technology consulting."
       />
 
       <PageHero
@@ -116,7 +116,7 @@ export function ContactPage() {
                           Message Ready / Received
                         </h3>
                         <p className="mt-1 text-sm text-ink-700 leading-relaxed">
-                          Thank you for reaching out to AUTUMN AI TECH.{' '}
+                          Thank you for reaching out to ATOM AI TECH.{' '}
                           {siteConfig.formEndpoint
                             ? 'Your inquiry has been submitted successfully.'
                             : 'Click below if you would also like to send this inquiry directly via your email client.'}

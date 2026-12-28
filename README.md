@@ -1,6 +1,6 @@
-# AUTUMN AI TECH — Corporate Website
+# ATOM AI TECH — Corporate Website
 
-Official corporate website for **AUTUMN AI TECH** (`Software Development & Digital Solutions Startup`), built with React, TypeScript, Vite, Tailwind CSS, Framer Motion, Lucide React, and React Router DOM.
+Official corporate website for **ATOM AI TECH** (`Software Development & Digital Solutions Startup`), built with React, TypeScript, Vite, Tailwind CSS, Framer Motion, Lucide React, and React Router DOM.
 
 ## Quick Setup & Commands
 

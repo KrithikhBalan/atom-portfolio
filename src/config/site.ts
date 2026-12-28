@@ -1,13 +1,13 @@
 export const siteConfig = {
-  name: 'AUTUMN AI TECH',
-  shortName: 'AUTUMN',
+  name: 'ATOM AI TECH',
+  shortName: 'ATOM',
   tagline: 'Software Engineering & AI Solutions Company',
   description:
-    'AUTUMN AI TECH designs, engineers, and delivers modern software, AI-enabled platforms, web applications, and mobile products built for lasting business growth.',
-  url: 'https://autumnaitech.com',
-  copyright: '© 2026 AUTUMN AI TECH. All rights reserved.',
+    'ATOM AI TECH designs, engineers, and delivers modern software, AI-enabled platforms, web applications, and mobile products built for lasting business growth.',
+  url: 'https://atomaitech.com',
+  copyright: '© 2026 ATOM AI TECH. All rights reserved.',
   contact: {
-    email: 'contact@autumnaitech.com',
+    email: 'contact@atomaitech.com',
     emailNote: 'To be updated with live inbox',
     phone: 'To be updated',
     address: 'Location details to be updated',

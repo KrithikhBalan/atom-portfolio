@@ -31,7 +31,7 @@ export function ServicesPage() {
       <SEO
         title="Services"
         path="/services"
-        description="Explore all software development, web & mobile application, UI/UX design, branding, media editing, and technology solution services at AUTUMN AI TECH."
+        description="Explore all software development, web & mobile application, UI/UX design, branding, media editing, and technology solution services at ATOM AI TECH."
       />
 
       <PageHero

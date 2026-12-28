@@ -33,7 +33,7 @@ export function ProjectsPage() {
       <SEO
         title="Projects"
         path="/projects"
-        description="Sample digital blueprints and capability showcases from AUTUMN AI TECH across web apps, mobile apps, enterprise software, and UI/UX design."
+        description="Sample digital blueprints and capability showcases from ATOM AI TECH across web apps, mobile apps, enterprise software, and UI/UX design."
       />
 
       <PageHero

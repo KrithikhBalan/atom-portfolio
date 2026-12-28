@@ -25,7 +25,7 @@ export function IntroSection() {
           >
             <div className="inline-flex items-center gap-3">
               <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#8C6310]">
-                ABOUT AUTUMN AI TECH
+                ABOUT ATOM AI TECH
               </span>
               <span className="h-px w-8 bg-gradient-to-r from-[#B5841F] to-transparent" />
             </div>
@@ -36,7 +36,7 @@ export function IntroSection() {
             </h2>
 
             <p className="text-sm sm:text-base text-ink-600 leading-relaxed">
-              AUTUMN AI TECH turns business challenges into dependable digital products. Without
+              ATOM AI TECH turns business challenges into dependable digital products. Without
               unnecessary agency layers, we combine UI/UX discipline, full-stack engineering, and
               practical AI automation to ship software that earns user trust from day one.
             </p>

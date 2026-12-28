@@ -91,11 +91,11 @@ export function AboutPage() {
       <SEO
         title="About Us"
         path="/about"
-        description="Learn about AUTUMN AI TECH—our startup story, mission, vision, values, and how we take software ideas from discovery to support."
+        description="Learn about ATOM AI TECH—our startup story, mission, vision, values, and how we take software ideas from discovery to support."
       />
 
       <PageHero
-        eyebrow="ABOUT AUTUMN AI TECH"
+        eyebrow="ABOUT ATOM AI TECH"
         title="Engineering Modern Digital"
         highlight="Foundations"
         description="We are a software development and digital solutions startup focused on helping businesses build reliable web, mobile, software, and brand experiences."
@@ -120,7 +120,7 @@ export function AboutPage() {
                 Started With a Simple Goal: Build Software That Works Beautifully
               </h2>
               <p className="text-sm sm:text-base text-ink-600 leading-relaxed">
-                AUTUMN AI TECH was founded as an independent technology studio and
+                ATOM AI TECH was founded as an independent technology studio and
                 software startup to bridge the gap between sharp visual design and dependable
                 full-stack engineering.
               </p>
@@ -267,7 +267,7 @@ export function AboutPage() {
                   We Are Growing Our Founding Team
                 </h2>
                 <p className="mt-2 text-sm text-ink-600 leading-relaxed">
-                  AUTUMN AI TECH is actively welcoming talented developers, UI/UX
+                  ATOM AI TECH is actively welcoming talented developers, UI/UX
                   designers, and creative specialists. Explore our open roles to collaborate with us.
                 </p>
               </div>

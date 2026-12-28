@@ -8,14 +8,14 @@ export function PrivacyPolicyPage() {
       <SEO
         title="Privacy Policy"
         path="/privacy-policy"
-        description="Privacy Policy for AUTUMN AI TECH."
+        description="Privacy Policy for ATOM AI TECH."
       />
 
       <PageHero
         eyebrow="LEGAL"
         title="Privacy"
         highlight="Policy"
-        description="How AUTUMN AI TECH handles inquiry details and website visitor data."
+        description="How ATOM AI TECH handles inquiry details and website visitor data."
         breadcrumbs={[{ label: 'Privacy Policy' }]}
       />
 
@@ -29,7 +29,7 @@ export function PrivacyPolicyPage() {
               </h2>
               <p>
                 When you submit a contact inquiry, career application, or newsletter sign-up on
-                AUTUMN AI TECH, we collect only the information you voluntarily provide
+                ATOM AI TECH, we collect only the information you voluntarily provide
                 (such as your name, email address, phone number, and project details).
               </p>
             </div>
@@ -50,8 +50,8 @@ export function PrivacyPolicyPage() {
               <p>
                 You may request deletion or correction of your contact details at any time by
                 emailing{' '}
-                <a href="mailto:contact@autumnaitech.com" className="text-[#8C6310] underline">
-                  contact@autumnaitech.com
+                <a href="mailto:contact@atomaitech.com" className="text-[#8C6310] underline">
+                  contact@atomaitech.com
                 </a>
                 .
               </p>

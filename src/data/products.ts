@@ -15,8 +15,8 @@ export interface ProductItem {
 
 export const productsData: ProductItem[] = [
   {
-    slug: 'autumn-client-portal-core',
-    title: 'AUTUMN Client Portal Core',
+    slug: 'atom-client-portal-core',
+    title: 'ATOM Client Portal Core',
     category: 'Web Apps',
     deviceType: 'browser',
     accentColor: '#F5C451',
@@ -24,7 +24,7 @@ export const productsData: ProductItem[] = [
     shortDescription:
       'A customizable web portal foundation enabling businesses to share deliverables, invoices, tickets, and live project milestones with their clients.',
     fullDescription:
-      'AUTUMN Client Portal Core is our modular web application blueprint built to eliminate scattered email threads. Organizations can deploy a branded portal with secure client logins, document sharing, request tracking, and real-time status updates.',
+      'ATOM Client Portal Core is our modular web application blueprint built to eliminate scattered email threads. Organizations can deploy a branded portal with secure client logins, document sharing, request tracking, and real-time status updates.',
     keyFeatures: [
       'Role-based client and team access workspaces',
       'Structured request intake & milestone visibility',
@@ -36,8 +36,8 @@ export const productsData: ProductItem[] = [
     statusLabel: 'Customizable Solution',
   },
   {
-    slug: 'autumn-field-companion',
-    title: 'AUTUMN Field & Booking Companion',
+    slug: 'atom-field-companion',
+    title: 'ATOM Field & Booking Companion',
     category: 'Mobile Apps',
     deviceType: 'phone',
     accentColor: '#D99B26',
@@ -45,7 +45,7 @@ export const productsData: ProductItem[] = [
     shortDescription:
       'A streamlined iOS and Android mobile application template for appointment scheduling, check-ins, and instant customer updates.',
     fullDescription:
-      'Designed for businesses with mobile teams or appointment-driven operations, AUTUMN Field & Booking Companion brings scheduling, status check-ins, digital forms, and instant notifications into a fast, intuitive mobile experience.',
+      'Designed for businesses with mobile teams or appointment-driven operations, ATOM Field & Booking Companion brings scheduling, status check-ins, digital forms, and instant notifications into a fast, intuitive mobile experience.',
     keyFeatures: [
       'Unified iOS & Android experience via Flutter / React Native',
       'Offline-ready task checklists & digital confirmation capture',
@@ -57,8 +57,8 @@ export const productsData: ProductItem[] = [
     statusLabel: 'Customizable Solution',
   },
   {
-    slug: 'autumn-workflow-automator',
-    title: 'AUTUMN Workflow Automator',
+    slug: 'atom-workflow-automator',
+    title: 'ATOM Workflow Automator',
     category: 'Software Products',
     deviceType: 'hybrid',
     accentColor: '#B47B14',
@@ -66,7 +66,7 @@ export const productsData: ProductItem[] = [
     shortDescription:
       'Tailored software modules that connect spreadsheets, CRMs, billing tools, and notifications into automated, auditable pipelines.',
     fullDescription:
-      'Growing teams often lose hours transferring data manually across tools. AUTUMN Workflow Automator provides custom-configured connectors, scheduled jobs, and validation dashboards to automate repetitive back-office tasks reliably.',
+      'Growing teams often lose hours transferring data manually across tools. ATOM Workflow Automator provides custom-configured connectors, scheduled jobs, and validation dashboards to automate repetitive back-office tasks reliably.',
     keyFeatures: [
       'Automated webhook & API synchronization between tools',
       'Error logging, retry queues, and clear audit summaries',
@@ -78,8 +78,8 @@ export const productsData: ProductItem[] = [
     statusLabel: 'Modular Software',
   },
   {
-    slug: 'autumn-digital-commerce-hub',
-    title: 'AUTUMN Digital Commerce & Learning Hub',
+    slug: 'atom-digital-commerce-hub',
+    title: 'ATOM Digital Commerce & Learning Hub',
     category: 'Digital Platforms',
     deviceType: 'browser',
     accentColor: '#FDE68A',
@@ -87,7 +87,7 @@ export const productsData: ProductItem[] = [
     shortDescription:
       'An extensible digital platform framework for marketplaces, online booking ecosystems, and interactive learning or content portals.',
     fullDescription:
-      'Whether launching a specialized marketplace, digital catalog, or member learning platform, AUTUMN Digital Commerce & Learning Hub offers a clean foundation with search, user accounts, media streaming/downloads, and payment-ready architecture.',
+      'Whether launching a specialized marketplace, digital catalog, or member learning platform, ATOM Digital Commerce & Learning Hub offers a clean foundation with search, user accounts, media streaming/downloads, and payment-ready architecture.',
     keyFeatures: [
       'Fast catalog browsing, search, and faceted filtering',
       'Member profiles, saved items, and digital asset delivery',

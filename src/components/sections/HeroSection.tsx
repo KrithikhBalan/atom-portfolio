@@ -28,7 +28,7 @@ export function HeroSection() {
           >
             <span className="h-1.5 w-1.5 rounded-full bg-[#E6BF67]" />
             <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F7E3B0]">
-              AUTUMN AI TECH · Software Engineering &amp; AI
+              ATOM AI TECH · Software Engineering &amp; AI
             </span>
           </motion.div>
 

@@ -33,7 +33,7 @@ export function ProductsPage() {
       <SEO
         title="Products & Platforms"
         path="/products"
-        description="Explore modular web apps, mobile apps, software products, and digital platform foundations built by AUTUMN AI TECH."
+        description="Explore modular web apps, mobile apps, software products, and digital platform foundations built by ATOM AI TECH."
       />
 
       <PageHero

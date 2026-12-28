@@ -17,7 +17,7 @@ export function HomePage() {
     <>
       <SEO
         path="/"
-        description="AUTUMN AI TECH designs, engineers, and delivers modern software, AI-enabled platforms, web applications, and mobile products built for lasting business growth."
+        description="ATOM AI TECH designs, engineers, and delivers modern software, AI-enabled platforms, web applications, and mobile products built for lasting business growth."
       />
       <HeroSection />
       <IntroSection />
@@ -34,7 +34,7 @@ export function HomePage() {
         eyebrow="START YOUR PROJECT"
         title="Let's build something"
         highlight="remarkable together"
-        description="Have a software idea, website refresh, or AI initiative on your roadmap? Share your goals with AUTUMN AI TECH and let's plan the right solution."
+        description="Have a software idea, website refresh, or AI initiative on your roadmap? Share your goals with ATOM AI TECH and let's plan the right solution."
         primaryLabel="Schedule a Consultation"
         primaryTo="/contact"
         secondaryLabel="Explore Services"

@@ -1,9 +1,9 @@
 {
-  "name": "autumn-ai-tech",
+  "name": "atom-ai-tech",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Official corporate website for AUTUMN AI TECH — Software Development & Digital Solutions Startup",
+  "description": "Official corporate website for ATOM AI TECH — Software Development & Digital Solutions Startup",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",

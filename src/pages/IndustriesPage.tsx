@@ -31,7 +31,7 @@ export function IndustriesPage() {
       <SEO
         title="Industries"
         path="/industries"
-        description="Industries served by AUTUMN AI TECH: Healthcare, Education, Finance, Retail, Logistics, Real Estate, Manufacturing, Hospitality, Government, and Startups."
+        description="Industries served by ATOM AI TECH: Healthcare, Education, Finance, Retail, Logistics, Real Estate, Manufacturing, Hospitality, Government, and Startups."
       />
 
       <PageHero

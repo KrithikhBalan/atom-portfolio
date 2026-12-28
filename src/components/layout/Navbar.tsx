@@ -35,9 +35,8 @@ export function Navbar() {
           <Logo tone={scrolled ? 'dark' : 'light'} />
           <span
             aria-hidden="true"
-            className={`hidden xl:block h-6 w-px ${
-              scrolled ? 'bg-alabaster-300' : 'bg-white/20'
-            }`}
+            className={`hidden xl:block h-6 w-px ${scrolled ? 'bg-alabaster-300' : 'bg-white/20'
+              }`}
           />
         </div>
 
@@ -48,14 +47,13 @@ export function Navbar() {
               to={link.to}
               end={link.to === '/'}
               className={({ isActive }) =>
-                `relative px-2.5 xl:px-3 py-2 text-[13px] font-medium transition-colors whitespace-nowrap rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B5841F] ${
-                  scrolled
-                    ? isActive
-                      ? 'text-ink-950 font-semibold'
-                      : 'text-ink-600 hover:text-ink-950'
-                    : isActive
-                      ? 'text-white font-semibold'
-                      : 'text-white/80 hover:text-white'
+                `relative px-2.5 xl:px-3 py-2 text-[13px] font-medium transition-colors whitespace-nowrap rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B5841F] ${scrolled
+                  ? isActive
+                    ? 'text-ink-950 font-semibold'
+                    : 'text-ink-600 hover:text-ink-950'
+                  : isActive
+                    ? 'text-white font-semibold'
+                    : 'text-white/80 hover:text-white'
                 }`
               }
             >
@@ -66,9 +64,8 @@ export function Navbar() {
                     <motion.span
                       layoutId="navbar-active-underline"
                       transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                      className={`absolute left-2.5 right-2.5 -bottom-0.5 h-[2px] rounded-full ${
-                        scrolled ? 'bg-[#8C6310]' : 'bg-[#E6BF67]'
-                      }`}
+                      className={`absolute left-2.5 right-2.5 -bottom-0.5 h-[2px] rounded-full ${scrolled ? 'bg-[#8C6310]' : 'bg-[#E6BF67]'
+                        }`}
                     />
                   )}
                 </>
@@ -80,11 +77,10 @@ export function Navbar() {
         <div className="flex items-center gap-3">
           <Link
             to="/contact"
-            className={`hidden sm:inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-xs sm:text-[13px] font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B5841F] ${
-              scrolled
-                ? 'bg-obsidian-900 text-white hover:bg-[#8C6310]'
-                : 'bg-[#D9A438] text-obsidian-950 hover:bg-[#F0C665]'
-            }`}
+            className={`hidden sm:inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-xs sm:text-[13px] font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B5841F] ${scrolled
+              ? 'bg-obsidian-900 text-white hover:bg-[#8C6310]'
+              : 'bg-[#D9A438] text-obsidian-950 hover:bg-[#F0C665]'
+              }`}
           >
             <span>Contact Us</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -95,11 +91,10 @@ export function Navbar() {
             onClick={() => setMobileOpen((v) => !v)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className={`inline-flex lg:hidden items-center justify-center rounded-xl border p-2.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B5841F] ${
-              scrolled
-                ? 'border-alabaster-300 bg-alabaster-100 text-ink-900 hover:bg-alabaster-200'
-                : 'border-white/25 bg-white/10 text-white hover:bg-white/20'
-            }`}
+            className={`inline-flex lg:hidden items-center justify-center rounded-xl border p-2.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B5841F] ${scrolled
+              ? 'border-alabaster-300 bg-alabaster-100 text-ink-900 hover:bg-alabaster-200'
+              : 'border-white/25 bg-white/10 text-white hover:bg-white/20'
+              }`}
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -122,10 +117,9 @@ export function Navbar() {
                   to={link.to}
                   end={link.to === '/'}
                   className={({ isActive }) =>
-                    `block rounded-xl px-4 py-3 text-sm font-medium transition-colors ${
-                      isActive
-                        ? 'bg-bronze-50 text-[#8C6310] border border-bronze-200 font-semibold'
-                        : 'text-ink-700 hover:bg-alabaster-100 hover:text-ink-950'
+                    `block rounded-xl px-4 py-3 text-sm font-medium transition-colors ${isActive
+                      ? 'bg-bronze-50 text-[#8C6310] border border-bronze-200 font-semibold'
+                      : 'text-ink-700 hover:bg-alabaster-100 hover:text-ink-950'
                     }`
                   }
                 >

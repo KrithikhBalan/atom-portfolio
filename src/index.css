@@ -43,20 +43,24 @@
   ::-webkit-scrollbar {
     width: 9px;
   }
+
   ::-webkit-scrollbar-track {
     background: #efe8d9;
   }
+
   ::-webkit-scrollbar-thumb {
     background: #c7b89c;
     border-radius: 9999px;
     border: 2px solid #efe8d9;
   }
+
   ::-webkit-scrollbar-thumb:hover {
     background: #946611;
   }
 }
 
 @layer utilities {
+
   /* Soften stark bg-white sections into sunlit warm ivory so Hero & body share ONE color grade */
   .bg-white {
     background-color: #faf6ee;
@@ -114,6 +118,7 @@
   0% {
     transform: translateX(0%);
   }
+
   100% {
     transform: translateX(-50%);
   }
@@ -135,6 +140,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .animate-marquee,
   .animate-marquee-slow {
     animation: none !important;

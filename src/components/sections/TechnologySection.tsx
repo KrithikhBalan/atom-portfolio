@@ -74,7 +74,7 @@ export function TechnologySection() {
               {marqueeTechnologies.map((tech) => (
                 <div
                   key={tech}
-                  className="flex items-center gap-2 rounded-full border border-alabaster-300 bg-white px-4 py-2 text-xs sm:text-sm font-medium text-ink-700"
+                  className="flex items-center gap-2 rounded-full border border-alabaster-300 bg-[#FFFDF8] px-4 py-2 text-xs sm:text-sm font-medium text-ink-700"
                 >
                   <span className="h-1.5 w-1.5 rounded-full bg-[#B5841F]" />
                   <span className="font-heading whitespace-nowrap">{tech}</span>

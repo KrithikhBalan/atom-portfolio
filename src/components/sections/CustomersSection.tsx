@@ -24,7 +24,7 @@ export function CustomersSection() {
         className="mt-10"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-2xl border border-alabaster-300 bg-white py-6 px-2 shadow-card">
+          <div className="rounded-2xl border border-alabaster-300 bg-[#FFFDF8] py-6 px-2 shadow-card">
             <Marquee slow>
               {clientLogoSlots.map((slot) => (
                 <div

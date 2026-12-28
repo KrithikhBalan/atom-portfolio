@@ -25,4 +25,4 @@ export function FormField({ id, label, error, required, children }: FormFieldPro
 }
 
 export const inputBaseClass =
-  'w-full rounded-xl bg-white border border-alabaster-300 px-4 py-3 text-sm text-ink-900 placeholder:text-ink-400 transition-colors focus:outline-none focus:border-[#8C6310] focus:ring-2 focus:ring-[#D9A438]/25';
+  'w-full rounded-xl bg-[#FFFDF8] border border-alabaster-300 px-4 py-3 text-sm text-ink-900 placeholder:text-ink-400 transition-colors focus:outline-none focus:border-[#946611] focus:ring-2 focus:ring-[#D9A438]/25';

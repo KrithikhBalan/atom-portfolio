@@ -26,7 +26,7 @@ export function Navbar() {
     <header
       className={`fixed top-0 inset-x-0 z-40 transition-all duration-200 ${
         scrolled
-          ? 'bg-white border-b border-alabaster-300 shadow-[0_1px_12px_rgba(20,19,17,0.06)] py-3'
+          ? 'bg-[#FAF6EE] border-b border-alabaster-300 shadow-[0_2px_14px_rgba(28,24,18,0.08)] py-3'
           : 'bg-transparent py-5'
       }`}
     >

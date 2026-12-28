@@ -4,19 +4,20 @@
 
 @layer base {
   :root {
-    --surface-white: #ffffff;
-    --surface-alabaster: #f7f5f0;
-    --surface-obsidian: #11100d;
-    --ink-primary: #141311;
-    --ink-secondary: #4a4741;
-    --border-hairline: #e5dfd3;
-    --bronze-accent: #8c6310;
+    --surface-white: #faf6ee;
+    --surface-alabaster: #f2ece0;
+    --surface-card: #fffdf8;
+    --surface-obsidian: #16130e;
+    --ink-primary: #1c1812;
+    --ink-secondary: #4f473c;
+    --border-hairline: #dcd1bc;
+    --bronze-accent: #946611;
     --gold-highlight: #d9a438;
   }
 
   html {
-    background-color: #ffffff;
-    color: #141311;
+    background-color: #faf6ee;
+    color: #1c1812;
     font-family: 'Inter', system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -24,8 +25,8 @@
 
   body {
     overflow-x: hidden;
-    background-color: #ffffff;
-    color: #141311;
+    background-color: #faf6ee;
+    color: #1c1812;
   }
 
   h1,
@@ -38,26 +39,32 @@
     letter-spacing: -0.015em;
   }
 
+  /* Warm sandstone scrollbar matching Hero entrance palette */
   ::-webkit-scrollbar {
     width: 9px;
   }
   ::-webkit-scrollbar-track {
-    background: #f3f0e9;
+    background: #efe8d9;
   }
   ::-webkit-scrollbar-thumb {
-    background: #cbc3b4;
+    background: #c7b89c;
     border-radius: 9999px;
-    border: 2px solid #f3f0e9;
+    border: 2px solid #efe8d9;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #8c6310;
+    background: #946611;
   }
 }
 
 @layer utilities {
-  /* High-contrast bronze accent gradient for white / light corporate sections */
+  /* Soften stark bg-white sections into sunlit warm ivory so Hero & body share ONE color grade */
+  .bg-white {
+    background-color: #faf6ee;
+  }
+
+  /* High-contrast antique bronze gradient for warm travertine corporate sections */
   .text-gradient-blue {
-    background: linear-gradient(95deg, #8c6310 0%, #b5841f 65%, #7a540b 100%);
+    background: linear-gradient(95deg, #8a5c0d 0%, #b8821d 60%, #7a5009 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -65,17 +72,17 @@
 
   /* Luminous champagne gold gradient for dark Hero / PageHero / Footer / CTA */
   .text-gradient-gold {
-    background: linear-gradient(95deg, #f8e4b2 0%, #e4b550 50%, #c99224 100%);
+    background: linear-gradient(95deg, #fae6b4 0%, #eab952 50%, #cb9424 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 
-  /* Clean executive light card */
+  /* Warm elevated sunlit ivory corporate card */
   .card-corporate {
-    background-color: #ffffff;
-    border: 1px solid #e5dfd3;
-    box-shadow: 0 1px 2px rgba(20, 19, 17, 0.04), 0 8px 24px rgba(20, 19, 17, 0.04);
+    background-color: #fffdf8;
+    border: 1px solid #dfd4be;
+    box-shadow: 0 1px 3px rgba(28, 24, 18, 0.04), 0 10px 26px rgba(28, 24, 18, 0.05);
   }
 
   .card-corporate-hover {
@@ -83,30 +90,22 @@
   }
 
   .card-corporate-hover:hover {
-    border-color: #c7a04a;
-    box-shadow: 0 4px 12px rgba(20, 19, 17, 0.05), 0 18px 36px rgba(20, 19, 17, 0.08);
+    border-color: #c99d42;
+    box-shadow: 0 6px 14px rgba(28, 24, 18, 0.06), 0 20px 38px rgba(148, 102, 17, 0.11);
     transform: translateY(-2px);
-  }
-
-  /* Dark obsidian surfaces (kept for Hero, PageHero, CTA, Footer) */
-  .surface-obsidian-glass {
-    background: rgba(17, 16, 13, 0.86);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
   }
 
   .bg-grid-subtle {
     background-image:
-      linear-gradient(to right, rgba(20, 19, 17, 0.04) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(20, 19, 17, 0.04) 1px, transparent 1px);
+      linear-gradient(to right, rgba(148, 102, 17, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 102, 17, 0.05) 1px, transparent 1px);
     background-size: 48px 48px;
   }
 
   .bg-grid-dark {
     background-image:
-      linear-gradient(to right, rgba(217, 164, 56, 0.06) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(217, 164, 56, 0.06) 1px, transparent 1px);
+      linear-gradient(to right, rgba(217, 164, 56, 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(217, 164, 56, 0.07) 1px, transparent 1px);
     background-size: 48px 48px;
   }
 }

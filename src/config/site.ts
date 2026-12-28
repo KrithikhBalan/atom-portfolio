@@ -1,13 +1,13 @@
 export const siteConfig = {
-  name: 'Smart Intelligent Solution',
-  shortName: 'SIS',
-  tagline: 'Software Development & Digital Solutions Startup',
+  name: 'AUTUMN AI TECH',
+  shortName: 'AUTUMN',
+  tagline: 'Software Engineering & AI Solutions Company',
   description:
-    'We design, develop and deliver modern software, web and mobile solutions that help businesses grow in a digital world.',
-  url: 'https://smartintelligentsolution.com',
-  copyright: '© 2026 Smart Intelligent Solution. All rights reserved.',
+    'AUTUMN AI TECH designs, engineers, and delivers modern software, AI-enabled platforms, web applications, and mobile products built for lasting business growth.',
+  url: 'https://autumnaitech.com',
+  copyright: '© 2026 AUTUMN AI TECH. All rights reserved.',
   contact: {
-    email: 'contact@smartintelligentsolution.com',
+    email: 'contact@autumnaitech.com',
     emailNote: 'To be updated with live inbox',
     phone: 'To be updated',
     address: 'Location details to be updated',

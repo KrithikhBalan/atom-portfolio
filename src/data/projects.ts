@@ -30,7 +30,7 @@ export const projectsData: ProjectItem[] = [
     shortDescription:
       'A sample full-stack SaaS operations dashboard demonstrating real-time workflow tracking, role-based access, and modular reporting.',
     overview:
-      'This sample architecture showcases how Smart Intelligent Solution designs and engineers multi-role web portals. Built with clean component patterns, fast filtering, and responsive data tables, it serves as a reference blueprint for operations, logistics, or service-management web platforms.',
+      'This sample architecture showcases how AUTUMN AI TECH designs and engineers multi-role web portals. Built with clean component patterns, fast filtering, and responsive data tables, it serves as a reference blueprint for operations, logistics, or service-management web platforms.',
     scope: [
       'Responsive dashboard UI with dark/light clarity and accessible contrast',
       'Role-based navigation, permission guards, and audit trail views',

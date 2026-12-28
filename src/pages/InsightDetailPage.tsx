@@ -16,8 +16,8 @@ export function InsightDetailPage() {
     return (
       <section className="min-h-[70vh] flex flex-col items-center justify-center px-4 text-center pt-28">
         <SEO title="Article Not Found" />
-        <h1 className="font-heading text-3xl font-bold text-white">Article Not Found</h1>
-        <p className="mt-3 text-silver-300">Browse all engineering and design articles.</p>
+        <h1 className="font-heading text-3xl font-bold text-ink-900">Article Not Found</h1>
+        <p className="mt-3 text-ink-600">Browse all engineering and design articles.</p>
         <div className="mt-6">
           <Button to="/insights" iconLeft={<ArrowLeft className="h-4 w-4" />}>
             Back to Insights
@@ -39,31 +39,31 @@ export function InsightDetailPage() {
         description={article.excerpt}
         breadcrumbs={[{ label: 'Insights', to: '/insights' }, { label: article.category }]}
       >
-        <div className="flex flex-wrap items-center gap-4 text-xs text-silver-300">
+        <div className="flex flex-wrap items-center gap-4 text-xs text-ink-600">
           <Badge variant="blue">{article.category}</Badge>
           <span className="inline-flex items-center gap-1.5">
-            <Calendar className="h-3.5 w-3.5 text-[#F5C451]" /> {article.publishedDate}
+            <Calendar className="h-3.5 w-3.5 text-[#8C6310]" /> {article.publishedDate}
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <Clock className="h-3.5 w-3.5 text-[#F5C451]" /> {article.readTime}
+            <Clock className="h-3.5 w-3.5 text-[#8C6310]" /> {article.readTime}
           </span>
         </div>
       </PageHero>
 
-      <article className="py-20 bg-transparent">
+      <article className="py-20 bg-white">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-10">
-          <div className="space-y-5 text-base sm:text-[17px] text-silver-200 leading-relaxed">
+          <div className="space-y-5 text-base sm:text-[17px] text-ink-700 leading-relaxed">
             {article.content.map((para, idx) => (
               <p key={idx}>{para}</p>
             ))}
           </div>
 
           <GlassCard hoverGlow={false} className="p-7">
-            <h2 className="font-heading text-xl font-semibold text-white mb-4">Key Takeaways</h2>
+            <h2 className="font-heading text-xl font-semibold text-ink-900 mb-4">Key Takeaways</h2>
             <ul className="space-y-3">
               {article.keyTakeaways.map((point) => (
-                <li key={point} className="flex items-start gap-3 text-sm text-silver-200">
-                  <CheckCircle2 className="h-4 w-4 text-[#F5C451] shrink-0 mt-0.5" />
+                <li key={point} className="flex items-start gap-3 text-sm text-ink-700">
+                  <CheckCircle2 className="h-4 w-4 text-[#8C6310] shrink-0 mt-0.5" />
                   <span>{point}</span>
                 </li>
               ))}
@@ -77,14 +77,14 @@ export function InsightDetailPage() {
           </div>
 
           {/* More articles */}
-          <div className="pt-8 border-t border-white/10">
-            <h2 className="font-heading text-xl font-bold text-white mb-5">More Perspectives</h2>
+          <div className="pt-8 border-t border-alabaster-300">
+            <h2 className="font-heading text-xl font-bold text-ink-900 mb-5">More Perspectives</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               {more.map((m) => (
                 <Link key={m.slug} to={`/insights/${m.slug}`} className="group block">
                   <GlassCard className="p-5 h-full">
                     <Badge variant="blue" className="mb-2.5">{m.category}</Badge>
-                    <h3 className="font-heading text-base font-semibold text-white group-hover:text-[#F5C451] transition-colors">
+                    <h3 className="font-heading text-base font-semibold text-ink-900 group-hover:text-[#8C6310] transition-colors">
                       {m.title}
                     </h3>
                   </GlassCard>

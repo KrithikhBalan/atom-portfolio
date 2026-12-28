@@ -4,23 +4,28 @@
 
 @layer base {
   :root {
-    --bg-obsidian-deep: #0b0907;
-    --bg-obsidian-mid: #120f0a;
-    --gold-warm: #d99b26;
-    --gold-champagne: #f5c451;
-    --gold-light: #fde68a;
-    --ivory: #ede7dc;
+    --surface-white: #ffffff;
+    --surface-alabaster: #f7f5f0;
+    --surface-obsidian: #11100d;
+    --ink-primary: #141311;
+    --ink-secondary: #4a4741;
+    --border-hairline: #e5dfd3;
+    --bronze-accent: #8c6310;
+    --gold-highlight: #d9a438;
   }
 
   html {
-    background-color: #0b0907;
-    color: #ffffff;
+    background-color: #ffffff;
+    color: #141311;
     font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   body {
     overflow-x: hidden;
-    background: #0b0907;
+    background-color: #ffffff;
+    color: #141311;
   }
 
   h1,
@@ -30,114 +35,79 @@
   h5,
   h6 {
     font-family: 'Poppins', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.015em;
   }
 
-  /* Custom obsidian-gold scrollbar */
   ::-webkit-scrollbar {
     width: 9px;
   }
   ::-webkit-scrollbar-track {
-    background: #080705;
+    background: #f3f0e9;
   }
   ::-webkit-scrollbar-thumb {
-    background: #3d2f18;
+    background: #cbc3b4;
     border-radius: 9999px;
+    border: 2px solid #f3f0e9;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #d99b26;
+    background: #8c6310;
   }
 }
 
 @layer utilities {
+  /* High-contrast bronze accent gradient for white / light corporate sections */
   .text-gradient-blue {
-    background: linear-gradient(95deg, #fde68a 0%, #f5c451 48%, #d99b26 100%);
+    background: linear-gradient(95deg, #8c6310 0%, #b5841f 65%, #7a540b 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 
-  .text-gradient-animated {
-    background: linear-gradient(100deg, #d99b26 0%, #f5c451 40%, #fef3c7 65%, #d99b26 100%);
-    background-size: 200% auto;
+  /* Luminous champagne gold gradient for dark Hero / PageHero / Footer / CTA */
+  .text-gradient-gold {
+    background: linear-gradient(95deg, #f8e4b2 0%, #e4b550 50%, #c99224 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    animation: gradientShift 6s ease infinite;
   }
 
-  .glass-panel {
-    background: linear-gradient(
-      165deg,
-      rgba(18, 14, 9, 0.8) 0%,
-      rgba(8, 6, 4, 0.76) 100%
-    );
-    backdrop-filter: blur(10px) saturate(140%);
-    -webkit-backdrop-filter: blur(10px) saturate(140%);
-    border: 1px solid rgba(245, 196, 81, 0.28);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 248, 225, 0.16),
-      inset 0 -1px 0 rgba(0, 0, 0, 0.35),
-      0 16px 40px rgba(0, 0, 0, 0.5);
+  /* Clean executive light card */
+  .card-corporate {
+    background-color: #ffffff;
+    border: 1px solid #e5dfd3;
+    box-shadow: 0 1px 2px rgba(20, 19, 17, 0.04), 0 8px 24px rgba(20, 19, 17, 0.04);
   }
 
-  .ios-glass {
-    background: linear-gradient(
-      165deg,
-      rgba(18, 14, 9, 0.78) 0%,
-      rgba(8, 6, 4, 0.74) 100%
-    );
-    backdrop-filter: blur(10px) saturate(145%);
-    -webkit-backdrop-filter: blur(10px) saturate(145%);
-    border: 1px solid rgba(245, 196, 81, 0.26);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 248, 225, 0.14),
-      inset 0 -1px 0 rgba(0, 0, 0, 0.32),
-      0 14px 36px rgba(0, 0, 0, 0.48);
+  .card-corporate-hover {
+    transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
   }
 
-  .ios-glass-strong {
-    background: linear-gradient(
-      165deg,
-      rgba(14, 11, 7, 0.88) 0%,
-      rgba(7, 5, 4, 0.84) 100%
-    );
-    backdrop-filter: blur(12px) saturate(150%);
-    -webkit-backdrop-filter: blur(12px) saturate(150%);
-    border-color: rgba(245, 196, 81, 0.26);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 248, 225, 0.14),
-      0 14px 36px rgba(0, 0, 0, 0.55);
+  .card-corporate-hover:hover {
+    border-color: #c7a04a;
+    box-shadow: 0 4px 12px rgba(20, 19, 17, 0.05), 0 18px 36px rgba(20, 19, 17, 0.08);
+    transform: translateY(-2px);
   }
 
-  .glass-tile {
-    background: linear-gradient(
-      145deg,
-      rgba(245, 196, 81, 0.18) 0%,
-      rgba(16, 13, 9, 0.68) 55%,
-      rgba(217, 155, 38, 0.14) 100%
-    );
-    border: 1px solid rgba(245, 208, 118, 0.45);
-    box-shadow:
-      0 8px 30px rgba(8, 6, 4, 0.65),
-      inset 0 1px 1px rgba(254, 243, 199, 0.32),
-      0 0 24px rgba(245, 196, 81, 0.18);
+  /* Dark obsidian surfaces (kept for Hero, PageHero, CTA, Footer) */
+  .surface-obsidian-glass {
+    background: rgba(17, 16, 13, 0.86);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
   }
 
   .bg-grid-subtle {
     background-image:
-      linear-gradient(to right, rgba(245, 196, 81, 0.035) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(245, 196, 81, 0.035) 1px, transparent 1px);
+      linear-gradient(to right, rgba(20, 19, 17, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(20, 19, 17, 0.04) 1px, transparent 1px);
     background-size: 48px 48px;
   }
-}
 
-@keyframes gradientShift {
-  0%,
-  100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
+  .bg-grid-dark {
+    background-image:
+      linear-gradient(to right, rgba(217, 164, 56, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(217, 164, 56, 0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
   }
 }
 
@@ -151,12 +121,12 @@
 }
 
 .animate-marquee {
-  animation: marqueeScroll 32s linear infinite;
+  animation: marqueeScroll 34s linear infinite;
   will-change: transform;
 }
 
 .animate-marquee-slow {
-  animation: marqueeScroll 42s linear infinite;
+  animation: marqueeScroll 44s linear infinite;
   will-change: transform;
 }
 
@@ -167,8 +137,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
-  .animate-marquee-slow,
-  .text-gradient-animated {
+  .animate-marquee-slow {
     animation: none !important;
   }
 }

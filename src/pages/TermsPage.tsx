@@ -8,33 +8,33 @@ export function TermsPage() {
       <SEO
         title="Terms of Service"
         path="/terms"
-        description="Terms of Service for Smart Intelligent Solution."
+        description="Terms of Service for AUTUMN AI TECH."
       />
 
       <PageHero
         eyebrow="LEGAL"
         title="Terms of"
         highlight="Service"
-        description="Standard terms governing the use of the Smart Intelligent Solution website."
+        description="Standard terms governing the use of the AUTUMN AI TECH website."
         breadcrumbs={[{ label: 'Terms of Service' }]}
       />
 
-      <section className="py-20 bg-transparent">
+      <section className="py-20 bg-white">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <GlassCard hoverGlow={false} className="p-7 sm:p-10 space-y-6 text-sm sm:text-base text-silver-300 leading-relaxed">
-            <p className="text-xs text-silver-400">Last updated: 2026</p>
+          <GlassCard hoverGlow={false} className="p-7 sm:p-10 space-y-6 text-sm sm:text-base text-ink-600 leading-relaxed">
+            <p className="text-xs text-ink-500">Last updated: 2026</p>
             <div>
-              <h2 className="font-heading text-xl font-semibold text-white mb-2">
+              <h2 className="font-heading text-xl font-semibold text-ink-900 mb-2">
                 1. Website Content
               </h2>
               <p>
                 All brand assets, text, UI previews, and sample architectural blueprints on this
-                website belong to Smart Intelligent Solution unless otherwise noted. Sample
+                website belong to AUTUMN AI TECH unless otherwise noted. Sample
                 projects are provided purely to illustrate technical capabilities.
               </p>
             </div>
             <div>
-              <h2 className="font-heading text-xl font-semibold text-white mb-2">
+              <h2 className="font-heading text-xl font-semibold text-ink-900 mb-2">
                 2. Project Engagements
               </h2>
               <p>
@@ -44,13 +44,13 @@ export function TermsPage() {
               </p>
             </div>
             <div>
-              <h2 className="font-heading text-xl font-semibold text-white mb-2">
+              <h2 className="font-heading text-xl font-semibold text-ink-900 mb-2">
                 3. Contact
               </h2>
               <p>
                 Questions regarding these terms may be sent to{' '}
-                <a href="mailto:contact@smartintelligentsolution.com" className="text-[#F5C451] underline">
-                  contact@smartintelligentsolution.com
+                <a href="mailto:contact@autumnaitech.com" className="text-[#8C6310] underline">
+                  contact@autumnaitech.com
                 </a>
                 .
               </p>

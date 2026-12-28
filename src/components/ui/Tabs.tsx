@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 
-export interface TabOption {
+interface TabOption {
   id: string;
   label: string;
 }
@@ -23,7 +23,7 @@ export function Tabs({
   return (
     <div
       role="tablist"
-      className={`inline-flex flex-wrap items-center justify-center gap-1.5 rounded-full bg-[#0A0805]/78 p-1.5 border border-[#F5C451]/22 ${className}`}
+      className={`inline-flex flex-wrap items-center justify-center gap-1 rounded-full bg-alabaster-200 p-1.5 border border-alabaster-300 ${className}`}
     >
       {tabs.map((tab) => {
         const isActive = tab.id === activeTab;
@@ -34,15 +34,15 @@ export function Tabs({
             type="button"
             aria-selected={isActive}
             onClick={() => onChange(tab.id)}
-            className={`relative rounded-full px-4 py-2 text-xs sm:text-sm font-medium transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C451] ${
-              isActive ? 'text-[#0B0907] font-semibold' : 'text-silver-300 hover:text-white'
+            className={`relative rounded-full px-4 py-2 text-xs sm:text-sm font-medium transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B5841F] ${
+              isActive ? 'text-white' : 'text-ink-600 hover:text-ink-950'
             }`}
           >
             {isActive && (
               <motion.span
                 layoutId={layoutId}
-                transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                className="absolute inset-0 rounded-full bg-gradient-to-r from-[#D99B26] via-[#EAB308] to-[#F5D076] shadow-[0_4px_16px_rgba(217,155,38,0.45)]"
+                transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                className="absolute inset-0 rounded-full bg-obsidian-900 shadow-card"
               />
             )}
             <span className="relative z-10">{tab.label}</span>

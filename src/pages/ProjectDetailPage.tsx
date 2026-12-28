@@ -17,8 +17,8 @@ export function ProjectDetailPage() {
     return (
       <section className="min-h-[70vh] flex flex-col items-center justify-center px-4 text-center pt-28">
         <SEO title="Project Not Found" />
-        <h1 className="font-heading text-3xl font-bold text-white">Project Not Found</h1>
-        <p className="mt-3 text-silver-300">Explore our sample projects and capability blueprints.</p>
+        <h1 className="font-heading text-3xl font-bold text-ink-900">Project Not Found</h1>
+        <p className="mt-3 text-ink-600">Explore our sample projects and capability blueprints.</p>
         <div className="mt-6">
           <Button to="/projects" iconLeft={<ArrowLeft className="h-4 w-4" />}>
             Back to Projects
@@ -46,7 +46,7 @@ export function ProjectDetailPage() {
         </div>
       </PageHero>
 
-      <section className="py-20 bg-transparent">
+      <section className="py-20 bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
           {project.isSample && (
             <div className="flex items-start gap-3 rounded-2xl border border-amber-400/30 bg-amber-400/10 p-4 text-xs sm:text-sm text-amber-100">
@@ -70,15 +70,15 @@ export function ProjectDetailPage() {
             </div>
 
             <div className="lg:col-span-6 space-y-5">
-              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-white">
+              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-ink-900">
                 Architecture Overview
               </h2>
-              <p className="text-sm sm:text-base text-silver-300 leading-relaxed">
+              <p className="text-sm sm:text-base text-ink-600 leading-relaxed">
                 {project.overview}
               </p>
 
               <div>
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-silver-400 mb-3">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-ink-500 mb-3">
                   Technology Stack
                 </h3>
                 <div className="flex flex-wrap gap-2">
@@ -94,11 +94,11 @@ export function ProjectDetailPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <GlassCard hoverGlow={false} className="p-7">
-              <h3 className="font-heading text-xl font-semibold text-white mb-4">Project Scope</h3>
+              <h3 className="font-heading text-xl font-semibold text-ink-900 mb-4">Project Scope</h3>
               <ul className="space-y-3">
                 {project.scope.map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-sm text-silver-200">
-                    <CheckCircle2 className="h-4 w-4 text-[#F5C451] shrink-0 mt-0.5" />
+                  <li key={item} className="flex items-start gap-3 text-sm text-ink-700">
+                    <CheckCircle2 className="h-4 w-4 text-[#8C6310] shrink-0 mt-0.5" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -106,12 +106,12 @@ export function ProjectDetailPage() {
             </GlassCard>
 
             <GlassCard hoverGlow={false} className="p-7">
-              <h3 className="font-heading text-xl font-semibold text-white mb-4">
+              <h3 className="font-heading text-xl font-semibold text-ink-900 mb-4">
                 Capabilities Demonstrated
               </h3>
               <ul className="space-y-3">
                 {project.capabilitiesDemonstrated.map((cap) => (
-                  <li key={cap} className="flex items-start gap-3 text-sm text-silver-200">
+                  <li key={cap} className="flex items-start gap-3 text-sm text-ink-700">
                     <CheckCircle2 className="h-4 w-4 text-[#D99B26] shrink-0 mt-0.5" />
                     <span>{cap}</span>
                   </li>

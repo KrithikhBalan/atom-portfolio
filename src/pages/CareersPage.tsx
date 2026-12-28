@@ -58,11 +58,11 @@ export function CareersPage() {
       <SEO
         title="Careers"
         path="/careers"
-        description="Explore open software engineering, UI/UX design, and mobile development roles at Smart Intelligent Solution."
+        description="Explore open software engineering, UI/UX design, and mobile development roles at ATOM AI TECH."
       />
 
       <PageHero
-        eyebrow="CAREERS AT SMART INTELLIGENT SOLUTION"
+        eyebrow="CAREERS AT ATOM AI TECH"
         title="Grow With a Modern"
         highlight="Technology Startup"
         description="We value thoughtful builders who care about clean code, intuitive user experiences, and solving real-world problems."
@@ -70,7 +70,7 @@ export function CareersPage() {
       />
 
       {/* Culture & Benefits */}
-      <section className="py-20 bg-transparent">
+      <section className="py-20 bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="OUR CULTURE"
@@ -88,11 +88,11 @@ export function CareersPage() {
             {careerBenefits.map((b) => (
               <motion.div key={b.title} variants={fadeUp}>
                 <GlassCard className="h-full p-6">
-                  <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[#D99B26]/15 border border-[#F5C451]/35 text-[#F5C451]">
+                  <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-bronze-50 border border-bronze-200 text-[#8C6310]">
                     <Sparkles className="h-5 w-5" />
                   </div>
-                  <h3 className="font-heading text-base font-semibold text-white">{b.title}</h3>
-                  <p className="mt-2 text-sm text-silver-300 leading-relaxed">{b.description}</p>
+                  <h3 className="font-heading text-base font-semibold text-ink-900">{b.title}</h3>
+                  <p className="mt-2 text-sm text-ink-600 leading-relaxed">{b.description}</p>
                 </GlassCard>
               </motion.div>
             ))}
@@ -101,7 +101,7 @@ export function CareersPage() {
       </section>
 
       {/* Open Roles */}
-      <section className="py-20 bg-[#090806]/20 border-t border-white/[0.08]">
+      <section className="py-20 bg-alabaster-100 border-t border-alabaster-300">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="OPEN POSITIONS"
@@ -118,15 +118,15 @@ export function CareersPage() {
                     <div className="flex flex-wrap items-center gap-2">
                       <Badge variant="blue">{role.department}</Badge>
                       <Badge variant="cyan">{role.type}</Badge>
-                      <span className="inline-flex items-center gap-1 text-xs text-silver-400">
+                      <span className="inline-flex items-center gap-1 text-xs text-ink-500">
                         <MapPin className="h-3.5 w-3.5" /> {role.location}
                       </span>
                     </div>
-                    <h3 className="font-heading text-xl font-semibold text-white">{role.title}</h3>
-                    <p className="text-sm text-silver-300 leading-relaxed">{role.summary}</p>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 text-xs text-silver-300">
+                    <h3 className="font-heading text-xl font-semibold text-ink-900">{role.title}</h3>
+                    <p className="text-sm text-ink-600 leading-relaxed">{role.summary}</p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 text-xs text-ink-600">
                       <div>
-                        <p className="font-semibold text-silver-100 mb-1.5">Key Responsibilities</p>
+                        <p className="font-semibold text-ink-900 mb-1.5">Key Responsibilities</p>
                         <ul className="space-y-1 list-disc list-inside">
                           {role.responsibilities.map((r) => (
                             <li key={r}>{r}</li>
@@ -134,7 +134,7 @@ export function CareersPage() {
                         </ul>
                       </div>
                       <div>
-                        <p className="font-semibold text-silver-100 mb-1.5">What We Look For</p>
+                        <p className="font-semibold text-ink-900 mb-1.5">What We Look For</p>
                         <ul className="space-y-1 list-disc list-inside">
                           {role.requirements.map((r) => (
                             <li key={r}>{r}</li>
@@ -169,14 +169,14 @@ export function CareersPage() {
       >
         {submitted ? (
           <div className="py-8 text-center space-y-4">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#F5C451]/15 border border-[#F5C451]/40 text-[#FDE68A]">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-bronze-50 border border-bronze-200 text-[#8C6310]">
               <CheckCircle2 className="h-7 w-7" />
             </div>
-            <h4 className="font-heading text-xl font-bold text-white">Application Recorded</h4>
-            <p className="text-sm text-silver-300 max-w-md mx-auto">
-              Thank you for your interest in Smart Intelligent Solution! You can also email your CV
+            <h4 className="font-heading text-xl font-bold text-ink-900">Application Recorded</h4>
+            <p className="text-sm text-ink-600 max-w-md mx-auto">
+              Thank you for your interest in ATOM AI TECH! You can also email your CV
               or portfolio directly to{' '}
-              <a href={`mailto:${siteConfig.contact.email}`} className="text-[#F5C451] underline">
+              <a href={`mailto:${siteConfig.contact.email}`} className="text-[#8C6310] underline">
                 {siteConfig.contact.email}
               </a>
               .
@@ -187,10 +187,10 @@ export function CareersPage() {
           </div>
         ) : (
           <form onSubmit={handleApplySubmit} className="space-y-4" noValidate>
-            <div className="flex items-center gap-2 rounded-xl bg-white/[0.04] border border-white/10 px-4 py-2.5 text-xs text-silver-300">
-              <Briefcase className="h-4 w-4 text-[#F5C451]" />
+            <div className="flex items-center gap-2 rounded-xl bg-alabaster-100 border border-alabaster-300 px-4 py-2.5 text-xs text-ink-600">
+              <Briefcase className="h-4 w-4 text-[#8C6310]" />
               <span>
-                Role: <strong className="text-white">{selectedRole?.title}</strong> ({selectedRole?.location})
+                Role: <strong className="text-ink-900">{selectedRole?.title}</strong> ({selectedRole?.location})
               </span>
             </div>
 

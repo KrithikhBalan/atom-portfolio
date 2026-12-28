@@ -3,74 +3,75 @@ import { Link } from 'react-router-dom';
 interface LogoProps {
   className?: string;
   compact?: boolean;
+  tone?: 'light' | 'dark';
 }
 
 /**
- * Reusable brand Logo component for Smart Intelligent Solution.
- * Renders the crisp vector 3D hexagonal ribbon "S" mark in brushed silver & champagne gold
- * (no /logo.png probe so live deployments avoid unnecessary 404 requests).
+ * Official geometric brand emblem & wordmark for ATOM AI TECH.
+ * tone="light" renders crisp white/gold text for dark Hero, PageHero, and Footer.
+ * tone="dark" renders deep ink/bronze text for scrolled white executive Navbar.
  */
-export function Logo({ className = '', compact = false }: LogoProps) {
+export function Logo({ className = '', compact = false, tone = 'light' }: LogoProps) {
+  const isLight = tone === 'light';
+
   return (
     <Link
       to="/"
-      className={`group inline-flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C451] rounded-lg ${className}`}
-      aria-label="Smart Intelligent Solution Home"
+      className={`group inline-flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B5841F] rounded-lg ${className}`}
+      aria-label="ATOM AI TECH Home"
     >
-      <div className="relative flex h-10 w-10 shrink-0 items-center justify-center transition-transform duration-300 group-hover:scale-105">
-          <svg
-            viewBox="0 0 64 64"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            className="h-10 w-10 drop-shadow-[0_0_12px_rgba(245,196,81,0.4)]"
-            aria-hidden="true"
-          >
-            <defs>
-              <linearGradient id="sis-gold-top" x1="10" y1="6" x2="54" y2="34" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#FDE68A" />
-                <stop offset="55%" stopColor="#F5C451" />
-                <stop offset="100%" stopColor="#B47B14" />
-              </linearGradient>
-              <linearGradient id="sis-silver-bot" x1="12" y1="30" x2="54" y2="58" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#FFFFFF" />
-                <stop offset="50%" stopColor="#E5DDD0" />
-                <stop offset="100%" stopColor="#8C7E6A" />
-              </linearGradient>
-              <linearGradient id="sis-ribbon-mid" x1="18" y1="22" x2="46" y2="44" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#D99B26" />
-                <stop offset="100%" stopColor="#FDE68A" />
-              </linearGradient>
-            </defs>
-            <path
-              d="M32 6L52 17.5V26L32 14.5L19 22L32 29.5L19 37L11 32.5V17.5L32 6Z"
-              fill="url(#sis-gold-top)"
-            />
-            <path
-              d="M32 6L52 17.5L46 21L32 13L17 21.5L11 17.5L32 6Z"
-              fill="#FFFFFF"
-              fillOpacity="0.25"
-            />
-            <path
-              d="M32 58L11 46V37.5L32 49L45 41.5L32 34L45 26.5L52 30.5V46L32 58Z"
-              fill="url(#sis-silver-bot)"
-            />
-            <path
-              d="M19 22L45 37V45L19 30V22Z"
-              fill="url(#sis-ribbon-mid)"
-            />
-          </svg>
-        </div>
+      <div className="relative flex h-9 w-9 shrink-0 items-center justify-center transition-transform duration-300 group-hover:scale-105">
+        <svg
+          viewBox="0 0 64 64"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          className="h-9 w-9"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="atom-gold" x1="12" y1="6" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#F0C665" />
+              <stop offset="55%" stopColor="#D9A438" />
+              <stop offset="100%" stopColor="#8C6310" />
+            </linearGradient>
+            <linearGradient id="atom-metal" x1="12" y1="18" x2="48" y2="58" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor={isLight ? '#FFFFFF' : '#2E2A23'} />
+              <stop offset="100%" stopColor={isLight ? '#C9C2B6' : '#11100D'} />
+            </linearGradient>
+          </defs>
+          {/* Outer architectural prism */}
+          <rect
+            x="4"
+            y="4"
+            width="56"
+            height="56"
+            rx="14"
+            fill={isLight ? 'rgba(217, 164, 56, 0.14)' : '#11100D'}
+            stroke="url(#atom-gold)"
+            strokeWidth="2"
+          />
+          {/* Geometric "A" monogram */}
+          <path d="M32 14L49 48H40.5L32 30.5L23.5 48H15L32 14Z" fill="url(#atom-gold)" />
+          {/* Precision horizontal crossbar */}
+          <path d="M24 39.5H40L37.5 45H26.5L24 39.5Z" fill={isLight ? '#FFFFFF' : '#F0C665'} />
+        </svg>
+      </div>
 
       {!compact && (
-        <div className="flex flex-col leading-[1.06] tracking-[0.07em] font-heading">
-          <span className="text-[11px] sm:text-xs font-bold text-[#FFFDF7] drop-shadow-[0_1px_6px_rgba(0,0,0,0.65)]">
-            SMART
+        <div className="flex flex-col leading-[1.06] tracking-[0.08em] font-heading">
+          <span
+            className={`text-[13px] font-bold ${
+              isLight ? 'text-white' : 'text-ink-900'
+            }`}
+          >
+            ATOM
           </span>
-          <span className="text-[11px] sm:text-xs font-bold text-[#FFFDF7] drop-shadow-[0_1px_6px_rgba(0,0,0,0.65)]">
-            INTELLIGENT
-          </span>
-          <span className="text-[11px] sm:text-xs font-bold text-[#FCD34D] drop-shadow-[0_0_10px_rgba(245,196,81,0.5)]">
-            SOLUTION
+          <span
+            className={`text-[10px] font-semibold tracking-[0.22em] ${
+              isLight ? 'text-[#E6BF67]' : 'text-[#8C6310]'
+            }`}
+          >
+            AI TECH
           </span>
         </div>
       )}

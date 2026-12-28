@@ -12,7 +12,7 @@ interface DeviceMockupProps {
 export function DeviceMockup({
   type,
   accent = '#F5C451',
-  label = 'SIS Interface Preview',
+  label = 'ATOM Interface Preview',
   imageUrl,
 }: DeviceMockupProps) {
   if (type === 'phone') {

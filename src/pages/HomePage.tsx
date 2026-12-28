@@ -17,7 +17,7 @@ export function HomePage() {
     <>
       <SEO
         path="/"
-        description="Smart Intelligent Solution is a software development and digital solutions startup designing, developing, and delivering modern software, web, and mobile solutions."
+        description="ATOM AI TECH designs, engineers, and delivers modern software, AI-enabled platforms, web applications, and mobile products built for lasting business growth."
       />
       <HeroSection />
       <IntroSection />
@@ -33,9 +33,9 @@ export function HomePage() {
       <CTABanner
         eyebrow="START YOUR PROJECT"
         title="Let's build something"
-        highlight="intelligent together"
-        description="Have a software idea, website refresh, or digital product on your roadmap? Tell us what you are building and let us craft the right solution."
-        primaryLabel="Contact Us"
+        highlight="remarkable together"
+        description="Have a software idea, website refresh, or AI initiative on your roadmap? Share your goals with ATOM AI TECH and let's plan the right solution."
+        primaryLabel="Schedule a Consultation"
         primaryTo="/contact"
         secondaryLabel="Explore Services"
         secondaryTo="/services"

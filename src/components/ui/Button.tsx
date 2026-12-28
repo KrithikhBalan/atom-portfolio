@@ -2,7 +2,7 @@ import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 
-type ButtonVariant = 'primary' | 'white' | 'secondary' | 'ghost';
+type ButtonVariant = 'primary' | 'gold' | 'white' | 'secondary' | 'heroOutline' | 'ghost';
 type ButtonSize = 'sm' | 'md' | 'lg';
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -18,19 +18,23 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    'bg-gradient-to-r from-[#C88A1E] via-[#EAB308] to-[#F5D076] text-[#0B0907] font-semibold shadow-[0_6px_24px_rgba(217,155,38,0.4)] hover:shadow-[0_8px_30px_rgba(245,208,118,0.5)] border border-[#FDE68A]/40',
+    'bg-obsidian-900 text-white hover:bg-[#8C6310] border border-obsidian-900 hover:border-[#8C6310] shadow-card',
+  gold:
+    'bg-[#D9A438] text-obsidian-950 font-semibold hover:bg-[#F0C665] border border-[#E6BF67]/40 shadow-[0_6px_22px_rgba(217,164,56,0.3)]',
   white:
-    'bg-white text-[#0B0907] hover:bg-[#FAF8F5] shadow-[0_8px_28px_rgba(255,255,255,0.18)] font-semibold',
+    'bg-white text-obsidian-950 hover:bg-alabaster-100 shadow-card font-semibold border border-white',
   secondary:
-    'bg-[#0B0907]/55 text-white border border-white/25 hover:border-[#F5C451] hover:bg-[#D99B26]/20',
+    'bg-white text-ink-900 border border-alabaster-300 hover:border-[#B5841F] hover:text-[#8C6310] hover:bg-bronze-50/60',
+  heroOutline:
+    'bg-white/10 text-white border border-white/30 hover:border-[#E6BF67] hover:bg-white/15',
   ghost:
-    'bg-transparent text-silver-200 hover:text-white hover:bg-white/5',
+    'bg-transparent text-ink-700 hover:text-ink-950 hover:bg-alabaster-100',
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
   sm: 'px-4 py-2 text-xs',
-  md: 'px-6 py-3 text-sm',
-  lg: 'px-7 py-3.5 text-sm sm:text-base',
+  md: 'px-5 py-2.5 text-sm',
+  lg: 'px-7 py-3.5 text-sm sm:text-[15px]',
 };
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
@@ -47,19 +51,23 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
   },
   ref
 ) {
-  const baseClasses = `inline-flex items-center justify-center gap-2 rounded-full font-medium transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C451] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0907] disabled:opacity-50 disabled:pointer-events-none ${variantClasses[variant]} ${sizeClasses[size]} ${className}`;
+  const baseClasses = `inline-flex items-center justify-center gap-2 rounded-full font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B5841F] focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none ${variantClasses[variant]} ${sizeClasses[size]} ${className}`;
 
   const content = (
     <>
       {iconLeft && <span className="inline-flex shrink-0">{iconLeft}</span>}
       <span>{children}</span>
-      {iconRight && <span className="inline-flex shrink-0 transition-transform duration-300 group-hover:translate-x-0.5">{iconRight}</span>}
+      {iconRight && (
+        <span className="inline-flex shrink-0 transition-transform duration-200 group-hover:translate-x-0.5">
+          {iconRight}
+        </span>
+      )}
     </>
   );
 
   if (to) {
     return (
-      <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className="inline-block">
+      <motion.div whileHover={{ scale: 1.015 }} whileTap={{ scale: 0.985 }} className="inline-block">
         <Link to={to} className={`group ${baseClasses}`}>
           {content}
         </Link>
@@ -69,7 +77,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
 
   if (href) {
     return (
-      <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className="inline-block">
+      <motion.div whileHover={{ scale: 1.015 }} whileTap={{ scale: 0.985 }} className="inline-block">
         <a href={href} target="_blank" rel="noopener noreferrer" className={`group ${baseClasses}`}>
           {content}
         </a>
@@ -80,8 +88,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
   return (
     <motion.button
       ref={ref}
-      whileHover={{ scale: 1.02 }}
-      whileTap={{ scale: 0.98 }}
+      whileHover={{ scale: 1.015 }}
+      whileTap={{ scale: 0.985 }}
       className={`group ${baseClasses}`}
       {...(rest as Record<string, unknown>)}
     >

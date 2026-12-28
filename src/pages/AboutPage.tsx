@@ -91,11 +91,11 @@ export function AboutPage() {
       <SEO
         title="About Us"
         path="/about"
-        description="Learn about Smart Intelligent Solution—our startup story, mission, vision, values, and how we take software ideas from discovery to support."
+        description="Learn about ATOM AI TECH—our startup story, mission, vision, values, and how we take software ideas from discovery to support."
       />
 
       <PageHero
-        eyebrow="ABOUT SMART INTELLIGENT SOLUTION"
+        eyebrow="ABOUT ATOM AI TECH"
         title="Engineering Modern Digital"
         highlight="Foundations"
         description="We are a software development and digital solutions startup focused on helping businesses build reliable web, mobile, software, and brand experiences."
@@ -103,7 +103,7 @@ export function AboutPage() {
       />
 
       {/* Story + Mission/Vision */}
-      <section className="py-20 sm:py-24 bg-transparent">
+      <section className="py-20 sm:py-24 bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <motion.div
@@ -113,18 +113,18 @@ export function AboutPage() {
               viewport={defaultViewport}
               className="lg:col-span-6 space-y-5"
             >
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#F5C451]">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8C6310]">
                 OUR STORY
               </p>
-              <h2 className="font-heading text-3xl sm:text-4xl font-bold text-white leading-tight">
+              <h2 className="font-heading text-3xl sm:text-4xl font-bold text-ink-900 leading-tight">
                 Started With a Simple Goal: Build Software That Works Beautifully
               </h2>
-              <p className="text-sm sm:text-base text-silver-300 leading-relaxed">
-                Smart Intelligent Solution was founded as an independent technology studio and
+              <p className="text-sm sm:text-base text-ink-600 leading-relaxed">
+                ATOM AI TECH was founded as an independent technology studio and
                 software startup to bridge the gap between sharp visual design and dependable
                 full-stack engineering.
               </p>
-              <p className="text-sm sm:text-base text-silver-300 leading-relaxed">
+              <p className="text-sm sm:text-base text-ink-600 leading-relaxed">
                 Too often, growing businesses have to coordinate separately between web designers,
                 mobile developers, cloud engineers, and media creators. We bring these capabilities
                 together in one cohesive workflow—making it straightforward to launch, brand, and
@@ -142,12 +142,12 @@ export function AboutPage() {
               <motion.div variants={fadeUp}>
                 <GlassCard className="p-6">
                   <div className="flex items-start gap-4">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#D99B26]/20 border border-[#F5C451]/40 text-[#F5C451]">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-bronze-50 border border-bronze-200 text-[#8C6310]">
                       <Compass className="h-5 w-5" />
                     </div>
                     <div>
-                      <h3 className="font-heading text-lg font-semibold text-white">Our Mission</h3>
-                      <p className="mt-1.5 text-sm text-silver-300 leading-relaxed">
+                      <h3 className="font-heading text-lg font-semibold text-ink-900">Our Mission</h3>
+                      <p className="mt-1.5 text-sm text-ink-600 leading-relaxed">
                         To design, develop, and deliver modern software, web, and mobile solutions
                         that empower organizations to operate smarter and communicate clearly in a
                         digital world.
@@ -160,12 +160,12 @@ export function AboutPage() {
               <motion.div variants={fadeUp}>
                 <GlassCard className="p-6">
                   <div className="flex items-start gap-4">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F5C451]/20 border border-[#FDE68A]/40 text-[#FDE68A]">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-bronze-50 border border-[#FDE68A]/40 text-[#8C6310]">
                       <Eye className="h-5 w-5" />
                     </div>
                     <div>
-                      <h3 className="font-heading text-lg font-semibold text-white">Our Vision</h3>
-                      <p className="mt-1.5 text-sm text-silver-300 leading-relaxed">
+                      <h3 className="font-heading text-lg font-semibold text-ink-900">Our Vision</h3>
+                      <p className="mt-1.5 text-sm text-ink-600 leading-relaxed">
                         To grow into a trusted technology partner known for engineering integrity,
                         human-centered UI/UX craft, and dependable long-term digital solutions.
                       </p>
@@ -179,7 +179,7 @@ export function AboutPage() {
       </section>
 
       {/* Core Values */}
-      <section className="py-20 sm:py-24 bg-[#090806]/20 border-y border-white/[0.08]">
+      <section className="py-20 sm:py-24 bg-alabaster-100 border-y border-alabaster-300">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="OUR VALUES"
@@ -199,11 +199,11 @@ export function AboutPage() {
               return (
                 <motion.div key={v.title} variants={fadeUp}>
                   <GlassCard className="h-full p-6">
-                    <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-[#D99B26]/15 border border-[#F5C451]/35 text-[#F5C451]">
+                    <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-bronze-50 border border-bronze-200 text-[#8C6310]">
                       <Icon className="h-5 w-5" />
                     </div>
-                    <h3 className="font-heading text-base font-semibold text-white">{v.title}</h3>
-                    <p className="mt-2 text-sm text-silver-300 leading-relaxed">{v.description}</p>
+                    <h3 className="font-heading text-base font-semibold text-ink-900">{v.title}</h3>
+                    <p className="mt-2 text-sm text-ink-600 leading-relaxed">{v.description}</p>
                   </GlassCard>
                 </motion.div>
               );
@@ -213,7 +213,7 @@ export function AboutPage() {
       </section>
 
       {/* How We Work Timeline */}
-      <section className="py-20 sm:py-24 bg-transparent">
+      <section className="py-20 sm:py-24 bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="HOW WE WORK"
@@ -235,15 +235,15 @@ export function AboutPage() {
                 <motion.div key={step.phase} variants={fadeUp}>
                   <GlassCard className="h-full p-5 relative">
                     <div className="flex items-center justify-between mb-4">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#D99B26]/20 border border-[#F5C451]/40 text-[#F5C451]">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-bronze-50 border border-bronze-200 text-[#8C6310]">
                         <Icon className="h-5 w-5" />
                       </div>
-                      <span className="font-heading text-xl font-bold text-white/20">
+                      <span className="font-heading text-xl font-bold text-ink-900/20">
                         {step.phase}
                       </span>
                     </div>
-                    <h3 className="font-heading text-lg font-semibold text-white">{step.title}</h3>
-                    <p className="mt-2 text-xs sm:text-sm text-silver-300 leading-relaxed">
+                    <h3 className="font-heading text-lg font-semibold text-ink-900">{step.title}</h3>
+                    <p className="mt-2 text-xs sm:text-sm text-ink-600 leading-relaxed">
                       {step.description}
                     </p>
                   </GlassCard>
@@ -255,19 +255,19 @@ export function AboutPage() {
       </section>
 
       {/* Growing Team / Open Positions Prompt (no fake profiles) */}
-      <section className="py-16 bg-[#090806]/20 border-t border-white/[0.08]">
+      <section className="py-16 bg-alabaster-100 border-t border-alabaster-300">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <GlassCard hoverGlow={false} className="p-8 sm:p-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
             <div className="flex items-start gap-4 max-w-2xl">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#F5C451]/15 border border-[#F5C451]/35 text-[#FDE68A]">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-bronze-50 border border-bronze-200 text-[#8C6310]">
                 <Users className="h-6 w-6" />
               </div>
               <div>
-                <h2 className="font-heading text-2xl font-bold text-white">
+                <h2 className="font-heading text-2xl font-bold text-ink-900">
                   We Are Growing Our Founding Team
                 </h2>
-                <p className="mt-2 text-sm text-silver-300 leading-relaxed">
-                  Smart Intelligent Solution is actively welcoming talented developers, UI/UX
+                <p className="mt-2 text-sm text-ink-600 leading-relaxed">
+                  ATOM AI TECH is actively welcoming talented developers, UI/UX
                   designers, and creative specialists. Explore our open roles to collaborate with us.
                 </p>
               </div>

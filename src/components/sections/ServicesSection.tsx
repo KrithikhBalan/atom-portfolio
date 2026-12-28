@@ -3,10 +3,9 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   ArrowRight,
-  ArrowUpRight,
   BookOpen,
   Box,
-  CheckCircle2,
+  Check,
   Code2,
   Cpu,
   Film,
@@ -19,10 +18,9 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { servicesData, type ServiceItem } from '@/data/services';
-import { fadeUp, defaultViewport } from '@/lib/animations';
+import { fadeUp, staggerContainer, defaultViewport } from '@/lib/animations';
 
 export const serviceIconMap: Record<ServiceItem['iconName'], LucideIcon> = {
   Code2,
@@ -38,151 +36,129 @@ export const serviceIconMap: Record<ServiceItem['iconName'], LucideIcon> = {
   Cpu,
 };
 
+const GROUPS = [
+  { id: 'all', label: 'All Services (11)' },
+  { id: 'Engineering', label: 'Engineering' },
+  { id: 'Product & Design', label: 'Design & Creative' },
+  { id: 'Growth & Media', label: 'Marketing & Solutions' },
+] as const;
+
+function matchesGroup(service: ServiceItem, groupId: string) {
+  if (groupId === 'all') return true;
+  if (groupId === 'Engineering') {
+    return ['Software Engineering', 'Web Solutions', 'Mobile Solutions', 'Product Engineering'].includes(
+      service.category
+    ) || service.title.includes('Software') || service.title.includes('Web') || service.title.includes('Mobile') || service.title.includes('Technology');
+  }
+  if (groupId === 'Product & Design') {
+    return ['Design', 'Branding', 'Creative', 'Product'].some((k) =>
+      service.category.toLowerCase().includes(k.toLowerCase()) || service.title.toLowerCase().includes(k.toLowerCase())
+    );
+  }
+  return ['Marketing', 'Media', 'Editing', 'Advertising', 'Solutions'].some((k) =>
+    service.category.toLowerCase().includes(k.toLowerCase()) || service.title.toLowerCase().includes(k.toLowerCase())
+  );
+}
+
 /**
- * Modern editorial split-spotlight Services layout:
- * Left: sleek numbered architectural index (01-11).
- * Right: sticky floating glass spotlight showing deliverables & stack.
+ * Clean, high-trust corporate 3-column Services catalog.
+ * Displays clear scope, 3 concrete deliverables per card, and direct detail navigation
+ * so prospective clients immediately understand every capability without needing to hover.
  */
 export function ServicesSection() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const activeService = servicesData[activeIndex];
-  const ActiveIcon = serviceIconMap[activeService.iconName];
+  const [activeGroup, setActiveGroup] = useState<string>('all');
+  const visible = servicesData.filter((s) => matchesGroup(s, activeGroup));
 
   return (
-    <section id="services" className="relative py-28 sm:py-36 bg-[#090806]/10 border-y border-white/[0.08]">
+    <section id="services" className="relative bg-alabaster-100 py-20 sm:py-28 border-b border-alabaster-300">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
           <SectionHeading
             align="left"
-            eyebrow="02 · OUR SERVICES"
-            title="End-to-End Digital"
+            eyebrow="OUR SERVICES"
+            title="Clear, End-to-End"
             highlight="Capabilities"
-            description="Hover or select any capability to preview deliverables—click through for full architecture, FAQs, and process."
+            description="Every engagement is structured around concrete deliverables, clean documentation, and measurable product quality."
           />
-          <Button variant="secondary" to="/services" iconRight={<ArrowRight className="h-4 w-4" />}>
-            All 11 Services
+          <Button variant="primary" to="/services" iconRight={<ArrowRight className="h-4 w-4" />}>
+            Explore All Services
           </Button>
         </div>
 
+        {/* Clean Category Filter Strip */}
+        <div className="mt-10 flex flex-wrap gap-2">
+          {GROUPS.map((g) => {
+            const active = activeGroup === g.id;
+            return (
+              <button
+                key={g.id}
+                type="button"
+                onClick={() => setActiveGroup(g.id)}
+                className={`rounded-full px-4 py-2 text-xs sm:text-sm font-medium border transition-colors ${
+                  active
+                    ? 'bg-obsidian-900 text-white border-obsidian-900'
+                    : 'bg-white text-ink-600 border-alabaster-300 hover:border-[#B5841F] hover:text-ink-950'
+                }`}
+              >
+                {g.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Corporate 3-Column Service Grid */}
         <motion.div
-          variants={fadeUp}
+          key={activeGroup}
+          variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
           viewport={defaultViewport}
-          className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
+          className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
         >
-          {/* Left: Clean editorial rows */}
-          <div className="lg:col-span-7 divide-y divide-white/10 rounded-3xl ios-glass overflow-hidden">
-            {servicesData.map((service, idx) => {
-              const Icon = serviceIconMap[service.iconName];
-              const isActive = idx === activeIndex;
-              return (
+          {visible.map((service) => {
+            const Icon = serviceIconMap[service.iconName];
+            return (
+              <motion.div key={service.slug} variants={fadeUp} className="h-full">
                 <Link
-                  key={service.slug}
                   to={`/services/${service.slug}`}
-                  onMouseEnter={() => setActiveIndex(idx)}
-                  onFocus={() => setActiveIndex(idx)}
-                  className={`group flex items-center justify-between gap-4 px-5 sm:px-7 py-4 transition-all duration-200 ${
-                    isActive
-                      ? 'bg-gradient-to-r from-[#D99B26]/20 via-[#F5C451]/10 to-transparent'
-                      : 'hover:bg-white/[0.04]'
-                  }`}
+                  className="group flex flex-col justify-between h-full rounded-2xl card-corporate card-corporate-hover p-6 sm:p-7"
                 >
-                  <div className="flex items-center gap-4 min-w-0">
-                    <span
-                      className={`font-heading text-xs font-bold tabular-nums ${
-                        isActive ? 'text-[#F5C451]' : 'text-silver-500'
-                      }`}
-                    >
-                      {String(idx + 1).padStart(2, '0')}
-                    </span>
-                    <div
-                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border transition-colors ${
-                        isActive
-                          ? 'border-[#F5C451]/50 bg-[#D99B26]/20 text-[#FDE68A]'
-                          : 'border-white/10 bg-white/[0.04] text-silver-300'
-                      }`}
-                    >
-                      <Icon className="h-4 w-4" />
-                    </div>
-                    <div className="min-w-0">
-                      <h3
-                        className={`font-heading text-sm sm:text-base font-semibold truncate transition-colors ${
-                          isActive ? 'text-[#FDE68A]' : 'text-white group-hover:text-[#FDE68A]'
-                        }`}
-                      >
-                        {service.title}
-                      </h3>
-                      <p className="hidden sm:block text-xs text-silver-400 truncate">
+                  <div>
+                    <div className="flex items-center justify-between gap-3 mb-5">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-bronze-50 border border-bronze-200 text-[#8C6310] group-hover:bg-obsidian-900 group-hover:text-[#F0C665] group-hover:border-obsidian-900 transition-colors">
+                        <Icon className="h-5 w-5" />
+                      </div>
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-ink-400">
                         {service.category}
-                      </p>
+                      </span>
                     </div>
+
+                    <h3 className="font-heading text-lg font-semibold text-ink-900 group-hover:text-[#8C6310] transition-colors">
+                      {service.title}
+                    </h3>
+
+                    <p className="mt-2 text-sm text-ink-600 leading-relaxed line-clamp-2">
+                      {service.shortDescription}
+                    </p>
+
+                    <ul className="mt-5 pt-4 border-t border-alabaster-200 space-y-2">
+                      {service.deliverables.slice(0, 3).map((item) => (
+                        <li key={item} className="flex items-start gap-2 text-xs text-ink-700">
+                          <Check className="h-3.5 w-3.5 text-[#8C6310] shrink-0 mt-0.5" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
 
-                  <ArrowUpRight
-                    className={`h-4 w-4 shrink-0 transition-transform duration-200 ${
-                      isActive
-                        ? 'text-[#F5C451] translate-x-0.5 -translate-y-0.5'
-                        : 'text-silver-500 group-hover:text-white'
-                    }`}
-                  />
+                  <div className="mt-6 flex items-center gap-1.5 text-xs font-semibold text-[#8C6310]">
+                    <span>View scope &amp; process</span>
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                  </div>
                 </Link>
-              );
-            })}
-          </div>
-
-          {/* Right: Sticky Spotlight Panel */}
-          <div className="lg:col-span-5 lg:sticky lg:top-28">
-            <div className="rounded-3xl ios-glass border-[#F5C451]/35 p-7 sm:p-8 space-y-6">
-              <div className="flex items-center justify-between">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#F5C451]/25 to-[#D99B26]/15 border border-[#F5C451]/45 text-[#FDE68A]">
-                  <ActiveIcon className="h-6 w-6" />
-                </div>
-                <Badge variant="blue">{activeService.category}</Badge>
-              </div>
-
-              <div>
-                <h3 className="font-heading text-2xl font-bold text-white">
-                  {activeService.title}
-                </h3>
-                <p className="mt-3 text-sm text-silver-200 leading-relaxed">
-                  {activeService.fullDescription}
-                </p>
-              </div>
-
-              <div className="space-y-2.5 border-t border-white/10 pt-5">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F5C451]">
-                  KEY DELIVERABLES
-                </p>
-                {activeService.deliverables.map((d) => (
-                  <div key={d} className="flex items-start gap-2.5 text-xs sm:text-sm text-silver-200">
-                    <CheckCircle2 className="h-4 w-4 text-[#F5C451] shrink-0 mt-0.5" />
-                    <span>{d}</span>
-                  </div>
-                ))}
-              </div>
-
-              <div className="flex flex-wrap gap-1.5">
-                {activeService.techUsed.map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded-full border border-white/12 bg-white/[0.05] px-3 py-1 text-[11px] text-silver-200"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-
-              <Button
-                variant="primary"
-                to={`/services/${activeService.slug}`}
-                iconRight={<ArrowRight className="h-4 w-4" />}
-                className="w-full"
-              >
-                Explore {activeService.title}
-              </Button>
-            </div>
-          </div>
+              </motion.div>
+            );
+          })}
         </motion.div>
       </div>
     </section>

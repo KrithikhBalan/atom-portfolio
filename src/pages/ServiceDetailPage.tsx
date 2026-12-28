@@ -20,8 +20,8 @@ export function ServiceDetailPage() {
     return (
       <section className="min-h-[70vh] flex flex-col items-center justify-center px-4 text-center pt-28">
         <SEO title="Service Not Found" />
-        <h1 className="font-heading text-3xl font-bold text-white">Service Not Found</h1>
-        <p className="mt-3 text-silver-300 max-w-md">
+        <h1 className="font-heading text-3xl font-bold text-ink-900">Service Not Found</h1>
+        <p className="mt-3 text-ink-600 max-w-md">
           The service you are looking for could not be found. Browse our complete list of capabilities below.
         </p>
         <div className="mt-6">
@@ -60,7 +60,7 @@ export function ServiceDetailPage() {
         </div>
       </PageHero>
 
-      <section className="py-20 bg-transparent">
+      <section className="py-20 bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-16">
           {/* Deliverables + Tech Used */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
@@ -73,15 +73,15 @@ export function ServiceDetailPage() {
             >
               <GlassCard hoverGlow={false} className="p-7 h-full">
                 <div className="flex items-center gap-3 mb-5">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#D99B26]/20 border border-[#F5C451]/40 text-[#F5C451]">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-bronze-50 border border-bronze-200 text-[#8C6310]">
                     <Icon className="h-5 w-5" />
                   </div>
-                  <h2 className="font-heading text-2xl font-bold text-white">Key Deliverables</h2>
+                  <h2 className="font-heading text-2xl font-bold text-ink-900">Key Deliverables</h2>
                 </div>
                 <ul className="space-y-3.5">
                   {service.deliverables.map((item) => (
-                    <li key={item} className="flex items-start gap-3 text-sm sm:text-base text-silver-200">
-                      <CheckCircle2 className="h-5 w-5 text-[#F5C451] shrink-0 mt-0.5" />
+                    <li key={item} className="flex items-start gap-3 text-sm sm:text-base text-ink-700">
+                      <CheckCircle2 className="h-5 w-5 text-[#8C6310] shrink-0 mt-0.5" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -98,10 +98,10 @@ export function ServiceDetailPage() {
             >
               <GlassCard hoverGlow={false} className="p-7 h-full flex flex-col justify-between">
                 <div>
-                  <h2 className="font-heading text-2xl font-bold text-white mb-4">
+                  <h2 className="font-heading text-2xl font-bold text-ink-900 mb-4">
                     Tools &amp; Stack Used
                   </h2>
-                  <p className="text-sm text-silver-300 mb-5">
+                  <p className="text-sm text-ink-600 mb-5">
                     Proven technologies and design workflows applied in our {service.title.toLowerCase()} engagements:
                   </p>
                   <div className="flex flex-wrap gap-2">
@@ -112,8 +112,8 @@ export function ServiceDetailPage() {
                     ))}
                   </div>
                 </div>
-                <div className="mt-8 pt-5 border-t border-white/10">
-                  <p className="text-xs text-silver-400">
+                <div className="mt-8 pt-5 border-t border-alabaster-300">
+                  <p className="text-xs text-ink-500">
                     Looking for a tailored scope? Share your project goals via our contact form.
                   </p>
                 </div>
@@ -123,17 +123,17 @@ export function ServiceDetailPage() {
 
           {/* Process */}
           <div>
-            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-white mb-8">
+            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-ink-900 mb-8">
               How We Deliver {service.title}
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {service.process.map((p, idx) => (
                 <GlassCard key={p.step} className="p-6">
-                  <span className="font-heading text-xs font-bold uppercase tracking-widest text-[#F5C451]">
+                  <span className="font-heading text-xs font-bold uppercase tracking-widest text-[#8C6310]">
                     Step 0{idx + 1}
                   </span>
-                  <h3 className="mt-2 font-heading text-lg font-semibold text-white">{p.step}</h3>
-                  <p className="mt-2 text-sm text-silver-300 leading-relaxed">{p.detail}</p>
+                  <h3 className="mt-2 font-heading text-lg font-semibold text-ink-900">{p.step}</h3>
+                  <p className="mt-2 text-sm text-ink-600 leading-relaxed">{p.detail}</p>
                 </GlassCard>
               ))}
             </div>
@@ -141,23 +141,23 @@ export function ServiceDetailPage() {
 
           {/* FAQs */}
           <div className="max-w-3xl">
-            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-white mb-6">
+            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-ink-900 mb-6">
               Frequently Asked Questions
             </h2>
             <Accordion items={service.faqs} />
           </div>
 
           {/* Related Services */}
-          <div className="pt-4 border-t border-white/10">
-            <h2 className="font-heading text-xl font-bold text-white mb-6">Related Services</h2>
+          <div className="pt-4 border-t border-alabaster-300">
+            <h2 className="font-heading text-xl font-bold text-ink-900 mb-6">Related Services</h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
               {related.map((r) => (
                 <Link key={r.slug} to={`/services/${r.slug}`} className="group block">
                   <GlassCard className="p-5 h-full">
-                    <h3 className="font-heading text-base font-semibold text-white group-hover:text-[#F5C451] transition-colors">
+                    <h3 className="font-heading text-base font-semibold text-ink-900 group-hover:text-[#8C6310] transition-colors">
                       {r.title}
                     </h3>
-                    <p className="mt-2 text-xs text-silver-300 line-clamp-2">{r.shortDescription}</p>
+                    <p className="mt-2 text-xs text-ink-600 line-clamp-2">{r.shortDescription}</p>
                   </GlassCard>
                 </Link>
               ))}

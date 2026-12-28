@@ -39,7 +39,7 @@ export function InsightsPage() {
       <SEO
         title="Insights & Blog"
         path="/insights"
-        description="Articles and perspectives from ATOM AI TECH on web development, UI/UX design systems, mobile apps, and practical AI integration."
+        description="Articles and perspectives from Smart Intelligent Solution on web development, UI/UX design systems, mobile apps, and practical AI integration."
       />
 
       <PageHero
@@ -51,14 +51,14 @@ export function InsightsPage() {
       >
         <div className="space-y-5">
           <div className="relative max-w-md">
-            <Search className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-500" />
+            <Search className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-silver-400" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search articles..."
               aria-label="Search insight articles"
-              className="w-full rounded-full bg-white border border-alabaster-300 pl-11 pr-4 py-2.5 text-sm text-ink-900 placeholder:text-ink-500 focus:outline-none focus:border-[#1D4ED8]"
+              className="w-full rounded-full bg-[#0D0B08]/60 border border-white/15 pl-11 pr-4 py-2.5 text-sm text-white placeholder:text-silver-400 focus:outline-none focus:border-[#F5C451]"
             />
           </div>
 
@@ -71,12 +71,12 @@ export function InsightsPage() {
         </div>
       </PageHero>
 
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-transparent">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {filtered.length === 0 ? (
-            <div className="rounded-3xl border border-alabaster-300 bg-alabaster-100 p-12 text-center">
-              <p className="font-heading text-lg font-semibold text-ink-900">No matching articles</p>
-              <p className="mt-2 text-sm text-ink-500">
+            <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-12 text-center">
+              <p className="font-heading text-lg font-semibold text-white">No matching articles</p>
+              <p className="mt-2 text-sm text-silver-400">
                 Try clearing your search term or switching categories.
               </p>
             </div>
@@ -89,23 +89,23 @@ export function InsightsPage() {
                       <div>
                         <div className="flex items-center justify-between gap-2 mb-4">
                           <Badge variant="blue">{article.category}</Badge>
-                          <span className="inline-flex items-center gap-1 text-xs text-ink-500">
+                          <span className="inline-flex items-center gap-1 text-xs text-silver-400">
                             <Clock className="h-3.5 w-3.5" /> {article.readTime}
                           </span>
                         </div>
-                        <h2 className="font-heading text-xl sm:text-2xl font-semibold text-ink-900 group-hover:text-[#1D4ED8] transition-colors">
+                        <h2 className="font-heading text-xl sm:text-2xl font-semibold text-white group-hover:text-[#FDE68A] transition-colors">
                           {article.title}
                         </h2>
-                        <p className="mt-3 text-sm text-ink-600 leading-relaxed">
+                        <p className="mt-3 text-sm text-silver-300 leading-relaxed">
                           {article.excerpt}
                         </p>
                       </div>
 
-                      <div className="mt-6 pt-4 border-t border-alabaster-300 flex items-center justify-between text-xs">
-                        <span className="inline-flex items-center gap-1.5 text-ink-500">
+                      <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs">
+                        <span className="inline-flex items-center gap-1.5 text-silver-400">
                           <Calendar className="h-3.5 w-3.5" /> {article.publishedDate}
                         </span>
-                        <span className="inline-flex items-center gap-1.5 font-semibold text-[#1D4ED8]">
+                        <span className="inline-flex items-center gap-1.5 font-semibold text-[#F5C451]">
                           Read Article <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
                         </span>
                       </div>
@@ -121,7 +121,7 @@ export function InsightsPage() {
       <CTABanner
         title="Want to apply these ideas"
         highlight="to your product?"
-        description="Get in touch with ATOM AI TECH to discuss your upcoming web, mobile, or software initiative."
+        description="Get in touch with Smart Intelligent Solution to discuss your upcoming web, mobile, or software initiative."
         primaryLabel="Get in Touch"
         primaryTo="/contact"
       />

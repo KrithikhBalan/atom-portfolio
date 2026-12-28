@@ -33,7 +33,7 @@ export function ProjectsPage() {
       <SEO
         title="Projects"
         path="/projects"
-        description="Sample digital blueprints and capability showcases from ATOM AI TECH across web apps, mobile apps, enterprise software, and UI/UX design."
+        description="Sample digital blueprints and capability showcases from Smart Intelligent Solution across web apps, mobile apps, enterprise software, and UI/UX design."
       />
 
       <PageHero
@@ -51,7 +51,7 @@ export function ProjectsPage() {
         />
       </PageHero>
 
-      <section className="py-20 sm:py-24 bg-white">
+      <section className="py-20 sm:py-24 bg-transparent">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-7">
             {filtered.map((project) => (
@@ -70,20 +70,20 @@ export function ProjectsPage() {
                       <Badge variant="blue">{project.category}</Badge>
                       {project.isSample && <Badge variant="sample">{project.sampleLabel}</Badge>}
                     </div>
-                    <h2 className="font-heading text-xl font-semibold text-ink-900">
+                    <h2 className="font-heading text-xl font-semibold text-white">
                       {project.title}
                     </h2>
-                    <p className="mt-2 text-sm text-ink-600 leading-relaxed">
+                    <p className="mt-2 text-sm text-silver-300 leading-relaxed">
                       {project.shortDescription}
                     </p>
                   </div>
 
-                  <div className="mt-6 pt-4 border-t border-alabaster-300 flex flex-wrap items-center justify-between gap-4">
+                  <div className="mt-6 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
                     <div className="flex flex-wrap gap-1.5">
                       {project.techStack.map((tech) => (
                         <span
                           key={tech}
-                          className="rounded-md bg-alabaster-100 px-2.5 py-1 text-[11px] text-ink-600"
+                          className="rounded-md bg-white/[0.05] px-2.5 py-1 text-[11px] text-silver-300"
                         >
                           {tech}
                         </span>
@@ -91,7 +91,7 @@ export function ProjectsPage() {
                     </div>
                     <Link
                       to={`/projects/${project.slug}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1D4ED8] hover:text-ink-900 transition-colors"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F5C451] hover:text-white transition-colors"
                     >
                       <span>View Case Study</span>
                       <ArrowRight className="h-3.5 w-3.5" />

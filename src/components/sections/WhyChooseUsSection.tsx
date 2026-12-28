@@ -51,13 +51,13 @@ const valuePoints = [
 
 export function WhyChooseUsSection() {
   return (
-    <section id="why-us" className="relative bg-white py-20 sm:py-28 border-b border-alabaster-300">
+    <section id="why-us" className="relative py-28 sm:py-36 bg-transparent">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="WHY ATOM AI TECH"
-          title="Built on Trust, Clarity &"
+          eyebrow="WHY CHOOSE US"
+          title="Built on Craft, Clarity &"
           highlight="Engineering Discipline"
-          description="Our credibility is measured by the quality, readability, and long-term reliability of the software we deliver."
+          description="As an agile software startup, our commitment is measured by the quality, reliability, and thoughtfulness of what we ship."
         />
 
         <motion.div
@@ -65,7 +65,7 @@ export function WhyChooseUsSection() {
           initial="hidden"
           whileInView="visible"
           viewport={defaultViewport}
-          className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+          className="mt-14 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6 rounded-3xl ios-glass p-6 sm:p-10"
         >
           {valuePoints.map((point, idx) => {
             const Icon = point.icon;
@@ -73,21 +73,21 @@ export function WhyChooseUsSection() {
               <motion.div
                 key={point.title}
                 variants={fadeUp}
-                className="rounded-2xl card-corporate p-6 sm:p-7 space-y-4"
+                className="flex items-start gap-4 border-b border-white/10 pb-6 last:border-b-0 md:[&:nth-last-child(2)]:border-b-0"
               >
-                <div className="flex items-center justify-between">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-bronze-50 border border-bronze-200 text-[#1D4ED8]">
+                <div className="flex flex-col items-center gap-2 shrink-0">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[#F5C451]/22 to-[#D99B26]/12 border border-[#F5C451]/40 text-[#FDE68A]">
                     <Icon className="h-5 w-5" />
                   </div>
-                  <span className="font-heading text-xs font-bold tracking-wider text-ink-400">
+                  <span className="font-heading text-[11px] font-bold text-[#F5C451]/70">
                     0{idx + 1}
                   </span>
                 </div>
                 <div>
-                  <h3 className="font-heading text-lg font-semibold text-ink-900">
+                  <h3 className="font-heading text-lg font-semibold text-white">
                     {point.title}
                   </h3>
-                  <p className="mt-2 text-sm text-ink-600 leading-relaxed">
+                  <p className="mt-1.5 text-sm text-silver-200 leading-relaxed">
                     {point.description}
                   </p>
                 </div>

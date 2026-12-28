@@ -2,8 +2,8 @@ import { useEffect, useRef } from 'react';
 
 const TOTAL_FRAMES = 264;
 const PACK_COUNT = 5;
-const BITMAP_RADIUS = 10;
-const FRAME_INTERVAL_MS = 1000 / 12; // exact native 12fps of packed frames (avoids 5x wasted redraws!)
+const BITMAP_RADIUS = 16; // keep ±16 frames decoded (~60 MB VRAM max!)
+const MAX_CONCURRENT_DECODE = 4;
 
 function drawCover(
   ctx: CanvasRenderingContext2D,
@@ -39,12 +39,12 @@ function parsePack(buffer: ArrayBuffer): Array<{ idx: number; blob: Blob }> {
 }
 
 /**
- * Zero-lag Hero-only ATOM AI TECH office walkthrough backdrop.
- * - Matches the exact native 12fps cadence of the 5 CDN packs (zero wasted 60fps redraws).
- * - Decodes only 1 bitmap at a time inside a small ±10 frame VRAM window.
- * - Pauses automatically when tab is hidden or scrolled past the Hero section.
+ * High-speed CDN-optimized scroll-scrubbed walkthrough backdrop.
+ * - Loads 5 progressive binary WebP packs instead of 330 separate HTTP requests!
+ * - pack_0.bin (~1 MB) delivers evenly spaced keyframes across the entire 22s journey immediately.
+ * - Sliding-window ImageBitmap VRAM cache keeps GPU memory tiny (~60 MB) with zero idle CPU drain.
  */
-export function HeroWalkthroughBackdrop() {
+export function ScrollWalkthroughBackdrop() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
@@ -58,16 +58,14 @@ export function HeroWalkthroughBackdrop() {
     const decoding = new Set<number>();
 
     let cancelled = false;
-    let vw = canvas.clientWidth || window.innerWidth;
-    let vh = canvas.clientHeight || window.innerHeight;
-    let currentIdx = 0;
+    let vw = window.innerWidth;
+    let vh = window.innerHeight;
+    let maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    let targetProgress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    let currentProgress = targetProgress;
     let lastDrawnIdx = -1;
-    let lastFrameStep = -1;
-    let lastManagedIdx = -1;
     let rafId = 0;
-    let isDecoding = false;
-    let ambientMs = 0;
-    let lastNow = performance.now();
+    let activeDecodes = 0;
 
     const drawNearest = (targetIdx: number, force = false) => {
       if (cancelled) return;
@@ -92,112 +90,145 @@ export function HeroWalkthroughBackdrop() {
       }
     };
 
-    const decodeNext = (centerIdx: number) => {
-      if (cancelled || isDecoding) return;
-
-      // Evict far-away bitmaps to keep VRAM minimal
+    const manageBitmapWindow = (centerIdx: number) => {
       for (const [idx, bmp] of bitmaps) {
-        if (Math.abs(idx - centerIdx) > BITMAP_RADIUS + 6 && idx !== 0) {
+        if (Math.abs(idx - centerIdx) > BITMAP_RADIUS + 8 && idx !== 0 && idx !== TOTAL_FRAMES - 1) {
           bmp.close();
           bitmaps.delete(idx);
         }
       }
 
-      let pick = -1;
+      if (activeDecodes >= MAX_CONCURRENT_DECODE) return;
+      const candidates: number[] = [];
       for (let d = 0; d <= BITMAP_RADIUS; d++) {
-        const fwd = (centerIdx + d) % TOTAL_FRAMES;
-        if (blobs[fwd] && !bitmaps.has(fwd) && !decoding.has(fwd)) {
-          pick = fwd;
-          break;
+        const fwd = centerIdx + d;
+        const bwd = centerIdx - d;
+        if (fwd < TOTAL_FRAMES && blobs[fwd] && !bitmaps.has(fwd) && !decoding.has(fwd)) {
+          candidates.push(fwd);
+        }
+        if (d > 0 && bwd >= 0 && blobs[bwd] && !bitmaps.has(bwd) && !decoding.has(bwd)) {
+          candidates.push(bwd);
         }
       }
-      if (pick === -1 && blobs[0] && !bitmaps.has(0) && !decoding.has(0)) pick = 0;
-      if (pick === -1) return;
 
-      const blob = blobs[pick]!;
-      decoding.add(pick);
-      isDecoding = true;
-      createImageBitmap(blob)
-        .then((bmp) => {
-          decoding.delete(pick);
-          isDecoding = false;
-          if (cancelled) {
-            bmp.close();
-            return;
-          }
-          bitmaps.set(pick, bmp);
-          if (lastDrawnIdx === -1) drawNearest(centerIdx, true);
-          decodeNext(currentIdx);
-        })
-        .catch(() => {
-          decoding.delete(pick);
-          isDecoding = false;
-        });
+      // Always keep frame 0 & final frame ready for instant top/bottom view
+      if (blobs[0] && !bitmaps.has(0) && !decoding.has(0)) candidates.unshift(0);
+
+      for (const idx of candidates) {
+        if (activeDecodes >= MAX_CONCURRENT_DECODE) break;
+        const blob = blobs[idx];
+        if (!blob) continue;
+        decoding.add(idx);
+        activeDecodes++;
+        createImageBitmap(blob)
+          .then((bmp) => {
+            decoding.delete(idx);
+            activeDecodes--;
+            if (cancelled) {
+              bmp.close();
+              return;
+            }
+            bitmaps.set(idx, bmp);
+            const currCenter = Math.round(currentProgress * (TOTAL_FRAMES - 1));
+            if (lastDrawnIdx === -1 || Math.abs(idx - currCenter) < Math.abs(lastDrawnIdx - currCenter)) {
+              drawNearest(currCenter, true);
+            }
+            manageBitmapWindow(currCenter);
+          })
+          .catch(() => {
+            decoding.delete(idx);
+            activeDecodes--;
+          });
+      }
     };
 
+    const startLoop = () => {
+      if (rafId !== 0 || cancelled) return;
+      rafId = requestAnimationFrame(tick);
+    };
+
+    const tick = () => {
+      rafId = 0;
+      if (cancelled) return;
+
+      const diff = targetProgress - currentProgress;
+      if (reducedMotion || Math.abs(diff) < 0.0006) {
+        currentProgress = targetProgress;
+      } else {
+        currentProgress += diff * 0.2;
+      }
+
+      const idx = Math.round(currentProgress * (TOTAL_FRAMES - 1));
+      manageBitmapWindow(idx);
+      drawNearest(idx, false);
+
+      if (Math.abs(targetProgress - currentProgress) >= 0.0006) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    // Fetch pack_0 (coarse full-timeline keyframes) FIRST for instant render, then parallel pack_1..4
     const loadPack = (packIdx: number) =>
       fetch(`/scroll-packs/pack_${packIdx}.bin`)
         .then((res) => (res.ok ? res.arrayBuffer() : null))
         .then((buf) => {
           if (cancelled || !buf) return;
-          for (const { idx, blob } of parsePack(buf)) {
+          const entries = parsePack(buf);
+          for (const { idx, blob } of entries) {
             blobs[idx] = blob;
           }
-          decodeNext(currentIdx);
+          const currCenter = Math.round(currentProgress * (TOTAL_FRAMES - 1));
+          manageBitmapWindow(currCenter);
+          drawNearest(currCenter, lastDrawnIdx === -1);
         })
-        .catch(() => {});
+        .catch(() => {
+          // silently ignore network hiccup
+        });
 
-    // Load coarse full-timeline keyframes (1.13 MB) first, then stream remaining packs gently
     loadPack(0).then(() => {
-      if (cancelled || reducedMotion) return;
+      if (cancelled) return;
       for (let p = 1; p < PACK_COUNT; p++) {
-        setTimeout(() => {
-          if (!cancelled) loadPack(p);
-        }, p * 250);
+        loadPack(p);
       }
     });
 
     const resize = () => {
-      vw = canvas.clientWidth || window.innerWidth;
-      vh = canvas.clientHeight || window.innerHeight;
+      vw = window.innerWidth;
+      vh = window.innerHeight;
       canvas.width = Math.max(1, vw);
       canvas.height = Math.max(1, vh);
       ctx.setTransform(1, 0, 0, 1, 0, 0);
+      maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+      targetProgress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
       lastDrawnIdx = -1;
-      drawNearest(currentIdx, true);
+      drawNearest(Math.round(currentProgress * (TOTAL_FRAMES - 1)), true);
     };
 
-    const tick = (now: number) => {
-      if (cancelled) return;
-      const dt = Math.min(100, now - lastNow);
-      lastNow = now;
-
-      // Pause completely when tab is hidden or user scrolled past the Hero
-      if (!document.hidden && window.scrollY < vh * 1.05 && !reducedMotion) {
-        ambientMs = (ambientMs + dt) % (TOTAL_FRAMES * FRAME_INTERVAL_MS);
-        const step = Math.floor(ambientMs / FRAME_INTERVAL_MS);
-        if (step !== lastFrameStep) {
-          lastFrameStep = step;
-          currentIdx = step;
-          if (Math.abs(currentIdx - lastManagedIdx) >= 1) {
-            lastManagedIdx = currentIdx;
-            decodeNext(currentIdx);
-          }
-          drawNearest(currentIdx, false);
-        }
-      }
-
-      rafId = requestAnimationFrame(tick);
+    const onScroll = () => {
+      targetProgress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      startLoop();
     };
+
+    const bodyObserver = new ResizeObserver(() => {
+      maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    });
+    bodyObserver.observe(document.body);
+
+    const canvasObserver = new ResizeObserver(() => resize());
+    canvasObserver.observe(canvas);
 
     resize();
     window.addEventListener('resize', resize, { passive: true });
-    rafId = requestAnimationFrame(tick);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    startLoop();
 
     return () => {
       cancelled = true;
-      cancelAnimationFrame(rafId);
+      if (rafId !== 0) cancelAnimationFrame(rafId);
+      bodyObserver.disconnect();
+      canvasObserver.disconnect();
       window.removeEventListener('resize', resize);
+      window.removeEventListener('scroll', onScroll);
       for (const bmp of bitmaps.values()) bmp.close();
       bitmaps.clear();
     };
@@ -206,18 +237,20 @@ export function HeroWalkthroughBackdrop() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-[#0F0E0B]"
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#0B0907]"
       style={{ contain: 'strict', transform: 'translateZ(0)' }}
     >
       <canvas ref={canvasRef} className="h-full w-full block" />
+
+      {/* Balanced dark tint scrim so bright sunlight windows never wash out white/gold typography */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#080604]/40 via-[#080604]/24 to-[#080604]/48" />
       <div
         className="absolute inset-0"
         style={{
           background:
-            'linear-gradient(95deg, rgba(11,10,8,0.88) 0%, rgba(11,10,8,0.68) 48%, rgba(11,10,8,0.34) 100%)',
+            'radial-gradient(circle at 55% 48%, rgba(8, 6, 4, 0.12) 0%, rgba(6, 5, 3, 0.44) 100%)',
         }}
       />
-      <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#0B0A08]/85 to-transparent" />
     </div>
   );
 }

@@ -22,7 +22,7 @@ export const insightsData: InsightArticle[] = [
       'When a business launches its first digital platform, speed to market matters—but rushing into brittle, tightly coupled code often turns small future changes into expensive rebuilds.',
       'A modular architecture separates presentation components, domain state, and API contracts. Using TypeScript across both client and server layers catches schema mismatches before code ever reaches users.',
       'Performance is equally foundational: optimizing bundle splitting, compressing assets, and keeping layouts responsive across mobile networks directly improves user trust and search discoverability.',
-      'At ATOM AI TECH, we build web foundations that start lean for launch while remaining cleanly structured for new features, integrations, and higher traffic later on.',
+      'At Smart Intelligent Solution, we build web foundations that start lean for launch while remaining cleanly structured for new features, integrations, and higher traffic later on.',
     ],
     keyTakeaways: [
       'Separate UI components from business logic and API transport.',

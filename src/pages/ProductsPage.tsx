@@ -33,7 +33,7 @@ export function ProductsPage() {
       <SEO
         title="Products & Platforms"
         path="/products"
-        description="Explore modular web apps, mobile apps, software products, and digital platform foundations built by ATOM AI TECH."
+        description="Explore modular web apps, mobile apps, software products, and digital platform foundations built by Smart Intelligent Solution."
       />
 
       <PageHero
@@ -51,7 +51,7 @@ export function ProductsPage() {
         />
       </PageHero>
 
-      <section className="py-20 sm:py-24 bg-white">
+      <section className="py-20 sm:py-24 bg-transparent">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <motion.div layout className="grid grid-cols-1 lg:grid-cols-2 gap-7">
             {filtered.map((product) => (
@@ -71,25 +71,25 @@ export function ProductsPage() {
                           <Badge variant="cyan">{product.category}</Badge>
                           <Badge variant="neutral">{product.statusLabel}</Badge>
                         </div>
-                        <h2 className="font-heading text-xl font-semibold text-ink-900">
+                        <h2 className="font-heading text-xl font-semibold text-white">
                           {product.title}
                         </h2>
-                        <p className="mt-2 text-sm text-ink-600 leading-relaxed">
+                        <p className="mt-2 text-sm text-silver-300 leading-relaxed">
                           {product.shortDescription}
                         </p>
                         <ul className="mt-3 space-y-1.5">
                           {product.keyFeatures.slice(0, 3).map((feat) => (
-                            <li key={feat} className="flex items-start gap-2 text-xs text-ink-700">
-                              <CheckCircle2 className="h-3.5 w-3.5 text-[#1D4ED8] shrink-0 mt-0.5" />
+                            <li key={feat} className="flex items-start gap-2 text-xs text-silver-200">
+                              <CheckCircle2 className="h-3.5 w-3.5 text-[#F5C451] shrink-0 mt-0.5" />
                               <span>{feat}</span>
                             </li>
                           ))}
                         </ul>
                       </div>
-                      <div className="mt-5 pt-3 border-t border-alabaster-300">
+                      <div className="mt-5 pt-3 border-t border-white/10">
                         <Link
                           to={`/products/${product.slug}`}
-                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1D4ED8] hover:text-ink-900 transition-colors"
+                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F5C451] hover:text-white transition-colors"
                         >
                           <span>Explore Platform</span>
                           <ArrowRight className="h-3.5 w-3.5" />

@@ -9,33 +9,36 @@ export interface AccordionItem {
 
 interface AccordionProps {
   items: AccordionItem[];
+  className?: string;
 }
 
-export function Accordion({ items }: AccordionProps) {
+export function Accordion({ items, className = '' }: AccordionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div className="space-y-3">
+    <div className={`space-y-3 ${className}`}>
       {items.map((item, idx) => {
         const isOpen = openIndex === idx;
         return (
           <div
             key={item.question}
-            className={`rounded-2xl border transition-colors ${
+            className={`rounded-2xl border transition-colors duration-200 ${
               isOpen
-                ? 'bg-white border-[#93C5FD] shadow-card'
-                : 'bg-alabaster-50 border-alabaster-300 hover:border-[#93C5FD]/60'
+                ? 'bg-[#14100B]/70 border-[#F5C451]/50'
+                : 'bg-[#0A0805]/74 border-white/15 hover:border-[#F5C451]/40'
             }`}
           >
             <button
               type="button"
               onClick={() => setOpenIndex(isOpen ? null : idx)}
               aria-expanded={isOpen}
-              className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-heading text-sm sm:text-base font-semibold text-ink-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded-2xl"
+              className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C451] rounded-2xl"
             >
-              <span>{item.question}</span>
+              <span className="font-heading text-sm sm:text-base font-medium text-white">
+                {item.question}
+              </span>
               <ChevronDown
-                className={`h-5 w-5 shrink-0 text-[#1D4ED8] transition-transform duration-300 ${
+                className={`h-5 w-5 shrink-0 text-[#F5C451] transition-transform duration-300 ${
                   isOpen ? 'rotate-180' : ''
                 }`}
               />
@@ -46,10 +49,12 @@ export function Accordion({ items }: AccordionProps) {
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: 'auto', opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.22, ease: 'easeInOut' }}
+                  transition={{ duration: 0.25, ease: 'easeInOut' }}
                   className="overflow-hidden"
                 >
-                  <p className="px-5 pb-5 text-sm leading-relaxed text-ink-600">{item.answer}</p>
+                  <p className="px-5 pb-5 text-sm text-silver-300 leading-relaxed">
+                    {item.answer}
+                  </p>
                 </motion.div>
               )}
             </AnimatePresence>

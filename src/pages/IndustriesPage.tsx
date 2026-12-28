@@ -31,7 +31,7 @@ export function IndustriesPage() {
       <SEO
         title="Industries"
         path="/industries"
-        description="Industries served by ATOM AI TECH: Healthcare, Education, Finance, Retail, Logistics, Real Estate, Manufacturing, Hospitality, Government, and Startups."
+        description="Industries served by Smart Intelligent Solution: Healthcare, Education, Finance, Retail, Logistics, Real Estate, Manufacturing, Hospitality, Government, and Startups."
       />
 
       <PageHero
@@ -49,7 +49,7 @@ export function IndustriesPage() {
         />
       </PageHero>
 
-      <section className="py-20 sm:py-24 bg-white">
+      <section className="py-20 sm:py-24 bg-transparent">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filtered.map((ind) => {
@@ -65,20 +65,20 @@ export function IndustriesPage() {
                   <GlassCard className="h-full p-6 flex flex-col justify-between">
                     <div>
                       <div className="flex items-center justify-between mb-4">
-                        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-bronze-50 border border-bronze-200 text-[#1D4ED8]">
+                        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#D99B26]/15 border border-[#F5C451]/35 text-[#F5C451]">
                           <Icon className="h-6 w-6" />
                         </div>
                         <Badge variant="neutral">{ind.sectorGroup}</Badge>
                       </div>
 
-                      <h2 className="font-heading text-xl font-semibold text-ink-900">{ind.name}</h2>
-                      <p className="mt-2 text-sm text-ink-600 leading-relaxed">{ind.summary}</p>
+                      <h2 className="font-heading text-xl font-semibold text-white">{ind.name}</h2>
+                      <p className="mt-2 text-sm text-silver-300 leading-relaxed">{ind.summary}</p>
                     </div>
 
-                    <ul className="mt-5 pt-4 border-t border-alabaster-300 space-y-2">
+                    <ul className="mt-5 pt-4 border-t border-white/10 space-y-2">
                       {ind.solutions.map((sol) => (
-                        <li key={sol} className="flex items-center gap-2 text-xs text-ink-700">
-                          <CheckCircle2 className="h-3.5 w-3.5 text-[#1D4ED8] shrink-0" />
+                        <li key={sol} className="flex items-center gap-2 text-xs text-silver-200">
+                          <CheckCircle2 className="h-3.5 w-3.5 text-[#F5C451] shrink-0" />
                           <span>{sol}</span>
                         </li>
                       ))}

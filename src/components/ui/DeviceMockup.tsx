@@ -11,8 +11,8 @@ interface DeviceMockupProps {
  */
 export function DeviceMockup({
   type,
-  accent = '#3B82F6',
-  label = 'ATOM Interface Preview',
+  accent = '#F5C451',
+  label = 'SIS Interface Preview',
   imageUrl,
 }: DeviceMockupProps) {
   if (type === 'phone') {
@@ -21,7 +21,7 @@ export function DeviceMockup({
         <div
           aria-hidden="true"
           className="absolute h-44 w-44 rounded-full blur-[55px] opacity-40"
-          style={{ background: 'linear-gradient(135deg, #3B82F6, #06B6D4)' }}
+          style={{ background: 'linear-gradient(135deg, #F5C451, #06B6D4)' }}
         />
         <div className="relative w-44 rounded-[1.8rem] border-2 border-white/25 bg-[#080705] p-2.5 shadow-2xl">
           <div className="mx-auto mb-2.5 h-1.5 w-12 rounded-full bg-white/25" />
@@ -32,7 +32,7 @@ export function DeviceMockup({
               <>
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between">
-                    <div className="h-2.5 w-16 rounded-full bg-gradient-to-r from-[#93C5FD] to-[#3B82F6]" />
+                    <div className="h-2.5 w-16 rounded-full bg-gradient-to-r from-[#FDE68A] to-[#F5C451]" />
                     <div className="h-4 w-4 rounded-full bg-gradient-to-br from-[#34D399] to-[#06B6D4]" />
                   </div>
                   <div
@@ -41,7 +41,7 @@ export function DeviceMockup({
                       background: `linear-gradient(135deg, ${accent}55, rgba(6, 182, 212, 0.25))`,
                     }}
                   >
-                    <div className="h-2 w-12 rounded bg-[#93C5FD] mb-1.5" />
+                    <div className="h-2 w-12 rounded bg-[#FDE68A] mb-1.5" />
                     <div className="h-4 w-24 rounded bg-white/90" />
                   </div>
                   <div className="grid grid-cols-2 gap-1.5">
@@ -96,7 +96,7 @@ export function DeviceMockup({
           <div className="flex h-full flex-col justify-between">
             <div className="flex items-center justify-between">
               <div className="space-y-1.5">
-                <div className="h-2.5 w-28 rounded-full bg-gradient-to-r from-[#93C5FD] to-[#3B82F6]" />
+                <div className="h-2.5 w-28 rounded-full bg-gradient-to-r from-[#FDE68A] to-[#F5C451]" />
                 <div className="h-2 w-40 rounded-full bg-white/35" />
               </div>
               <div
@@ -141,7 +141,7 @@ export function DeviceMockup({
         {type === 'hybrid' && (
           <div className="absolute -bottom-2 right-3 w-20 rounded-xl border border-white/30 bg-[#0B0907] p-1.5 shadow-xl">
             <div className="aspect-[9/14] rounded-lg bg-gradient-to-b from-[#1F1810] to-[#0D1322] p-1.5 space-y-1">
-              <div className="h-2 w-8 rounded bg-[#3B82F6]" />
+              <div className="h-2 w-8 rounded bg-[#F5C451]" />
               <div className="h-6 rounded bg-gradient-to-r from-amber-500/45 to-cyan-500/35" />
               <div className="h-4 rounded bg-emerald-400/25" />
             </div>

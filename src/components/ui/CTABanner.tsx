@@ -17,7 +17,7 @@ interface CTABannerProps {
 export function CTABanner({
   eyebrow = 'START A CONVERSATION',
   title = "Let's build something",
-  highlight = 'remarkable together',
+  highlight = 'intelligent together',
   description,
   primaryLabel = 'Contact Us',
   primaryTo = '/contact',
@@ -25,43 +25,46 @@ export function CTABanner({
   secondaryTo,
 }: CTABannerProps) {
   return (
-    <section className="relative bg-white py-20 sm:py-24">
+    <section className="relative py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
           variants={fadeUp}
           initial="hidden"
           whileInView="visible"
           viewport={defaultViewport}
-          className="relative overflow-hidden rounded-3xl bg-cta-gradient border border-obsidian-700 p-8 sm:p-12 lg:p-16 shadow-glow-lg"
+          className="relative overflow-hidden rounded-3xl border border-[#F5C451]/35 bg-cta-gradient p-8 sm:p-12 lg:p-16 shadow-[0_20px_70px_rgba(217,155,38,0.22)]"
         >
-          {/* Subtle top gold rule */}
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-transparent via-[#2563EB] to-transparent"
+            className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[#F5C451]/18 blur-[90px]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -left-16 -bottom-24 h-72 w-72 rounded-full bg-[#D99B26]/22 blur-[90px]"
           />
 
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
             <div className="max-w-2xl">
               <div className="inline-flex items-center gap-3 mb-3">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#93C5FD]">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#F5C451]">
                   {eyebrow}
                 </span>
-                <span className="h-px w-8 bg-white/25" />
+                <span className="h-px w-10 bg-white/30" />
               </div>
-              <h2 className="font-heading text-3xl sm:text-4xl lg:text-[2.5rem] font-bold text-white leading-tight">
-                {title} <span className="text-gradient-gold">{highlight}</span>
+              <h2 className="font-heading text-3xl sm:text-4xl lg:text-[2.6rem] font-bold text-white leading-tight">
+                {title} <span className="text-gradient-blue">{highlight}</span>
               </h2>
-              <p className="mt-4 text-sm sm:text-base text-[#D6D0C4] leading-relaxed">
+              <p className="mt-4 text-sm sm:text-base text-silver-200 leading-relaxed">
                 {description}
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-4 shrink-0">
-              <Button variant="gold" size="lg" to={primaryTo} iconRight={<ArrowRight className="h-4 w-4" />}>
+              <Button variant="white" size="lg" to={primaryTo} iconRight={<ArrowRight className="h-4 w-4" />}>
                 {primaryLabel}
               </Button>
               {secondaryLabel && secondaryTo && (
-                <Button variant="heroOutline" size="lg" to={secondaryTo}>
+                <Button variant="secondary" size="lg" to={secondaryTo}>
                   {secondaryLabel}
                 </Button>
               )}

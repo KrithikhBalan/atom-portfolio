@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Building2 } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Marquee } from '@/components/ui/Marquee';
 import { clientLogoSlots } from '@/data/clients';
@@ -7,7 +7,7 @@ import { fadeUp, defaultViewport } from '@/lib/animations';
 
 export function CustomersSection() {
   return (
-    <section id="customers" className="relative bg-alabaster-100 py-16 sm:py-20 border-b border-alabaster-300">
+    <section id="customers" className="relative py-20 sm:py-24 bg-[#090806]/12 border-y border-white/[0.08]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="OUR CUSTOMERS"
@@ -24,25 +24,30 @@ export function CustomersSection() {
         className="mt-10"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-2xl border border-alabaster-300 bg-white py-6 px-2 shadow-card">
+          <div className="rounded-3xl ios-glass py-7 px-2">
             <Marquee slow>
               {clientLogoSlots.map((slot) => (
                 <div
                   key={slot.id}
-                  className="flex h-16 w-52 items-center gap-3 rounded-xl border border-alabaster-200 bg-alabaster-50 px-4"
+                  className="flex h-20 w-56 items-center gap-3.5 rounded-2xl border border-[#F5C451]/20 bg-[#0F0C08]/72 px-4 shadow-glass hover:border-[#F5C451]/60 transition-colors"
                 >
                   {slot.logoUrl ? (
-                    <img src={slot.logoUrl} alt={slot.label} className="max-h-9 w-auto object-contain mx-auto" />
+                    <img src={slot.logoUrl} alt={slot.label} className="max-h-10 w-auto object-contain mx-auto" />
                   ) : (
                     <>
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-alabaster-200 text-ink-500">
-                        <Building2 className="h-4 w-4" />
+                      <div
+                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-md"
+                        style={{
+                          background: `linear-gradient(135deg, ${slot.accentFrom}, ${slot.accentTo})`,
+                        }}
+                      >
+                        <Sparkles className="h-5 w-5" />
                       </div>
                       <div className="text-left min-w-0">
-                        <p className="font-heading text-xs font-semibold text-ink-700 truncate">
+                        <p className="font-heading text-xs font-semibold text-white truncate">
                           {slot.label}
                         </p>
-                        <p className="text-[11px] text-ink-400 truncate">{slot.sublabel}</p>
+                        <p className="text-[11px] text-silver-300 truncate">{slot.sublabel}</p>
                       </div>
                     </>
                   )}
@@ -52,7 +57,7 @@ export function CustomersSection() {
           </div>
         </div>
 
-        <p className="mt-4 text-center text-xs text-ink-500">
+        <p className="mt-4 text-center text-xs text-silver-300">
           Client logos will appear here as we grow.
         </p>
       </motion.div>

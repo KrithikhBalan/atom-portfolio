@@ -17,8 +17,8 @@ export function ProductDetailPage() {
     return (
       <section className="min-h-[70vh] flex flex-col items-center justify-center px-4 text-center pt-28">
         <SEO title="Product Not Found" />
-        <h1 className="font-heading text-3xl font-bold text-ink-900">Product Not Found</h1>
-        <p className="mt-3 text-ink-600">Explore our modular software products and platforms.</p>
+        <h1 className="font-heading text-3xl font-bold text-white">Product Not Found</h1>
+        <p className="mt-3 text-silver-300">Explore our modular software products and platforms.</p>
         <div className="mt-6">
           <Button to="/products" iconLeft={<ArrowLeft className="h-4 w-4" />}>
             Back to Products
@@ -48,7 +48,7 @@ export function ProductDetailPage() {
         </div>
       </PageHero>
 
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-transparent">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-5">
@@ -59,15 +59,15 @@ export function ProductDetailPage() {
                 <Badge variant="cyan">{product.category}</Badge>
                 <Badge variant="neutral">{product.statusLabel}</Badge>
               </div>
-              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-ink-900">
+              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-white">
                 Platform Overview
               </h2>
-              <p className="text-sm sm:text-base text-ink-600 leading-relaxed">
+              <p className="text-sm sm:text-base text-silver-300 leading-relaxed">
                 {product.fullDescription}
               </p>
 
               <div className="pt-2">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-ink-500 mb-3">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-silver-400 mb-3">
                   Ideal For
                 </h3>
                 <div className="flex flex-wrap gap-2">
@@ -81,11 +81,11 @@ export function ProductDetailPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <GlassCard hoverGlow={false} className="p-7">
-              <h3 className="font-heading text-xl font-semibold text-ink-900 mb-4">Core Capabilities</h3>
+              <h3 className="font-heading text-xl font-semibold text-white mb-4">Core Capabilities</h3>
               <ul className="space-y-3">
                 {product.keyFeatures.map((feat) => (
-                  <li key={feat} className="flex items-start gap-3 text-sm text-ink-700">
-                    <CheckCircle2 className="h-4 w-4 text-[#1D4ED8] shrink-0 mt-0.5" />
+                  <li key={feat} className="flex items-start gap-3 text-sm text-silver-200">
+                    <CheckCircle2 className="h-4 w-4 text-[#F5C451] shrink-0 mt-0.5" />
                     <span>{feat}</span>
                   </li>
                 ))}
@@ -93,8 +93,8 @@ export function ProductDetailPage() {
             </GlassCard>
 
             <GlassCard hoverGlow={false} className="p-7">
-              <h3 className="font-heading text-xl font-semibold text-ink-900 mb-4">Technology Foundation</h3>
-              <p className="text-sm text-ink-600 mb-4">
+              <h3 className="font-heading text-xl font-semibold text-white mb-4">Technology Foundation</h3>
+              <p className="text-sm text-silver-300 mb-4">
                 Built with maintainable, modern tools for clean deployment and customization:
               </p>
               <div className="flex flex-wrap gap-2">

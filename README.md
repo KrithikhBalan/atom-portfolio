@@ -1,6 +1,6 @@
-# ATOM AI TECH — Corporate Website
+# Smart Intelligent Solution — Corporate Website
 
-Official corporate website for **ATOM AI TECH** (`Software Development & Digital Solutions Startup`), built with React, TypeScript, Vite, Tailwind CSS, Framer Motion, Lucide React, and React Router DOM.
+Official corporate website for **Smart Intelligent Solution** (`Software Development & Digital Solutions Startup`), built with React, TypeScript, Vite, Tailwind CSS, Framer Motion, Lucide React, and React Router DOM.
 
 ## Quick Setup & Commands
 

@@ -34,15 +34,15 @@ export const industryIconMap: Record<IndustryItem['iconName'], LucideIcon> = {
 
 export function IndustriesSection() {
   return (
-    <section id="industries" className="relative bg-alabaster-100 py-20 sm:py-28 border-b border-alabaster-300">
+    <section id="industries" className="relative py-28 sm:py-36 bg-[#090806]/10 border-y border-white/[0.08]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
           <SectionHeading
             align="left"
             eyebrow="INDUSTRIES WE SERVE"
-            title="Solutions Tailored Across"
+            title="Digital Solutions Tailored Across"
             highlight="Key Sectors"
-            description="We adapt software workflows, visual systems, and cloud architecture to the practical realities of each industry."
+            description="We adapt software workflows, visual systems, and cloud architecture to the practical realities of each domain."
           />
           <Button variant="secondary" to="/industries" iconRight={<ArrowRight className="h-4 w-4" />}>
             Explore Sectors
@@ -54,7 +54,7 @@ export function IndustriesSection() {
           initial="hidden"
           whileInView="visible"
           viewport={defaultViewport}
-          className="mt-12 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4"
+          className="mt-12 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5"
         >
           {industriesData.map((industry) => {
             const Icon = industryIconMap[industry.iconName];
@@ -62,12 +62,12 @@ export function IndustriesSection() {
               <motion.div key={industry.id} variants={fadeUp}>
                 <Link
                   to="/industries"
-                  className="group flex items-center gap-3 rounded-xl card-corporate card-corporate-hover px-4 py-4"
+                  className="group flex items-center gap-3 rounded-2xl ios-glass px-4 py-4 hover:border-[#F5C451]/60 transition-all"
                 >
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-bronze-50 border border-bronze-200 text-[#1D4ED8] group-hover:bg-obsidian-900 group-hover:text-[#60A5FA] group-hover:border-obsidian-900 transition-colors">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#D99B26]/15 border border-[#F5C451]/35 text-[#F5C451] group-hover:scale-105 transition-transform">
                     <Icon className="h-5 w-5" />
                   </div>
-                  <span className="font-heading text-xs sm:text-sm font-semibold text-ink-900 group-hover:text-[#1D4ED8] transition-colors">
+                  <span className="font-heading text-xs sm:text-sm font-semibold text-white group-hover:text-[#FDE68A] transition-colors">
                     {industry.name}
                   </span>
                 </Link>

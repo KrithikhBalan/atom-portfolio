@@ -3,8 +3,6 @@ import { CTABanner } from '@/components/ui/CTABanner';
 import { HeroSection } from '@/components/sections/HeroSection';
 import { IntroSection } from '@/components/sections/IntroSection';
 import { ServicesSection } from '@/components/sections/ServicesSection';
-import { ProjectsSection } from '@/components/sections/ProjectsSection';
-import { ProductsSection } from '@/components/sections/ProductsSection';
 import { TechnologySection } from '@/components/sections/TechnologySection';
 import { IndustriesSection } from '@/components/sections/IndustriesSection';
 import { WhyChooseUsSection } from '@/components/sections/WhyChooseUsSection';
@@ -22,8 +20,6 @@ export function HomePage() {
       <HeroSection />
       <IntroSection />
       <ServicesSection />
-      <ProjectsSection />
-      <ProductsSection />
       <TechnologySection />
       <IndustriesSection />
       <WhyChooseUsSection />

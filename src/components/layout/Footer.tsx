@@ -110,7 +110,7 @@ export function Footer({ onOpenService }: FooterProps) {
               type="button"
               onClick={() => scrollToSection('hero')}
               aria-label="Scroll to top"
-              className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D9A438] rounded-lg"
+              className="focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-lg"
             >
               <Logo tone="light" />
             </button>
@@ -191,7 +191,7 @@ export function Footer({ onOpenService }: FooterProps) {
                 <button
                   type="button"
                   onClick={() => scrollToSection('contact')}
-                  className="hover:text-[#F0C665] transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   Contact Us
                 </button>

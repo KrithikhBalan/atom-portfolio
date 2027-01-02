@@ -2,12 +2,12 @@ import { motion } from 'framer-motion';
 import { ArrowRight, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { HeroWalkthroughBackdrop } from '@/components/layout/ScrollWalkthroughBackdrop';
+import { scrollToSection } from '@/lib/scroll';
 import { smoothEase } from '@/lib/animations';
 
 export function HeroSection() {
   const scrollToIntro = () => {
-    const el = document.getElementById('intro');
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    scrollToSection('about');
   };
 
   return (
@@ -61,7 +61,8 @@ export function HeroSection() {
             <Button
               variant="gold"
               size="lg"
-              to="/services"
+              type="button"
+              onClick={() => scrollToSection('services')}
               iconRight={<ArrowRight className="h-4 w-4" />}
             >
               Explore Our Services
@@ -70,7 +71,8 @@ export function HeroSection() {
             <Button
               variant="heroOutline"
               size="lg"
-              to="/contact"
+              type="button"
+              onClick={() => scrollToSection('contact')}
               className="bg-[#0B0907]/45 border-white/35 text-white hover:border-[#F5C451] hover:bg-[#0B0907]/65"
             >
               Start a Project

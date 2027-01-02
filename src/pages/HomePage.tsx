@@ -1,33 +1,67 @@
+import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { SEO } from '@/components/ui/SEO';
-import { CTABanner } from '@/components/ui/CTABanner';
 import { HeroSection } from '@/components/sections/HeroSection';
 import { IntroSection } from '@/components/sections/IntroSection';
 import { ServicesSection } from '@/components/sections/ServicesSection';
 import { IndustriesSection } from '@/components/sections/IndustriesSection';
 import { JoinTeamSection } from '@/components/sections/JoinTeamSection';
+import { FaqSection } from '@/components/sections/FaqSection';
+import { ContactSection } from '@/components/sections/ContactSection';
+import { scrollToSection } from '@/lib/scroll';
 
-export function HomePage() {
+interface HomePageProps {
+  externalServiceSlug?: string | null;
+  onClearExternalSlug?: () => void;
+}
+
+const routeToSectionMap: Record<string, string> = {
+  '/about': 'about',
+  '/services': 'services',
+  '/industries': 'industries',
+  '/careers': 'internship',
+  '/internship': 'internship',
+  '/faq': 'faq',
+  '/contact': 'contact',
+};
+
+export function HomePage({ externalServiceSlug, onClearExternalSlug }: HomePageProps) {
+  const [contactService, setContactService] = useState<string | undefined>(undefined);
+  const { pathname, hash } = useLocation();
+
+  // Support direct visits to legacy URLs like /services or /contact cleanly inside the single page
+  useEffect(() => {
+    const targetFromHash = hash.replace(/^#/, '');
+    const targetFromPath = routeToSectionMap[pathname];
+    const target = targetFromHash || targetFromPath;
+    if (target) {
+      const timer = window.setTimeout(() => scrollToSection(target), 80);
+      return () => window.clearTimeout(timer);
+    }
+  }, [pathname, hash]);
+
+  const handleRequestService = (serviceTitle: string) => {
+    setContactService(serviceTitle);
+    scrollToSection('contact');
+  };
+
   return (
     <>
       <SEO
         path="/"
-        description="ATOM AI TECH designs, engineers, and delivers modern websites, web applications, mobile apps, digital products, and company brochures built for lasting business growth."
+        description="ATOM AI TECH designs, engineers, and delivers modern websites, web applications, mobile apps, digital products, and company brochures — plus our 6-month internship program."
       />
       <HeroSection />
       <IntroSection />
-      <ServicesSection />
+      <ServicesSection
+        externalSelectedSlug={externalServiceSlug}
+        onClearExternalSlug={onClearExternalSlug}
+        onRequestService={handleRequestService}
+      />
       <IndustriesSection />
       <JoinTeamSection />
-      <CTABanner
-        eyebrow="START YOUR PROJECT"
-        title="Let's build something"
-        highlight="remarkable together"
-        description="Have a website, web app, mobile app, or product idea on your roadmap? Share your goals with ATOM AI TECH and let's plan the right solution."
-        primaryLabel="Schedule a Consultation"
-        primaryTo="/contact"
-        secondaryLabel="Explore Services"
-        secondaryTo="/services"
-      />
+      <FaqSection />
+      <ContactSection selectedService={contactService} />
     </>
   );
 }

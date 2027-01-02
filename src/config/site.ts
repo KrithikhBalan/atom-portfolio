@@ -23,10 +23,11 @@ export const siteConfig = {
     { name: 'YouTube', href: 'https://www.youtube.com', label: 'YouTube' },
   ],
   navLinks: [
-    { label: 'Home', to: '/' },
-    { label: 'About Us', to: '/about' },
-    { label: 'Services', to: '/services' },
-    { label: 'Industries', to: '/industries' },
-    { label: 'Careers', to: '/careers' },
+    { label: 'Home', to: '#hero' },
+    { label: 'About Us', to: '#about' },
+    { label: 'Services', to: '#services' },
+    { label: 'Industries', to: '#industries' },
+    { label: 'Internship', to: '#internship' },
+    { label: 'FAQ', to: '#faq' },
   ],
 } as const;

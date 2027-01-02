@@ -5,18 +5,17 @@ import { ScrollProgressButton } from '@/components/ui/ScrollProgressButton';
 
 interface LayoutProps {
   children: ReactNode;
+  onOpenService?: (slug: string) => void;
 }
 
-export function Layout({ children }: LayoutProps) {
+export function Layout({ children, onOpenService }: LayoutProps) {
   return (
     <div className="relative min-h-screen flex flex-col bg-white text-ink-900">
       <Navbar />
 
-      <main className="relative z-10 flex-1">
-        {children}
-      </main>
+      <main className="relative z-10 flex-1">{children}</main>
 
-      <Footer />
+      <Footer onOpenService={onOpenService} />
 
       <ScrollProgressButton />
     </div>

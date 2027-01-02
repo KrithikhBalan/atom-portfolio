@@ -1,10 +1,15 @@
 import { useState, type FormEvent } from 'react';
-import { Link } from 'react-router-dom';
 import { Mail, MapPin, Phone, Send, CheckCircle2 } from 'lucide-react';
 import { Logo } from '@/components/ui/Logo';
+import { Modal } from '@/components/ui/Modal';
 import { siteConfig } from '@/config/site';
 import { servicesData } from '@/data/services';
 import { industriesData } from '@/data/industries';
+import { scrollToSection } from '@/lib/scroll';
+
+interface FooterProps {
+  onOpenService?: (slug: string) => void;
+}
 
 function SocialIcon({ name }: { name: string }) {
   switch (name) {
@@ -49,10 +54,11 @@ function SocialIcon({ name }: { name: string }) {
   }
 }
 
-export function Footer() {
+export function Footer({ onOpenService }: FooterProps) {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
   const [error, setError] = useState('');
+  const [legalModal, setLegalModal] = useState<'privacy' | 'terms' | null>(null);
 
   const handleSubscribe = (e: FormEvent) => {
     e.preventDefault();
@@ -66,13 +72,25 @@ export function Footer() {
     setEmail('');
   };
 
+  const handleServiceClick = (slug: string) => {
+    scrollToSection('services');
+    onOpenService?.(slug);
+  };
+
   return (
-    <footer className="relative bg-obsidian-900 text-silver-200 border-t border-white/10 pt-16 pb-10">
+    <footer className="relative bg-obsidian-900 text-silver-200 border-t border-white/10 pt-14 pb-9">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand & Newsletter */}
           <div className="lg:col-span-4 space-y-5">
-            <Logo tone="light" />
+            <button
+              type="button"
+              onClick={() => scrollToSection('hero')}
+              aria-label="Scroll to top"
+              className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D9A438] rounded-lg"
+            >
+              <Logo tone="light" />
+            </button>
             <p className="text-sm text-[#C4BDB0] leading-relaxed max-w-sm">
               {siteConfig.description}
             </p>
@@ -132,20 +150,28 @@ export function Footer() {
           {/* Quick Links */}
           <div className="lg:col-span-2">
             <h3 className="font-heading text-xs font-semibold uppercase tracking-[0.16em] text-white mb-4">
-              Company
+              Sections
             </h3>
             <ul className="space-y-2.5 text-sm text-[#C4BDB0]">
               {siteConfig.navLinks.map((link) => (
                 <li key={link.to}>
-                  <Link to={link.to} className="hover:text-[#F0C665] transition-colors">
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection(link.to)}
+                    className="hover:text-[#F0C665] transition-colors"
+                  >
                     {link.label}
-                  </Link>
+                  </button>
                 </li>
               ))}
               <li>
-                <Link to="/contact" className="hover:text-[#F0C665] transition-colors">
+                <button
+                  type="button"
+                  onClick={() => scrollToSection('contact')}
+                  className="hover:text-[#F0C665] transition-colors"
+                >
                   Contact Us
-                </Link>
+                </button>
               </li>
             </ul>
           </div>
@@ -153,24 +179,20 @@ export function Footer() {
           {/* Services Links */}
           <div className="lg:col-span-3">
             <h3 className="font-heading text-xs font-semibold uppercase tracking-[0.16em] text-white mb-4">
-              Services
+              Services ({servicesData.length})
             </h3>
             <ul className="space-y-2.5 text-sm text-[#C4BDB0]">
-              {servicesData.slice(0, 7).map((service) => (
+              {servicesData.map((service) => (
                 <li key={service.slug}>
-                  <Link
-                    to={`/services/${service.slug}`}
-                    className="hover:text-[#F0C665] transition-colors"
+                  <button
+                    type="button"
+                    onClick={() => handleServiceClick(service.slug)}
+                    className="text-left hover:text-[#F0C665] transition-colors"
                   >
                     {service.title}
-                  </Link>
+                  </button>
                 </li>
               ))}
-              <li>
-                <Link to="/services" className="text-[#E6BF67] font-medium hover:underline">
-                  View all {servicesData.length} services →
-                </Link>
-              </li>
             </ul>
           </div>
 
@@ -183,9 +205,13 @@ export function Footer() {
               <ul className="grid grid-cols-2 gap-x-3 gap-y-2 text-sm text-[#C4BDB0]">
                 {industriesData.slice(0, 6).map((ind) => (
                   <li key={ind.id}>
-                    <Link to="/industries" className="hover:text-[#F0C665] transition-colors">
+                    <button
+                      type="button"
+                      onClick={() => scrollToSection('industries')}
+                      className="hover:text-[#F0C665] transition-colors"
+                    >
                       {ind.name}
-                    </Link>
+                    </button>
                   </li>
                 ))}
               </ul>
@@ -218,18 +244,104 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-[#9E978B]">
+        <div className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-white/10 pt-7 text-xs text-[#9E978B]">
           <p>{siteConfig.copyright}</p>
           <div className="flex items-center gap-6">
-            <Link to="/privacy-policy" className="hover:text-white transition-colors">
+            <button
+              type="button"
+              onClick={() => setLegalModal('privacy')}
+              className="hover:text-white transition-colors"
+            >
               Privacy Policy
-            </Link>
-            <Link to="/terms" className="hover:text-white transition-colors">
+            </button>
+            <button
+              type="button"
+              onClick={() => setLegalModal('terms')}
+              className="hover:text-white transition-colors"
+            >
               Terms of Service
-            </Link>
+            </button>
           </div>
         </div>
       </div>
+
+      {/* Inline Legal Modal (zero page jump!) */}
+      <Modal
+        isOpen={legalModal !== null}
+        onClose={() => setLegalModal(null)}
+        title={legalModal === 'privacy' ? 'Privacy Policy' : 'Terms of Service'}
+      >
+        {legalModal === 'privacy' ? (
+          <div className="space-y-4 text-sm text-ink-600 leading-relaxed">
+            <p className="text-xs text-ink-500">Last updated: 2026</p>
+            <div>
+              <h4 className="font-heading text-base font-semibold text-ink-900 mb-1">
+                1. Information We Collect
+              </h4>
+              <p>
+                When you submit a contact inquiry, internship application, or newsletter sign-up,
+                we collect only the details you voluntarily provide (name, email, phone, and
+                project/application notes).
+              </p>
+            </div>
+            <div>
+              <h4 className="font-heading text-base font-semibold text-ink-900 mb-1">
+                2. How We Use Information
+              </h4>
+              <p>
+                Submitted information is used strictly to respond to your inquiry, review
+                internship applications, or share requested updates. We never sell or rent data.
+              </p>
+            </div>
+            <div>
+              <h4 className="font-heading text-base font-semibold text-ink-900 mb-1">
+                3. Data Retention &amp; Contact
+              </h4>
+              <p>
+                Request deletion or updates anytime at{' '}
+                <a href={`mailto:${siteConfig.contact.email}`} className="text-[#8C6310] underline">
+                  {siteConfig.contact.email}
+                </a>
+                .
+              </p>
+            </div>
+          </div>
+        ) : (
+          <div className="space-y-4 text-sm text-ink-600 leading-relaxed">
+            <p className="text-xs text-ink-500">Last updated: 2026</p>
+            <div>
+              <h4 className="font-heading text-base font-semibold text-ink-900 mb-1">
+                1. Website Content
+              </h4>
+              <p>
+                All brand assets, copy, and visual layouts on this website belong to ATOM AI TECH
+                unless otherwise noted.
+              </p>
+            </div>
+            <div>
+              <h4 className="font-heading text-base font-semibold text-ink-900 mb-1">
+                2. Project Engagements
+              </h4>
+              <p>
+                Any software, website, mobile app, or brochure engagement is governed by a written
+                proposal defining deliverables, timelines, and IP ownership.
+              </p>
+            </div>
+            <div>
+              <h4 className="font-heading text-base font-semibold text-ink-900 mb-1">
+                3. Contact
+              </h4>
+              <p>
+                Questions regarding these terms may be sent to{' '}
+                <a href={`mailto:${siteConfig.contact.email}`} className="text-[#8C6310] underline">
+                  {siteConfig.contact.email}
+                </a>
+                .
+              </p>
+            </div>
+          </div>
+        )}
+      </Modal>
     </footer>
   );
 }

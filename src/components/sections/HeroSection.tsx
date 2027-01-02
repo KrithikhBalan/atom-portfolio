@@ -51,15 +51,15 @@ export function HeroSection() {
             className="lg:col-span-6 flex items-center justify-center"
           >
             <motion.img
-              src="/illustrations/hero-3d.webp?v=3"
+              src="/illustrations/hero-3d.webp?v=4"
               alt="DOVA TECHNOLOGY product engineering illustration"
-              width={870}
-              height={627}
+              width={820}
+              height={820}
               decoding="async"
               fetchPriority="high"
               animate={{ y: [0, -8, 0] }}
               transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
-              className="w-full max-w-[540px] h-auto object-contain select-none"
+              className="w-full max-w-[520px] h-auto object-contain select-none"
               style={{ mixBlendMode: 'multiply' }}
             />
           </motion.div>

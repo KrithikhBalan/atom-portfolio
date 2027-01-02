@@ -16,7 +16,6 @@ import {
 } from 'lucide-react';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Badge } from '@/components/ui/Badge';
-import { Modal } from '@/components/ui/Modal';
 import { industriesData, type IndustryItem } from '@/data/industries';
 import { fadeUp, staggerContainer } from '@/lib/animations';
 
@@ -40,58 +39,26 @@ const sectorTabs = [
   'Operations & Innovation',
 ] as const;
 
-interface ClientProject {
+interface ClientItem {
+  mark: string;
   name: string;
   category: string;
-  image: string;
 }
 
-const clientProjects: ClientProject[] = [
-  {
-    name: 'Apoorvaa Furniture & Interior',
-    category: 'Web Application',
-    image: '/clients/apoorvaa.webp',
-  },
-  {
-    name: 'ATOM India - Precision Instrumentation',
-    category: 'Web & Industrial Application',
-    image: '/clients/atom-india.webp',
-  },
-  {
-    name: 'TecFind Project',
-    category: 'Mobile & Web Application',
-    image: '/clients/tecfind.webp',
-  },
-  {
-    name: 'EVAARA',
-    category: 'E-Commerce Web Application',
-    image: '/clients/evaara.webp',
-  },
-  {
-    name: 'OceanFresh',
-    category: 'Seafood E-Commerce',
-    image: '/clients/oceanfresh.webp',
-  },
-  {
-    name: 'MSIR India - Precision Calibration',
-    category: 'Industrial Calibration Web App',
-    image: '/clients/msir-india.webp',
-  },
-  {
-    name: 'Reva Calibration Laboratories',
-    category: 'Industrial Calibration Web App',
-    image: '/clients/reva-calibration.webp',
-  },
-  {
-    name: 'Reva Phoenix Labs & Consultants',
-    category: 'Consulting & Auditing Portal',
-    image: '/clients/reva-phoenix.webp',
-  },
+// Privacy-safe client strip: names, clean monogram marks & categories only (no screenshots, URLs, phones, or emails).
+const clientList: ClientItem[] = [
+  { mark: 'AF', name: 'Apoorvaa Furniture & Interior', category: 'Web Application' },
+  { mark: 'AI', name: 'ATOM India', category: 'Precision Instrumentation' },
+  { mark: 'TF', name: 'TecFind', category: 'Mobile & Web Application' },
+  { mark: 'EV', name: 'EVAARA', category: 'E-Commerce' },
+  { mark: 'OF', name: 'OceanFresh', category: 'E-Commerce' },
+  { mark: 'MI', name: 'MSIR India', category: 'Industrial Calibration' },
+  { mark: 'RC', name: 'Reva Calibration Laboratories', category: 'Industrial Calibration' },
+  { mark: 'RP', name: 'Reva Phoenix Labs & Consultants', category: 'Consulting & Auditing' },
 ];
 
 export function IndustriesSection() {
   const [activeSector, setActiveSector] = useState<string>('All');
-  const [previewClient, setPreviewClient] = useState<ClientProject | null>(null);
 
   const filtered =
     activeSector === 'All'
@@ -122,7 +89,7 @@ export function IndustriesSection() {
                 className={`rounded-full px-3.5 py-1.5 text-xs font-medium border transition-colors ${
                   activeSector === tab
                     ? 'bg-[#0A0A0C] text-white border-[#0A0A0C]'
-                    : 'bg-[#F4F4F5] text-[#52525B] border-[#E4E4E7] hover:border-[#18181B] hover:text-[#0A0A0C]'
+                    : 'bg-[#F4F4F5] text-[#52525B] border-[#E4E4E7] hover:border-[#0A0A0C] hover:text-[#0A0A0C]'
                 }`}
               >
                 {tab === 'All' ? 'All Sectors (10)' : tab}
@@ -147,7 +114,7 @@ export function IndustriesSection() {
                 className="flex flex-col justify-between rounded-2xl card-corporate card-corporate-hover p-5 h-full"
               >
                 <div>
-                  <div className="flex h-10 w-10 mb-3 items-center justify-center rounded-xl bg-[#F4F4F5] border border-[#E4E4E7] text-[#18181B]">
+                  <div className="flex h-10 w-10 mb-3 items-center justify-center rounded-xl bg-[#F4F4F5] border border-[#E4E4E7] text-[#0A0A0C]">
                     <Icon className="h-5 w-5" />
                   </div>
                   <h3 className="font-heading text-base font-bold text-[#0A0A0C]">{ind.name}</h3>
@@ -174,68 +141,34 @@ export function IndustriesSection() {
         </motion.div>
       </div>
 
-      {/* Smooth Infinite Horizontal Real Client Showcase Marquee (hover pauses, click previews) */}
+      {/* Privacy-Safe Monochrome Client Name & Monogram Marquee (no screenshots, URLs, or contact data) */}
       <div className="mt-14 pt-10 border-t border-[#E4E4E7]">
-        <p className="text-center text-[11px] font-bold uppercase tracking-[0.22em] text-[#0A0A0C] mb-6">
-          Clients &amp; Delivered Projects
+        <p className="text-center text-[11px] font-bold uppercase tracking-[0.22em] text-[#52525B] mb-6">
+          Clients &amp; Organizations
         </p>
         <div className="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
-          <div className="animate-marquee gap-5 pr-5">
-            {[...clientProjects, ...clientProjects].map((client, idx) => (
-              <button
+          <div className="animate-marquee gap-4 pr-4">
+            {[...clientList, ...clientList].map((client, idx) => (
+              <div
                 key={`${client.name}-${idx}`}
-                type="button"
-                onClick={() => setPreviewClient(client)}
-                className="group flex w-[260px] shrink-0 flex-col overflow-hidden rounded-2xl border border-[#E4E4E7] bg-white text-left shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-[#D4D4D8] hover:shadow-card-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-[#18181B]"
+                className="flex shrink-0 items-center gap-3.5 rounded-2xl border border-[#E4E4E7] bg-[#FAFAFA] px-5 py-3.5 transition-colors duration-200 hover:border-[#0A0A0C] hover:bg-white"
               >
-                <div className="aspect-[16/10] w-full overflow-hidden bg-[#F4F4F5]">
-                  <img
-                    src={client.image}
-                    alt={`${client.name} preview`}
-                    width={480}
-                    height={300}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
-                  />
-                </div>
-                <div className="p-3.5">
-                  <p className="font-heading text-xs font-bold text-[#0A0A0C] truncate">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0A0A0C] font-heading text-xs font-bold tracking-wider text-white">
+                  {client.mark}
+                </span>
+                <div className="min-w-0">
+                  <p className="font-heading text-sm font-bold text-[#0A0A0C] whitespace-nowrap">
                     {client.name}
                   </p>
-                  <p className="mt-0.5 text-[11px] text-[#52525B] truncate">
+                  <p className="text-[11px] text-[#71717A] whitespace-nowrap">
                     {client.category}
                   </p>
                 </div>
-              </button>
+              </div>
             ))}
           </div>
         </div>
       </div>
-
-      {/* Inline Client Preview Modal (zero page jump!) */}
-      <Modal
-        isOpen={Boolean(previewClient)}
-        onClose={() => setPreviewClient(null)}
-        title={previewClient?.name}
-        maxWidthClass="max-w-2xl"
-      >
-        {previewClient && (
-          <div className="space-y-4">
-            <div className="overflow-hidden rounded-2xl border border-[#E4E4E7] bg-[#F4F4F5]">
-              <img
-                src={previewClient.image}
-                alt={`${previewClient.name} preview`}
-                className="w-full h-auto object-cover"
-              />
-            </div>
-            <div className="flex items-center justify-between gap-3">
-              <Badge variant="blue">{previewClient.category}</Badge>
-              <span className="text-xs text-[#71717A]">Client Showcase</span>
-            </div>
-          </div>
-        )}
-      </Modal>
     </section>
   );
 }

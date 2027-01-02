@@ -1,5 +1,4 @@
 import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
-import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 
 type ButtonVariant = 'primary' | 'gold' | 'white' | 'secondary' | 'heroOutline' | 'ghost';
@@ -68,9 +67,9 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
   if (to) {
     return (
       <motion.div whileHover={{ scale: 1.015 }} whileTap={{ scale: 0.985 }} className="inline-block">
-        <Link to={to} className={`group ${baseClasses}`}>
+        <a href={to} className={`group ${baseClasses}`}>
           {content}
-        </Link>
+        </a>
       </motion.div>
     );
   }

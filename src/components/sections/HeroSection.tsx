@@ -53,9 +53,14 @@ export function HeroSection() {
             <motion.img
               src="/illustrations/hero-3d.webp"
               alt="DOVA TECHNOLOGY product engineering illustration"
+              width={870}
+              height={627}
+              decoding="async"
+              fetchPriority="high"
               animate={{ y: [0, -8, 0] }}
               transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
               className="w-full max-w-[540px] h-auto object-contain select-none"
+              style={{ mixBlendMode: 'multiply' }}
             />
           </motion.div>
         </div>

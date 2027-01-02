@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
 import { SEO } from '@/components/ui/SEO';
 import { HeroSection } from '@/components/sections/HeroSection';
 import { ServicesSection } from '@/components/sections/ServicesSection';
@@ -25,14 +24,15 @@ const routeToSectionMap: Record<string, string> = {
 
 export function HomePage({ externalServiceSlug, onClearExternalSlug }: HomePageProps) {
   const [contactService, setContactService] = useState<string | undefined>(undefined);
-  const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    const target = hash.replace(/^#/, '') || routeToSectionMap[pathname];
+    const hashTarget = window.location.hash.replace(/^#/, '');
+    const pathTarget = routeToSectionMap[window.location.pathname];
+    const target = hashTarget || pathTarget;
     if (!target) return;
-    const timer = window.setTimeout(() => scrollToSection(target), 80);
+    const timer = window.setTimeout(() => scrollToSection(target), 60);
     return () => window.clearTimeout(timer);
-  }, [pathname, hash]);
+  }, []);
 
   const handleRequestService = (serviceTitle: string) => {
     setContactService(serviceTitle);

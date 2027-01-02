@@ -118,6 +118,10 @@ export function ServicesSection({
                       <img
                         src={st.img}
                         alt={service.title}
+                        width={600}
+                        height={600}
+                        loading="lazy"
+                        decoding="async"
                         className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
                       />
                     </div>

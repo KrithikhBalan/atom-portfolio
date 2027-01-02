@@ -8,7 +8,7 @@ export const siteConfig = {
   copyright: '© 2027 DOVA TECHNOLOGY. All rights reserved.',
   contact: {
     email: 'contact@dovatechnology.com',
-    emailNote: 'To be updated with live inbox',
+    emailNote: 'Preview build — pending official inbox',
     phone: 'To be updated',
     address: 'Location details to be updated',
     hours: 'Monday – Friday, 9:00 AM – 6:00 PM',
@@ -23,6 +23,7 @@ export const siteConfig = {
     { name: 'YouTube', href: 'https://www.youtube.com', label: 'YouTube' },
   ],
   navLinks: [
+    { label: 'Home', to: '#hero' },
     { label: 'Services', to: '#services' },
     { label: 'About Us', to: '#about' },
     { label: 'Industries', to: '#industries' },

@@ -1,5 +1,4 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
-import { Link } from 'react-router-dom';
 
 interface ErrorBoundaryProps {
   children: ReactNode;
@@ -11,10 +10,7 @@ interface ErrorBoundaryState {
 }
 
 export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
-  public state: ErrorBoundaryState = {
-    hasError: false,
-    errorMessage: '',
-  };
+  public state: ErrorBoundaryState = { hasError: false, errorMessage: '' };
 
   public static getDerivedStateFromError(error: Error): ErrorBoundaryState {
     return {
@@ -24,42 +20,29 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
   }
 
   public componentDidCatch(error: Error, errorInfo: ErrorInfo) {
-    console.error('Page render error:', error, errorInfo);
+    console.error('Render error:', error, errorInfo);
   }
-
-  private handleReset = () => {
-    this.setState({ hasError: false, errorMessage: '' });
-  };
 
   public render() {
     if (this.state.hasError) {
       return (
-        <section className="min-h-[70vh] flex flex-col items-center justify-center px-6 py-28 text-center bg-alabaster-100">
+        <section className="min-h-[70vh] flex flex-col items-center justify-center px-6 py-28 text-center bg-[#F8FAFF]">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#5436E8] mb-3">
-            Navigation Error
+            Display Error
           </p>
-          <h1 className="font-heading text-3xl font-bold text-ink-900">
-            Something went wrong loading this page
+          <h1 className="font-heading text-3xl font-bold text-[#0B1033]">
+            Something went wrong loading this section
           </h1>
-          <p className="mt-3 max-w-md text-sm text-ink-600 leading-relaxed">
+          <p className="mt-3 max-w-md text-sm text-[#4E5775] leading-relaxed">
             {this.state.errorMessage}
           </p>
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-            <Link
-              to="/"
-              onClick={this.handleReset}
-              className="inline-flex items-center justify-center rounded-full bg-[#0B1033] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#5436E8] transition-colors"
-            >
-              Back to Home
-            </Link>
-            <button
-              type="button"
-              onClick={() => window.location.reload()}
-              className="inline-flex items-center justify-center rounded-full border border-[#DCE2F2] bg-white px-6 py-2.5 text-sm font-semibold text-[#0B1033] hover:border-[#6D4AFF] transition-colors"
-            >
-              Reload Page
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="mt-6 inline-flex items-center justify-center rounded-full bg-[#0B1033] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#5436E8] transition-colors"
+          >
+            Reload Page
+          </button>
         </section>
       );
     }

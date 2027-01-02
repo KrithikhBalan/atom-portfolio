@@ -225,13 +225,13 @@ export function Footer({ onOpenService }: FooterProps) {
               <h3 className="font-heading text-xs font-semibold uppercase tracking-[0.16em] text-white mb-4">
                 Industries
               </h3>
-              <ul className="grid grid-cols-2 gap-x-3 gap-y-2 text-sm text-[#A1A1AA]">
+              <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-[#A1A1AA]">
                 {industriesData.slice(0, 6).map((ind) => (
-                  <li key={ind.id}>
+                  <li key={ind.id} className="text-left">
                     <button
                       type="button"
                       onClick={() => scrollToSection('industries')}
-                      className="hover:text-[#E4E4E7] transition-colors"
+                      className="text-left hover:text-white transition-colors"
                     >
                       {ind.name}
                     </button>

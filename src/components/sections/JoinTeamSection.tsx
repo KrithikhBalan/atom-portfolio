@@ -1,57 +1,36 @@
 import { useState, type FormEvent } from 'react';
 import { motion } from 'framer-motion';
-import {
-  ArrowRight,
-  Briefcase,
-  CheckCircle2,
-  Clock,
-  GraduationCap,
-  MapPin,
-  Sparkles,
-} from 'lucide-react';
+import { ArrowRight, Briefcase, CheckCircle2, MapPin, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Modal } from '@/components/ui/Modal';
 import { FormField, inputBaseClass } from '@/components/ui/FormField';
-import { careerBenefits, openRolesData } from '@/data/careers';
+import { careerHighlights, careerTracks, openRolesData } from '@/data/careers';
 import { siteConfig } from '@/config/site';
 import { fadeUp, defaultViewport } from '@/lib/animations';
 
 export function JoinTeamSection() {
-  const internship = openRolesData[0];
+  const role = openRolesData[0];
   const [modalOpen, setModalOpen] = useState(false);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [track, setTrack] = useState<string>(careerTracks[0]);
   const [portfolioUrl, setPortfolioUrl] = useState('');
   const [note, setNote] = useState('');
-  const [formError, setFormError] = useState('');
+  const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
-  const openModal = () => {
-    setSubmitted(false);
-    setFormError('');
-    setModalOpen(true);
-  };
-
-  const handleApplySubmit = (e: FormEvent) => {
+  const handleApply = (e: FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      setFormError('Please provide your full name and a valid email address.');
+      setError('Please enter your full name and a valid email address.');
       return;
     }
-    setFormError('');
-
+    setError('');
     if (siteConfig.formEndpoint) {
       fetch(siteConfig.formEndpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          type: 'Internship Application',
-          role: internship.title,
-          name,
-          email,
-          portfolioUrl,
-          note,
-        }),
+        body: JSON.stringify({ type: 'Career Application', track, name, email, portfolioUrl, note }),
       }).catch(() => {});
     }
     setSubmitted(true);
@@ -59,7 +38,7 @@ export function JoinTeamSection() {
 
   return (
     <section
-      id="internship"
+      id="careers"
       className="relative scroll-mt-20 bg-[#F8FAFF] py-16 sm:py-20 border-b border-[#E6EAF5]"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -68,15 +47,14 @@ export function JoinTeamSection() {
           initial="hidden"
           whileInView="visible"
           viewport={defaultViewport}
-          className="relative overflow-hidden rounded-3xl bg-cta-gradient border border-obsidian-700 p-7 sm:p-10 lg:p-12 text-white shadow-glow-lg"
+          className="relative overflow-hidden rounded-3xl bg-cta-gradient border border-[#1E2A6B] p-7 sm:p-10 lg:p-12 text-white shadow-glow-lg"
         >
           <div
             aria-hidden="true"
             className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-transparent via-[#6D4AFF] to-transparent"
           />
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-            {/* Left: Main 6-Month Internship Details */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-7 space-y-5">
               <div className="inline-flex items-center gap-3">
                 <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#93C5FD]">
@@ -85,33 +63,21 @@ export function JoinTeamSection() {
                 <span className="h-px w-8 bg-white/25" />
               </div>
 
-              <h2 className="font-heading text-3xl sm:text-4xl font-bold leading-tight">
-                6-Month <span className="text-gradient-gold">Internship Program</span>
+              <h2 className="font-heading text-3xl sm:text-4xl font-extrabold leading-tight">
+                Career <span className="text-gradient-gold">Development</span>
               </h2>
 
-              <p className="text-sm sm:text-base text-[#D6D0C4] leading-relaxed">
-                {internship.summary}
-              </p>
+              <p className="text-sm sm:text-base text-[#CBD5E1] leading-relaxed">{role.summary}</p>
 
-              <div className="flex flex-wrap gap-2.5 text-xs">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.08] border border-white/15 px-3.5 py-1.5 text-[#FEF3C7]">
-                  <Clock className="h-3.5 w-3.5 text-[#93C5FD]" /> Duration: 6 Months
-                </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.08] border border-white/15 px-3.5 py-1.5 text-[#FEF3C7]">
-                  <MapPin className="h-3.5 w-3.5 text-[#93C5FD]" /> {internship.location}
-                </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.08] border border-white/15 px-3.5 py-1.5 text-[#FEF3C7]">
-                  <GraduationCap className="h-3.5 w-3.5 text-[#93C5FD]" /> Intern Only
-                </span>
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.08] border border-white/15 px-3.5 py-1.5 text-xs text-[#E0F2FE]">
+                <MapPin className="h-3.5 w-3.5 text-[#93C5FD]" /> {role.location}
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2 text-xs sm:text-sm text-[#D6D0C4]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-1 text-xs sm:text-sm text-[#CBD5E1]">
                 <div>
-                  <p className="font-heading font-semibold text-white mb-2">
-                    What You Will Work On
-                  </p>
+                  <p className="font-heading font-semibold text-white mb-2">What You Will Do</p>
                   <ul className="space-y-1.5">
-                    {internship.responsibilities.map((r) => (
+                    {role.responsibilities.map((r) => (
                       <li key={r} className="flex items-start gap-2">
                         <CheckCircle2 className="h-3.5 w-3.5 text-[#60A5FA] shrink-0 mt-1" />
                         <span>{r}</span>
@@ -120,9 +86,9 @@ export function JoinTeamSection() {
                   </ul>
                 </div>
                 <div>
-                  <p className="font-heading font-semibold text-white mb-2">What We Look For</p>
+                  <p className="font-heading font-semibold text-white mb-2">What We Value</p>
                   <ul className="space-y-1.5">
-                    {internship.requirements.map((r) => (
+                    {role.requirements.map((r) => (
                       <li key={r} className="flex items-start gap-2">
                         <CheckCircle2 className="h-3.5 w-3.5 text-[#60A5FA] shrink-0 mt-1" />
                         <span>{r}</span>
@@ -132,31 +98,32 @@ export function JoinTeamSection() {
                 </div>
               </div>
 
-              <div className="pt-2">
-                <Button
-                  variant="gold"
-                  size="lg"
-                  type="button"
-                  onClick={openModal}
-                  iconRight={<ArrowRight className="h-4 w-4" />}
-                >
-                  Apply for 6-Month Internship
-                </Button>
-              </div>
+              <Button
+                variant="gold"
+                size="lg"
+                type="button"
+                onClick={() => {
+                  setSubmitted(false);
+                  setError('');
+                  setModalOpen(true);
+                }}
+                iconRight={<ArrowRight className="h-4 w-4" />}
+              >
+                Apply Now
+              </Button>
             </div>
 
-            {/* Right: 4 Program Benefit Cards */}
             <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {careerBenefits.map((b) => (
+              {careerHighlights.map((h) => (
                 <div
-                  key={b.title}
+                  key={h.title}
                   className="rounded-2xl bg-white/[0.05] border border-white/10 p-5 space-y-2"
                 >
                   <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#6D4AFF]/25 border border-[#7C5CFF]/40 text-[#C4B5FD]">
                     <Sparkles className="h-4 w-4" />
                   </div>
-                  <h3 className="font-heading text-sm font-semibold text-white">{b.title}</h3>
-                  <p className="text-xs text-[#C4BDB0] leading-relaxed">{b.description}</p>
+                  <h3 className="font-heading text-sm font-semibold text-white">{h.title}</h3>
+                  <p className="text-xs text-[#CBD5E1] leading-relaxed">{h.description}</p>
                 </div>
               ))}
             </div>
@@ -164,21 +131,21 @@ export function JoinTeamSection() {
         </motion.div>
       </div>
 
-      {/* Inline Internship Application Modal (stays on the same page!) */}
+      {/* Inline Career Development Application Modal (track selector inside!) */}
       <Modal
         isOpen={modalOpen}
         onClose={() => setModalOpen(false)}
-        title={`Apply: ${internship.title}`}
+        title="Career Development — Apply"
       >
         {submitted ? (
           <div className="py-6 text-center space-y-4">
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#F3F0FF] border border-[#DDD6FE] text-[#6D4AFF]">
               <CheckCircle2 className="h-7 w-7" />
             </div>
-            <h4 className="font-heading text-xl font-bold text-ink-900">Application Recorded</h4>
-            <p className="text-sm text-ink-600 max-w-md mx-auto">
-              Thank you for applying for the 6-Month Internship at ATOM AI TECH! You can also email
-              your resume or portfolio directly to{' '}
+            <h4 className="font-heading text-xl font-bold text-[#0B1033]">Application Recorded</h4>
+            <p className="text-sm text-[#4E5775] max-w-md mx-auto">
+              Thank you for applying to {siteConfig.name} ({track}). You can also share your resume
+              at{' '}
               <a href={`mailto:${siteConfig.contact.email}`} className="text-[#5436E8] underline">
                 {siteConfig.contact.email}
               </a>
@@ -189,13 +156,10 @@ export function JoinTeamSection() {
             </Button>
           </div>
         ) : (
-          <form onSubmit={handleApplySubmit} className="space-y-4" noValidate>
-            <div className="flex items-center gap-2 rounded-xl bg-alabaster-100 border border-alabaster-300 px-4 py-2.5 text-xs text-ink-600">
+          <form onSubmit={handleApply} className="space-y-4" noValidate>
+            <div className="flex items-center gap-2 rounded-xl bg-[#F4F6FD] border border-[#DCE2F2] px-4 py-2.5 text-xs text-[#4E5775]">
               <Briefcase className="h-4 w-4 text-[#6D4AFF]" />
-              <span>
-                Program: <strong className="text-ink-900">{internship.title}</strong> (
-                {internship.location})
-              </span>
+              <span>Select your preferred track below and share your portfolio or GitHub.</span>
             </div>
 
             <FormField id="apply-name" label="Full Name" required>
@@ -220,6 +184,21 @@ export function JoinTeamSection() {
               />
             </FormField>
 
+            <FormField id="apply-track" label="Preferred Track" required>
+              <select
+                id="apply-track"
+                value={track}
+                onChange={(e) => setTrack(e.target.value)}
+                className={`${inputBaseClass} bg-white`}
+              >
+                {careerTracks.map((t) => (
+                  <option key={t} value={t}>
+                    {t}
+                  </option>
+                ))}
+              </select>
+            </FormField>
+
             <FormField id="apply-portfolio" label="Portfolio / GitHub / LinkedIn URL">
               <input
                 id="apply-portfolio"
@@ -234,15 +213,15 @@ export function JoinTeamSection() {
             <FormField id="apply-note" label="Brief Introduction">
               <textarea
                 id="apply-note"
-                rows={4}
+                rows={3}
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
-                placeholder="Tell us about your skills and what you want to learn over the 6 months..."
+                placeholder="Tell us about your skills and goals..."
                 className={inputBaseClass}
               />
             </FormField>
 
-            {formError && <p className="text-xs text-rose-500">{formError}</p>}
+            {error && <p className="text-xs text-rose-500">{error}</p>}
 
             <div className="flex justify-end gap-3 pt-2">
               <Button variant="ghost" type="button" onClick={() => setModalOpen(false)}>

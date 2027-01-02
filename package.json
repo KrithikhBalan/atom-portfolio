@@ -1,9 +1,9 @@
 {
-  "name": "atom-ai-tech",
+  "name": "dova-technology",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Official corporate website for ATOM AI TECH — Software Development & Digital Solutions Startup",
+  "description": "Official website for DOVA TECHNOLOGY — Web, Mobile & Product Engineering",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",

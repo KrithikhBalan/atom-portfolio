@@ -67,7 +67,7 @@ export function IntroSection() {
           >
             <div className="inline-flex items-center gap-3">
               <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#5436E8]">
-                ABOUT ATOM AI TECH
+                ABOUT DOVA TECHNOLOGY
               </span>
               <span className="h-px w-8 bg-gradient-to-r from-[#6D4AFF] to-transparent" />
             </div>
@@ -78,9 +78,9 @@ export function IntroSection() {
             </h2>
 
             <p className="text-sm sm:text-base text-[#4E5775] leading-relaxed">
-              ATOM AI TECH was founded as an independent technology studio to bring websites, web
-              applications, mobile builds, digital products, and company brochures together under
-              one cohesive team.
+              DOVA TECHNOLOGY was founded as an independent technology studio to bring websites,
+              web applications, mobile builds, digital products, and company brochures together
+              under one cohesive team.
             </p>
 
             <ul className="space-y-2.5 text-sm text-[#2C3454] pt-1">

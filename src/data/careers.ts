@@ -1,51 +1,59 @@
 export interface CareerRole {
   id: string;
   title: string;
-  department: 'Internship Program';
-  type: '6-Month Internship';
-  location: 'Remote / Hybrid';
+  department: string;
+  type: string;
+  location: string;
   summary: string;
   responsibilities: string[];
   requirements: string[];
 }
 
-export const careerBenefits = [
+export const careerHighlights = [
   {
-    title: '6-Month Structured Track',
-    description: 'Dedicated six months of guided hands-on learning across real web, mobile, and product deliverables.',
-  },
-  {
-    title: 'Real Project Exposure',
-    description: 'Move beyond theory by contributing directly to live websites, web apps, and mobile engineering workflows.',
+    title: 'Real-World Builds',
+    description: 'Contribute directly to live websites, web apps, mobile builds, and product deliveries.',
   },
   {
     title: 'Direct Mentorship',
-    description: 'Work closely with our core builders with practical code reviews and clear feedback.',
+    description: 'Learn alongside our engineering team through hands-on reviews and clear feedback.',
   },
   {
-    title: 'Portfolio-Ready Work',
-    description: 'Finish your 6-month internship with tangible technical experience and practical industry readiness.',
+    title: 'Modern Stack',
+    description: 'Work with TypeScript, React, Next.js, Flutter, Node.js, and cloud workflows.',
+  },
+  {
+    title: 'Growth Focused',
+    description: 'Build strong technical judgment, clean coding habits, and portfolio-ready work.',
   },
 ];
 
+export const careerBenefits = careerHighlights;
+
+export const careerTracks = [
+  'Full-Time Opportunity',
+  'Internship (6 Months)',
+  'Project Collaboration',
+] as const;
+
 export const openRolesData: CareerRole[] = [
   {
-    id: 'six-month-internship',
-    title: 'Intern — 6-Month Internship Program',
-    department: 'Internship Program',
-    type: '6-Month Internship',
+    id: 'career-development',
+    title: 'Career Development Program',
+    department: 'Engineering & Product',
+    type: 'Multiple Tracks',
     location: 'Remote / Hybrid',
     summary:
-      'Join ATOM AI TECH as a 6-month intern to gain hands-on experience building modern websites, web applications, mobile apps, and digital products alongside our team.',
+      'Build your career with DOVA TECHNOLOGY. Whether you are a developer, designer, or emerging builder looking to grow on real-world projects, we welcome driven talent.',
     responsibilities: [
-      'Assist in building responsive websites, web apps, or mobile app features',
-      'Collaborate during reviews, testing, and documentation updates',
-      'Learn clean coding practices, Git workflows, and real project delivery',
+      'Contribute to responsive websites, web apps, and mobile solutions',
+      'Collaborate during code reviews, QA checks, and documentation',
+      'Follow clean engineering workflows, Git standards, and delivery goals',
     ],
     requirements: [
-      'Strong curiosity and willingness to learn modern development tools',
-      'Basic familiarity with HTML, CSS, JavaScript, or mobile/app fundamentals',
-      'Available to commit consistently for the 6-month internship duration',
+      'Strong curiosity and commitment to writing clean, maintainable work',
+      'Fundamentals in web, mobile, or UI/product development',
+      'Clear communication and ownership mindset',
     ],
   },
 ];

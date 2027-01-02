@@ -67,7 +67,7 @@ export function ContactSection({ selectedService }: ContactSectionProps) {
   const onSubmit = async (data: ContactFormValues) => {
     setSubmitStatus('submitting');
 
-    const subject = encodeURIComponent(`[ATOM AI TECH Inquiry] ${data.service} — ${data.name}`);
+    const subject = encodeURIComponent(`[DOVA TECHNOLOGY Inquiry] ${data.service} — ${data.name}`);
     const body = encodeURIComponent(
       `Name: ${data.name}\nEmail: ${data.email}\nPhone: ${data.phone || 'N/A'}\nService: ${data.service}\nBudget: ${data.budget || 'To be discussed'}\n\nMessage:\n${data.message}`
     );
@@ -142,7 +142,7 @@ export function ContactSection({ selectedService }: ContactSectionProps) {
                         Message Ready / Received
                       </h3>
                       <p className="mt-1 text-sm text-ink-700 leading-relaxed">
-                        Thank you for reaching out to ATOM AI TECH.{' '}
+                        Thank you for reaching out to DOVA TECHNOLOGY.{' '}
                         {siteConfig.formEndpoint
                           ? 'Your inquiry has been submitted successfully.'
                           : 'Click below if you would also like to send this inquiry directly via your email app.'}
@@ -240,10 +240,10 @@ export function ContactSection({ selectedService }: ContactSectionProps) {
                           </option>
                         ))}
                         <option
-                          value="6-Month Internship Program"
+                          value="Career Development"
                           className="bg-white text-ink-900"
                         >
-                          6-Month Internship Program
+                          Career Development
                         </option>
                         <option value="General Inquiry" className="bg-white text-ink-900">
                           General Inquiry
@@ -374,7 +374,7 @@ export function ContactSection({ selectedService }: ContactSectionProps) {
                     Direct, No-Pressure Discussion
                   </h4>
                   <p className="mt-1.5 text-xs sm:text-sm text-[#D6D0C4] leading-relaxed">
-                    You speak directly with the builders behind ATOM AI TECH — clear scope,
+                    You speak directly with the builders behind DOVA TECHNOLOGY — clear scope,
                     honest timelines, and zero unnecessary sales layers.
                   </p>
                 </div>

@@ -10,7 +10,7 @@ interface SEOProps {
 export function SEO({ title, description, path = '' }: SEOProps) {
   const fullTitle = title
     ? `${title} | ${siteConfig.name}`
-    : `${siteConfig.name} | Building Intelligent Digital Solutions`;
+    : `${siteConfig.name} | Web, Mobile & Product Engineering`;
   const metaDescription = description || siteConfig.description;
   const canonicalUrl = `${siteConfig.url}${path}`;
 

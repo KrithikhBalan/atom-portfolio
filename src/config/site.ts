@@ -1,13 +1,13 @@
 export const siteConfig = {
-  name: 'ATOM AI TECH',
-  shortName: 'ATOM',
-  tagline: 'Software Engineering & AI Solutions Company',
+  name: 'DOVA TECHNOLOGY',
+  shortName: 'DOVA',
+  tagline: 'Web, Mobile & Product Engineering',
   description:
-    'ATOM AI TECH designs, engineers, and delivers modern software, AI-enabled platforms, web applications, and mobile products built for lasting business growth.',
-  url: 'https://atomaitech.com',
-  copyright: '© 2026 ATOM AI TECH. All rights reserved.',
+    'DOVA TECHNOLOGY designs and builds fast, reliable websites, web applications, mobile apps, digital products, and company brochures.',
+  url: 'https://dovatechnology.com',
+  copyright: '© 2027 DOVA TECHNOLOGY. All rights reserved.',
   contact: {
-    email: 'contact@atomaitech.com',
+    email: 'contact@dovatechnology.com',
     emailNote: 'To be updated with live inbox',
     phone: 'To be updated',
     address: 'Location details to be updated',
@@ -26,7 +26,6 @@ export const siteConfig = {
     { label: 'Services', to: '#services' },
     { label: 'About Us', to: '#about' },
     { label: 'Industries', to: '#industries' },
-    { label: 'Internship', to: '#internship' },
-    { label: 'FAQ', to: '#faq' },
+    { label: 'Careers', to: '#careers' },
   ],
 } as const;

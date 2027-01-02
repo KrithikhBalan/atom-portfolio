@@ -7,7 +7,6 @@ import { VisionBannerSection } from '@/components/sections/VisionBannerSection';
 import { IntroSection } from '@/components/sections/IntroSection';
 import { IndustriesSection } from '@/components/sections/IndustriesSection';
 import { JoinTeamSection } from '@/components/sections/JoinTeamSection';
-import { FaqSection } from '@/components/sections/FaqSection';
 import { ContactSection } from '@/components/sections/ContactSection';
 import { scrollToSection } from '@/lib/scroll';
 
@@ -20,9 +19,7 @@ const routeToSectionMap: Record<string, string> = {
   '/about': 'about',
   '/services': 'services',
   '/industries': 'industries',
-  '/careers': 'internship',
-  '/internship': 'internship',
-  '/faq': 'faq',
+  '/careers': 'careers',
   '/contact': 'contact',
 };
 
@@ -31,13 +28,10 @@ export function HomePage({ externalServiceSlug, onClearExternalSlug }: HomePageP
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    const targetFromHash = hash.replace(/^#/, '');
-    const targetFromPath = routeToSectionMap[pathname];
-    const target = targetFromHash || targetFromPath;
-    if (target) {
-      const timer = window.setTimeout(() => scrollToSection(target), 80);
-      return () => window.clearTimeout(timer);
-    }
+    const target = hash.replace(/^#/, '') || routeToSectionMap[pathname];
+    if (!target) return;
+    const timer = window.setTimeout(() => scrollToSection(target), 80);
+    return () => window.clearTimeout(timer);
   }, [pathname, hash]);
 
   const handleRequestService = (serviceTitle: string) => {
@@ -49,7 +43,7 @@ export function HomePage({ externalServiceSlug, onClearExternalSlug }: HomePageP
     <>
       <SEO
         path="/"
-        description="ATOM AI TECH designs, engineers, and delivers modern websites, web applications, mobile apps, digital products, and company brochures — plus our 6-month internship program."
+        description="DOVA TECHNOLOGY designs and builds modern websites, web applications, mobile apps, digital products, and company brochures."
       />
       <HeroSection />
       <ServicesSection
@@ -61,7 +55,6 @@ export function HomePage({ externalServiceSlug, onClearExternalSlug }: HomePageP
       <IntroSection />
       <IndustriesSection />
       <JoinTeamSection />
-      <FaqSection />
       <ContactSection selectedService={contactService} />
     </>
   );

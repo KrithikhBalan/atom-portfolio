@@ -4,18 +4,7 @@ export interface ServiceItem {
   slug: string;
   title: string;
   category: 'Engineering' | 'Design & Brand';
-  iconName:
-    | 'Code2'
-    | 'Globe'
-    | 'Layers'
-    | 'Smartphone'
-    | 'Box'
-    | 'PenTool'
-    | 'Palette'
-    | 'BookOpen'
-    | 'Film'
-    | 'Megaphone'
-    | 'Cpu';
+  iconName: 'Globe' | 'Smartphone' | 'Box' | 'BookOpen';
   shortDescription: string;
   fullDescription: string;
   deliverables: string[];
@@ -26,68 +15,35 @@ export interface ServiceItem {
 
 export const servicesData: ServiceItem[] = [
   {
-    slug: 'website-design-development',
-    title: 'Website Design & Development',
+    slug: 'web-and-web-app-development',
+    title: 'Web & Web App Development',
     category: 'Engineering',
     iconName: 'Globe',
     shortDescription:
-      'High-converting corporate websites, landing pages, and responsive web experiences built with speed and clarity.',
+      'Responsive corporate websites, landing pages, SaaS platforms, dashboards, and full-stack web applications built for speed.',
     fullDescription:
-      'Your website is often the first touchpoint for customers and partners. We craft modern, responsive websites that pair sharp visual design with semantic HTML, fast page loads, accessibility compliance, and search-engine-friendly structure.',
+      'We combine crisp website design with full-stack web application engineering—delivering fast marketing sites, customer portals, booking platforms, and role-based SaaS dashboards backed by reliable APIs and clean databases.',
     deliverables: [
-      'Custom responsive UI across mobile, tablet & desktop',
-      'SEO-ready metadata, semantic markup & performance optimization',
-      'Interactive animations and clear conversion funnels',
-      'CMS or structured content configuration for easy updates',
+      'Responsive UI across mobile, tablet & desktop',
+      'Full-stack web apps with auth, roles & real-time dashboards',
+      'SEO-ready markup, fast performance & cloud deployment',
+      'Clean documentation & easy content handover',
     ],
-    techUsed: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Figma'],
+    techUsed: ['React', 'Next.js', 'TypeScript', 'Node.js', 'PostgreSQL', 'Tailwind CSS', 'AWS'],
     process: [
-      { step: 'Information Architecture', detail: 'Define sitemap, page hierarchy, and messaging flow.' },
-      { step: 'Visual Direction', detail: 'Create interactive wireframes and high-fidelity brand styling.' },
-      { step: 'Responsive Build', detail: 'Develop clean, fast front-end code tested across viewports.' },
-      { step: 'Launch & SEO Setup', detail: 'Configure analytics, meta tags, and production hosting.' },
+      { step: 'Scope & Architecture', detail: 'Plan pages, user flows, roles, and data structure.' },
+      { step: 'UI & Prototyping', detail: 'Design clean layouts and interactive screen flows.' },
+      { step: 'Full-Stack Build', detail: 'Develop fast frontends alongside secure backend APIs.' },
+      { step: 'Launch & SEO Setup', detail: 'Deploy to cloud with analytics and responsive checks.' },
     ],
     faqs: [
       {
-        question: 'Will our website work smoothly on mobile phones and tablets?',
-        answer: 'Every website we build follows a mobile-first responsive approach and is verified across common phone, tablet, and desktop breakpoints.',
+        question: 'Can you build both our company website and an admin dashboard?',
+        answer: 'Yes. We design cohesive marketing sites alongside custom portals and admin dashboards sharing one clean design system.',
       },
       {
-        question: 'Can we update text and images ourselves after launch?',
-        answer: 'Yes. We can structure data cleanly or connect a headless CMS so your team can update copy, blogs, and media without touching code.',
-      },
-    ],
-  },
-  {
-    slug: 'web-application-development',
-    title: 'Web Application Development',
-    category: 'Engineering',
-    iconName: 'Layers',
-    shortDescription:
-      'Interactive SaaS platforms, customer portals, and real-time browser applications built for reliability and speed.',
-    fullDescription:
-      'We engineer full-stack web applications that power modern business operations—from role-based dashboards and booking platforms to multi-tenant SaaS products. Every screen is designed for intuitive daily use backed by resilient APIs.',
-    deliverables: [
-      'Full-stack web application with authentication & role permissions',
-      'Interactive dashboards, tables, and real-time state updates',
-      'Database schema design and cloud deployment setup',
-      'End-to-end documentation & monitoring setup',
-    ],
-    techUsed: ['React', 'Next.js', 'TypeScript', 'Node.js', 'PostgreSQL', 'MongoDB', 'AWS'],
-    process: [
-      { step: 'User Flows & Data Modeling', detail: 'Clarify user roles, permissions, and core workflows.' },
-      { step: 'Interactive Prototyping', detail: 'Validate dashboard layouts and navigation early.' },
-      { step: 'Full-Stack Implementation', detail: 'Develop frontend interfaces alongside secure backend APIs.' },
-      { step: 'Testing & Cloud Rollout', detail: 'Deploy to cloud infrastructure with automated backups and monitoring.' },
-    ],
-    faqs: [
-      {
-        question: 'How do you handle authentication and user roles?',
-        answer: 'We implement industry-standard token or session authentication with granular role-based access control tailored to your application.',
-      },
-      {
-        question: 'Can a web application scale as our user base grows?',
-        answer: 'Yes. We structure stateless APIs, indexed databases, and modular frontends so components can scale cleanly over time.',
+        question: 'Will it work smoothly on mobile phones?',
+        answer: 'Every website and web app follows a mobile-first responsive approach tested across phone, tablet, and desktop breakpoints.',
       },
     ],
   },
@@ -99,28 +55,24 @@ export const servicesData: ServiceItem[] = [
     shortDescription:
       'Cross-platform iOS and Android applications engineered for smooth gestures, offline resilience, and native feel.',
     fullDescription:
-      'Reach users wherever they are with thoughtfully designed mobile applications for iOS and Android. Using modern cross-platform frameworks, we deliver cohesive mobile experiences with shared business logic, crisp animations, and clean store deployment readiness.',
+      'Reach users everywhere with thoughtfully built mobile apps for iOS and Android. Using modern cross-platform frameworks, we ship cohesive experiences with shared business logic, clean animations, and store-ready builds.',
     deliverables: [
-      'iOS & Android application builds from unified codebase',
-      'Push notifications, secure local storage & API sync',
-      'App Store & Google Play submission preparation',
-      'Post-launch update & crash-monitoring support',
+      'iOS & Android builds from one unified codebase',
+      'Push notifications, secure storage & API sync',
+      'App Store & Google Play release preparation',
+      'Post-launch updates & crash monitoring',
     ],
-    techUsed: ['Flutter', 'React Native', 'TypeScript', 'Firebase', 'REST APIs', 'Figma'],
+    techUsed: ['Flutter', 'React Native', 'TypeScript', 'Firebase', 'REST APIs'],
     process: [
-      { step: 'Mobile UX Blueprint', detail: 'Design thumb-friendly navigation and platform-appropriate patterns.' },
-      { step: 'Core App Engineering', detail: 'Build screens, state management, and offline-aware networking.' },
-      { step: 'Device Testing', detail: 'Verify performance, battery usage, and layouts on real screen sizes.' },
-      { step: 'Store Release Prep', detail: 'Prepare icons, store assets, and compliance checklists.' },
+      { step: 'Mobile UX Plan', detail: 'Design thumb-friendly flows and native patterns.' },
+      { step: 'App Engineering', detail: 'Build screens, state, and offline-ready networking.' },
+      { step: 'Device Testing', detail: 'Verify speed and layout across real screen sizes.' },
+      { step: 'Store Prep', detail: 'Prepare icons, listings, and submission checks.' },
     ],
     faqs: [
       {
         question: 'Do you build for both iOS and Android?',
-        answer: 'Yes. Using Flutter or React Native, we deliver native-feeling apps for both iOS and Android efficiently from a unified codebase.',
-      },
-      {
-        question: 'Can the mobile app connect to our web dashboard?',
-        answer: 'Absolutely. We build shared API backends so mobile apps and web portals stay synchronized in real time.',
+        answer: 'Yes. Using Flutter or React Native, we deliver native-feeling apps for both platforms from one maintainable codebase.',
       },
     ],
   },
@@ -132,28 +84,24 @@ export const servicesData: ServiceItem[] = [
     shortDescription:
       'End-to-end MVP and digital product engineering—turning early ideas into launch-ready software products.',
     fullDescription:
-      'Building a new software product requires balancing speed to market with solid engineering foundations. We partner with founders and innovation teams to scope MVPs, validate core features, iterate rapidly, and evolve prototypes into dependable products.',
+      'We partner with founders and teams to scope practical MVPs, validate core features early, and evolve prototypes into dependable v1.0 web and mobile products without unnecessary bloat.',
     deliverables: [
-      'MVP scope definition & feature prioritization roadmap',
-      'Interactive clickable prototype for early feedback',
-      'Production v1.0 web/mobile build with analytics',
-      'Technical roadmap for post-launch iterations',
+      'MVP scope & feature prioritization roadmap',
+      'Interactive clickable prototype for validation',
+      'Production v1.0 build with analytics setup',
+      'Technical roadmap for future iterations',
     ],
     techUsed: ['React', 'Next.js', 'Flutter', 'Node.js', 'Python', 'PostgreSQL', 'AWS'],
     process: [
-      { step: 'Product Discovery', detail: 'Identify the core problem, target users, and essential MVP scope.' },
-      { step: 'Rapid Prototyping', detail: 'Visualize the product journey before writing production code.' },
-      { step: 'MVP Build', detail: 'Ship clean, focused features fast without accumulating technical debt.' },
-      { step: 'Iterate & Evolve', detail: 'Refine features based on real user feedback and usage insights.' },
+      { step: 'Discovery', detail: 'Define the core problem, users, and essential MVP.' },
+      { step: 'Prototype', detail: 'Validate user flows before production coding.' },
+      { step: 'MVP Build', detail: 'Ship clean, focused features without technical debt.' },
+      { step: 'Iterate', detail: 'Refine features using real feedback and insights.' },
     ],
     faqs: [
       {
-        question: 'How do you help startups avoid overbuilding an MVP?',
-        answer: 'We work with you to separate must-have launch features from nice-to-have additions so you can validate your idea quickly and efficiently.',
-      },
-      {
-        question: 'Can you continue supporting the product after v1 launches?',
-        answer: 'Yes. We provide structured post-launch retainers and iterative feature sprints as your product grows.',
+        question: 'Can you continue supporting the product after launch?',
+        answer: 'Yes. We offer ongoing feature sprints and maintenance after v1.0 goes live.',
       },
     ],
   },
@@ -165,28 +113,24 @@ export const servicesData: ServiceItem[] = [
     shortDescription:
       'Executive company profiles, product catalogs, and print/digital brochures crafted for clear storytelling.',
     fullDescription:
-      'Whether shared in a boardroom or sent as an interactive PDF, a well-structured brochure communicates value effortlessly. We design multi-page company profiles, service catalogs, tri-folds, and digital brochures with balanced editorial typography.',
+      'We design sharp multi-page company profiles, service catalogs, tri-folds, and interactive digital PDFs with balanced typography ready for both commercial printing and digital sharing.',
     deliverables: [
-      'Multi-page print-ready PDF (CMYK with bleed & trim marks)',
-      'Lightweight interactive digital PDF for email & web sharing',
-      'Custom charts, diagrams & structured layout grids',
-      'Editable source templates for future updates',
+      'Print-ready CMYK PDF with bleed & trim marks',
+      'Lightweight interactive PDF for email & web',
+      'Custom layout grids, charts & visual callouts',
+      'Editable templates for future updates',
     ],
-    techUsed: ['Editorial Grid Systems', 'Print CMYK Prep', 'Interactive PDF', 'Vector Graphics'],
+    techUsed: ['Editorial Grids', 'CMYK Print Prep', 'Interactive PDF', 'Vector Graphics'],
     process: [
-      { step: 'Content Structuring', detail: 'Organize copy and product specs into a clear reading flow.' },
-      { step: 'Editorial Layout', detail: 'Design spread grids, visual callouts, and typographic hierarchy.' },
-      { step: 'Review Cycles', detail: 'Refine visuals, spacing, and copy alignment.' },
-      { step: 'Print & Digital Export', detail: 'Deliver press-ready and web-compressed editions.' },
+      { step: 'Content Structure', detail: 'Organize copy and specs into a clear flow.' },
+      { step: 'Editorial Layout', detail: 'Craft balanced spreads and visual hierarchy.' },
+      { step: 'Review', detail: 'Refine spacing, visuals, and copy alignment.' },
+      { step: 'Export', detail: 'Deliver press-ready and web-compressed editions.' },
     ],
     faqs: [
       {
-        question: 'Do you prepare files for commercial printing?',
-        answer: 'Yes. All print brochures are delivered with proper bleed margins, high-resolution assets, and CMYK color profiles.',
-      },
-      {
-        question: 'Can you also create a web-friendly PDF version?',
-        answer: 'Yes, every brochure project includes an optimized RGB digital version with clickable links for email or website downloads.',
+        question: 'Do you include both print and digital versions?',
+        answer: 'Yes, every brochure includes a CMYK print-ready file and a compressed RGB PDF for online sharing.',
       },
     ],
   },

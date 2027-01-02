@@ -298,7 +298,7 @@ export function Footer({ onOpenService }: FooterProps) {
                 1. Information We Collect
               </h4>
               <p>
-                When you submit a contact inquiry, internship application, or newsletter sign-up,
+                When you submit a contact inquiry, career application, or newsletter sign-up,
                 we collect only the details you voluntarily provide (name, email, phone, and
                 project/application notes).
               </p>
@@ -309,7 +309,7 @@ export function Footer({ onOpenService }: FooterProps) {
               </h4>
               <p>
                 Submitted information is used strictly to respond to your inquiry, review
-                internship applications, or share requested updates. We never sell or rent data.
+                career applications, or share requested updates. We never sell or rent data.
               </p>
             </div>
             <div>
@@ -333,7 +333,7 @@ export function Footer({ onOpenService }: FooterProps) {
                 1. Website Content
               </h4>
               <p>
-                All brand assets, copy, and visual layouts on this website belong to ATOM AI TECH
+                All brand assets, copy, and visual layouts on this website belong to DOVA TECHNOLOGY
                 unless otherwise noted.
               </p>
             </div>

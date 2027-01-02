@@ -5,60 +5,52 @@ interface LogoProps {
 }
 
 /**
- * Clean brand emblem & wordmark for ATOM AI TECH.
- * Rendered as a pure inline-flex container so callers (Navbar/Footer buttons) keep valid HTML.
+ * Official DOVA TECHNOLOGY minimalist wordmark:
+ * Crisp geometric "D O V Λ" (crossbar-less A), wide-tracked "TECHNOLOGY", and tapered rule.
  */
-export function Logo({ className = '', compact = false, tone = 'light' }: LogoProps) {
-  const isLight = tone === 'light';
+export function Logo({ className = '', tone = 'dark' }: LogoProps) {
+  const color = tone === 'light' ? '#FFFFFF' : '#0B1033';
+  const subColor = tone === 'light' ? '#CBD5E1' : '#334155';
 
   return (
-    <span className={`group inline-flex items-center gap-2.5 ${className}`}>
-      <span className="relative flex h-9 w-9 shrink-0 items-center justify-center transition-transform duration-300 group-hover:scale-105">
-        <svg
-          viewBox="0 0 64 64"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="h-9 w-9"
-          aria-hidden="true"
+    <span className={`inline-flex items-center ${className}`}>
+      <svg
+        viewBox="0 0 180 56"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="h-9 sm:h-10 w-auto"
+        role="img"
+        aria-label="DOVA TECHNOLOGY"
+      >
+        <g stroke={color} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+          {/* D */}
+          <path d="M24 8H32C40 8 44 13.2 44 19.5C44 25.8 40 31 32 31H24V8Z" />
+          {/* O */}
+          <circle cx="71" cy="19.5" r="11.5" />
+          {/* V */}
+          <path d="M97 8L108.5 31L120 8" />
+          {/* Λ (crossbar-less A) */}
+          <path d="M134 31L145.5 8L157 31" />
+        </g>
+        <text
+          x="90"
+          y="44"
+          textAnchor="middle"
+          fill={subColor}
+          fontFamily="Inter, system-ui, sans-serif"
+          fontSize="8.8"
+          fontWeight="500"
+          letterSpacing="5.2"
         >
-          <defs>
-            <linearGradient id="atom-violet" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#6D4AFF" />
-              <stop offset="55%" stopColor="#3B82F6" />
-              <stop offset="100%" stopColor="#1E88C8" />
-            </linearGradient>
-          </defs>
-          <rect
-            x="4"
-            y="4"
-            width="56"
-            height="56"
-            rx="15"
-            fill={isLight ? 'rgba(255,255,255,0.12)' : '#0B1033'}
-            stroke={isLight ? 'rgba(255,255,255,0.3)' : 'url(#atom-violet)'}
-            strokeWidth="2"
-          />
-          <path d="M32 14L49 48H40.5L32 30.5L23.5 48H15L32 14Z" fill="url(#atom-violet)" />
-          <path d="M24 39.5H40L37.5 45H26.5L24 39.5Z" fill="#FFFFFF" />
-        </svg>
-      </span>
-
-      {!compact && (
-        <span className="flex flex-col text-left leading-[1.06] tracking-[0.06em] font-heading">
-          <span
-            className={`text-[14px] font-bold ${isLight ? 'text-white' : 'text-[#0B1033]'}`}
-          >
-            ATOM
-          </span>
-          <span
-            className={`text-[9.5px] font-semibold tracking-[0.2em] ${
-              isLight ? 'text-[#93C5FD]' : 'text-[#6D4AFF]'
-            }`}
-          >
-            AI TECH
-          </span>
-        </span>
-      )}
+          TECHNOLOGY
+        </text>
+        <linearGradient id="dova-rule" x1="58" y1="0" x2="122" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor={color} stopOpacity="0" />
+          <stop offset="50%" stopColor={color} stopOpacity="0.85" />
+          <stop offset="100%" stopColor={color} stopOpacity="0" />
+        </linearGradient>
+        <line x1="58" y1="51.5" x2="122" y2="51.5" stroke="url(#dova-rule)" strokeWidth="1.2" />
+      </svg>
     </span>
   );
 }

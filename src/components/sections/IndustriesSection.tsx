@@ -101,7 +101,7 @@ export function IndustriesSection() {
   return (
     <section
       id="industries"
-      className="relative scroll-mt-20 bg-white pt-16 pb-12 sm:pt-20 sm:pb-14 border-b border-[#E6EAF5]"
+      className="relative scroll-mt-20 bg-white pt-16 pb-12 sm:pt-20 sm:pb-14 border-b border-[#E4E4E7]"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
@@ -121,8 +121,8 @@ export function IndustriesSection() {
                 onClick={() => setActiveSector(tab)}
                 className={`rounded-full px-3.5 py-1.5 text-xs font-medium border transition-colors ${
                   activeSector === tab
-                    ? 'bg-[#0B1033] text-white border-[#0B1033]'
-                    : 'bg-[#F4F6FD] text-[#4E5775] border-[#DCE2F2] hover:border-[#6D4AFF] hover:text-[#0B1033]'
+                    ? 'bg-[#0A0A0C] text-white border-[#0A0A0C]'
+                    : 'bg-[#F4F4F5] text-[#52525B] border-[#E4E4E7] hover:border-[#18181B] hover:text-[#0A0A0C]'
                 }`}
               >
                 {tab === 'All' ? 'All Sectors (10)' : tab}
@@ -147,17 +147,17 @@ export function IndustriesSection() {
                 className="flex flex-col justify-between rounded-2xl card-corporate card-corporate-hover p-5 h-full"
               >
                 <div>
-                  <div className="flex h-10 w-10 mb-3 items-center justify-center rounded-xl bg-[#F3F0FF] border border-[#DDD6FE] text-[#6D4AFF]">
+                  <div className="flex h-10 w-10 mb-3 items-center justify-center rounded-xl bg-[#F4F4F5] border border-[#E4E4E7] text-[#18181B]">
                     <Icon className="h-5 w-5" />
                   </div>
-                  <h3 className="font-heading text-base font-bold text-[#0B1033]">{ind.name}</h3>
-                  <p className="mt-1.5 text-xs text-[#4E5775] leading-relaxed">{ind.summary}</p>
+                  <h3 className="font-heading text-base font-bold text-[#0A0A0C]">{ind.name}</h3>
+                  <p className="mt-1.5 text-xs text-[#52525B] leading-relaxed">{ind.summary}</p>
                 </div>
 
-                <ul className="mt-4 pt-3 border-t border-[#EAEEFA] space-y-1.5">
+                <ul className="mt-4 pt-3 border-t border-[#E4E4E7] space-y-1.5">
                   {ind.solutions.slice(0, 2).map((sol) => (
-                    <li key={sol} className="flex items-start gap-1.5 text-[11px] text-[#2C3454]">
-                      <CheckCircle2 className="h-3 w-3 text-[#2E6BE6] shrink-0 mt-0.5" />
+                    <li key={sol} className="flex items-start gap-1.5 text-[11px] text-[#27272A]">
+                      <CheckCircle2 className="h-3 w-3 text-[#18181B] shrink-0 mt-0.5" />
                       <span>{sol}</span>
                     </li>
                   ))}
@@ -175,8 +175,8 @@ export function IndustriesSection() {
       </div>
 
       {/* Smooth Infinite Horizontal Real Client Showcase Marquee (hover pauses, click previews) */}
-      <div className="mt-14 pt-10 border-t border-[#EAEEFA]">
-        <p className="text-center text-[11px] font-bold uppercase tracking-[0.22em] text-[#5436E8] mb-6">
+      <div className="mt-14 pt-10 border-t border-[#E4E4E7]">
+        <p className="text-center text-[11px] font-bold uppercase tracking-[0.22em] text-[#0A0A0C] mb-6">
           Clients &amp; Delivered Projects
         </p>
         <div className="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
@@ -186,9 +186,9 @@ export function IndustriesSection() {
                 key={`${client.name}-${idx}`}
                 type="button"
                 onClick={() => setPreviewClient(client)}
-                className="group flex w-[260px] shrink-0 flex-col overflow-hidden rounded-2xl border border-[#E2E7F5] bg-white text-left shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-[#C4B5FD] hover:shadow-card-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6D4AFF]"
+                className="group flex w-[260px] shrink-0 flex-col overflow-hidden rounded-2xl border border-[#E4E4E7] bg-white text-left shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-[#D4D4D8] hover:shadow-card-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-[#18181B]"
               >
-                <div className="aspect-[16/10] w-full overflow-hidden bg-[#F4F6FD]">
+                <div className="aspect-[16/10] w-full overflow-hidden bg-[#F4F4F5]">
                   <img
                     src={client.image}
                     alt={`${client.name} preview`}
@@ -200,10 +200,10 @@ export function IndustriesSection() {
                   />
                 </div>
                 <div className="p-3.5">
-                  <p className="font-heading text-xs font-bold text-[#0B1033] truncate">
+                  <p className="font-heading text-xs font-bold text-[#0A0A0C] truncate">
                     {client.name}
                   </p>
-                  <p className="mt-0.5 text-[11px] text-[#5B6482] truncate">
+                  <p className="mt-0.5 text-[11px] text-[#52525B] truncate">
                     {client.category}
                   </p>
                 </div>
@@ -222,7 +222,7 @@ export function IndustriesSection() {
       >
         {previewClient && (
           <div className="space-y-4">
-            <div className="overflow-hidden rounded-2xl border border-[#DCE2F2] bg-[#F4F6FD]">
+            <div className="overflow-hidden rounded-2xl border border-[#E4E4E7] bg-[#F4F4F5]">
               <img
                 src={previewClient.image}
                 alt={`${previewClient.name} preview`}
@@ -231,7 +231,7 @@ export function IndustriesSection() {
             </div>
             <div className="flex items-center justify-between gap-3">
               <Badge variant="blue">{previewClient.category}</Badge>
-              <span className="text-xs text-[#6A7390]">Client Showcase</span>
+              <span className="text-xs text-[#71717A]">Client Showcase</span>
             </div>
           </div>
         )}

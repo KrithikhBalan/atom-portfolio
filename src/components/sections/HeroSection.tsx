@@ -15,7 +15,7 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, ease: smoothEase }}
-              className="inline-flex items-center gap-2 rounded-full bg-[#F4F6FD] border border-[#DCE2F2] px-3.5 py-1 text-[11px] font-semibold tracking-wide text-[#334155]"
+              className="inline-flex items-center gap-2 rounded-full bg-[#F4F4F5] border border-[#E4E4E7] px-3.5 py-1 text-[11px] font-semibold tracking-wide text-[#3F3F46]"
             >
               <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
               <span>Taking new projects &middot; Careers open</span>
@@ -25,7 +25,7 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.05, ease: smoothEase }}
-              className="font-heading text-4xl sm:text-5xl xl:text-[3.7rem] font-extrabold tracking-tight leading-[1.08] text-[#0B1033]"
+              className="font-heading text-4xl sm:text-5xl xl:text-[3.7rem] font-extrabold tracking-tight leading-[1.08] text-[#0A0A0C]"
             >
               <span className="block">Transforming</span>
               <span className="block">Ideas Into</span>
@@ -36,7 +36,7 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.12, ease: smoothEase }}
-              className="max-w-lg text-sm sm:text-base lg:text-[17px] text-[#4E5775] leading-relaxed"
+              className="max-w-lg text-sm sm:text-base lg:text-[17px] text-[#52525B] leading-relaxed"
             >
               DOVA TECHNOLOGY builds fast, reliable websites, web applications, mobile apps, and
               digital products tailored to move your business forward.

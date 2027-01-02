@@ -21,10 +21,10 @@ export function CopyEmailButton({ value, label = 'Copy', className = '' }: CopyE
       type="button"
       onClick={handleCopy}
       aria-label={`Copy ${value}`}
-      className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6D4AFF] ${
+      className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#18181B] ${
         copied
           ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
-          : 'border-[#DCE2F2] bg-[#F4F6FD] text-[#4E5775] hover:border-[#6D4AFF] hover:text-[#5436E8]'
+          : 'border-[#E4E4E7] bg-[#F4F4F5] text-[#52525B] hover:border-[#18181B] hover:text-[#0A0A0C]'
       } ${className}`}
     >
       {copied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}

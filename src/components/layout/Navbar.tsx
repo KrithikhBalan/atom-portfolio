@@ -147,7 +147,7 @@ export function Navbar() {
     <header
       className={`fixed top-0 inset-x-0 z-40 h-[68px] flex items-center bg-white border-b transition-[box-shadow,border-color] duration-150 ${
         scrolled
-          ? 'border-[#E2E7F5] shadow-[0_4px_18px_rgba(11,16,51,0.06)]'
+          ? 'border-[#E4E4E7] shadow-[0_4px_18px_rgba(10,10,12,0.06)]'
           : 'border-[#EEF1FA] shadow-none'
       }`}
     >
@@ -156,7 +156,7 @@ export function Navbar() {
           type="button"
           onClick={() => handleNavClick('#hero')}
           aria-label="Scroll to top"
-          className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6D4AFF] rounded-lg shrink-0"
+          className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#18181B] rounded-lg shrink-0"
         >
           <Logo tone="dark" />
         </button>
@@ -178,8 +178,8 @@ export function Navbar() {
                 }}
                 type="button"
                 onClick={() => handleNavClick(link.to)}
-                className={`px-3.5 py-2 text-[13.5px] font-medium whitespace-nowrap rounded-lg transition-colors duration-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6D4AFF] ${
-                  isActive ? 'text-[#0B1033]' : 'text-[#5B6482] hover:text-[#0B1033]'
+                className={`px-3.5 py-2 text-[13.5px] font-medium whitespace-nowrap rounded-lg transition-colors duration-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#18181B] ${
+                  isActive ? 'text-[#0A0A0C]' : 'text-[#52525B] hover:text-[#0A0A0C]'
                 }`}
               >
                 {link.label}
@@ -191,7 +191,7 @@ export function Navbar() {
           <span
             ref={barRef}
             aria-hidden="true"
-            className="pointer-events-none absolute left-0 bottom-0 h-[2.5px] w-px origin-left rounded-full bg-gradient-to-r from-[#6D4AFF] to-[#2E6BE6] will-change-transform"
+            className="pointer-events-none absolute left-0 bottom-0 h-[2.5px] w-px origin-left rounded-full bg-gradient-to-r from-[#0A0A0C] to-[#52525B] will-change-transform"
             style={{
               opacity: 0,
               transform: 'translate3d(0, 0, 0) scaleX(0)',
@@ -204,10 +204,10 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => handleNavClick('#contact')}
-            className={`hidden sm:inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs sm:text-[13.5px] font-semibold text-white transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6D4AFF] ${
+            className={`hidden sm:inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs sm:text-[13.5px] font-semibold text-white transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#18181B] ${
               activeId === 'contact'
-                ? 'bg-[#0B1033] shadow-card'
-                : 'bg-gradient-to-r from-[#6D4AFF] to-[#5436E8] shadow-[0_6px_18px_rgba(109,74,255,0.28)] hover:from-[#5436E8] hover:to-[#4226C7]'
+                ? 'bg-[#0A0A0C] shadow-card'
+                : 'bg-gradient-to-r from-[#0A0A0C] to-[#27272A] shadow-[0_6px_18px_rgba(10,10,12,0.18)] hover:from-[#0A0A0C] hover:to-[#27272A]'
             }`}
           >
             <span>Start a Project</span>
@@ -221,7 +221,7 @@ export function Navbar() {
             onClick={() => setMobileOpen((v) => !v)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="inline-flex lg:hidden items-center justify-center rounded-xl border border-[#DCE2F2] bg-[#F4F6FD] p-2.5 text-[#0B1033] hover:bg-[#EAEEFA] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6D4AFF]"
+            className="inline-flex lg:hidden items-center justify-center rounded-xl border border-[#E4E4E7] bg-[#F4F4F5] p-2.5 text-[#0A0A0C] hover:bg-[#E4E4E7] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#18181B]"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -235,7 +235,7 @@ export function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.18 }}
-            className="lg:hidden absolute top-full inset-x-0 overflow-hidden bg-white border-b border-[#E6EAF5] shadow-card-hover"
+            className="lg:hidden absolute top-full inset-x-0 overflow-hidden bg-white border-b border-[#E4E4E7] shadow-card-hover"
           >
             <nav aria-label="Mobile navigation" className="mx-auto max-w-7xl px-4 py-5 space-y-1">
               {siteConfig.navLinks.map((link) => {
@@ -248,8 +248,8 @@ export function Navbar() {
                     onClick={() => handleNavClick(link.to)}
                     className={`block w-full text-left rounded-xl px-4 py-3 text-sm font-medium transition-colors ${
                       isActive
-                        ? 'bg-[#F3F0FF] text-[#5436E8] border border-[#DDD6FE] font-semibold'
-                        : 'text-[#4E5775] hover:bg-[#F4F6FD] hover:text-[#0B1033]'
+                        ? 'bg-[#F4F4F5] text-[#0A0A0C] border border-[#E4E4E7] font-semibold'
+                        : 'text-[#52525B] hover:bg-[#F4F4F5] hover:text-[#0A0A0C]'
                     }`}
                   >
                     {link.label}
@@ -260,7 +260,7 @@ export function Navbar() {
                 <button
                   type="button"
                   onClick={() => handleNavClick('#contact')}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#6D4AFF] to-[#5436E8] px-5 py-3 text-sm font-semibold text-white hover:from-[#5436E8] hover:to-[#4226C7] transition-colors"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0A0A0C] to-[#27272A] px-5 py-3 text-sm font-semibold text-white hover:from-[#0A0A0C] hover:to-[#27272A] transition-colors"
                 >
                   <span>Start a Project</span>
                   <ArrowRight className="h-4 w-4" />

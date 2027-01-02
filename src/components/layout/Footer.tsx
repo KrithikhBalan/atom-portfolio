@@ -81,13 +81,13 @@ export function Footer({ onOpenService }: FooterProps) {
   return (
     <footer className="relative bg-obsidian-900 text-silver-200 border-t border-white/10 pt-14 pb-9">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-10 flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl bg-white border border-[#E6EAF5] shadow-card px-6 py-4">
+        <div className="mb-10 flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl bg-white border border-[#E4E4E7] shadow-card px-6 py-4">
           <div className="inline-flex flex-wrap items-center justify-center gap-3">
             <a
               href={`mailto:${siteConfig.contact.email}`}
-              className="inline-flex items-center gap-3 text-sm sm:text-base font-semibold text-[#0B1033] hover:text-[#6D4AFF] transition-colors"
+              className="inline-flex items-center gap-3 text-sm sm:text-base font-semibold text-[#0A0A0C] hover:text-[#18181B] transition-colors"
             >
-              <span className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#0B1033] text-[#0B1033]">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#0A0A0C] text-[#0A0A0C]">
                 <Mail className="h-4 w-4" />
               </span>
               <span>{siteConfig.contact.email}</span>
@@ -95,8 +95,8 @@ export function Footer({ onOpenService }: FooterProps) {
             <CopyEmailButton value={siteConfig.contact.email} />
           </div>
 
-          <div className="inline-flex items-center gap-3 text-sm sm:text-base font-semibold text-[#0B1033]">
-            <span className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#0B1033] text-[#0B1033]">
+          <div className="inline-flex items-center gap-3 text-sm sm:text-base font-semibold text-[#0A0A0C]">
+            <span className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#0A0A0C] text-[#0A0A0C]">
               <Phone className="h-4 w-4" />
             </span>
             <span>{siteConfig.contact.phone}</span>
@@ -114,7 +114,7 @@ export function Footer({ onOpenService }: FooterProps) {
             >
               <Logo tone="light" />
             </button>
-            <p className="text-sm text-[#C4BDB0] leading-relaxed max-w-sm">
+            <p className="text-sm text-[#A1A1AA] leading-relaxed max-w-sm">
               {siteConfig.description}
             </p>
 
@@ -126,7 +126,7 @@ export function Footer({ onOpenService }: FooterProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={s.label}
-                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-[#C4BDB0] hover:border-[#6D4AFF] hover:text-[#A5B4FC] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6D4AFF]"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-[#A1A1AA] hover:border-[#18181B] hover:text-[#A1A1AA] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#18181B]"
                 >
                   <SocialIcon name={s.name} />
                 </a>
@@ -134,11 +134,11 @@ export function Footer({ onOpenService }: FooterProps) {
             </div>
 
             <div className="pt-2">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#93C5FD] mb-2">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E4E4E7] mb-2">
                 Updates &amp; Insights
               </p>
               {subscribed ? (
-                <div className="flex items-center gap-2 rounded-lg border border-[#60A5FA]/40 bg-[#60A5FA]/10 px-3.5 py-2.5 text-xs text-[#E0F2FE]">
+                <div className="flex items-center gap-2 rounded-lg border border-[#D4D4D8]/40 bg-[#D4D4D8]/10 px-3.5 py-2.5 text-xs text-[#F4F4F5]">
                   <CheckCircle2 className="h-4 w-4 shrink-0" />
                   <span>Thank you! You are subscribed for company updates.</span>
                 </div>
@@ -154,12 +154,12 @@ export function Footer({ onOpenService }: FooterProps) {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="Work email address"
-                      className="w-full rounded-lg bg-white/[0.06] border border-white/15 px-3.5 py-2 text-xs text-white placeholder:text-[#9A9387] focus:outline-none focus:border-[#D9A438]"
+                      className="w-full rounded-lg bg-white/[0.06] border border-white/15 px-3.5 py-2 text-xs text-white placeholder:text-[#A1A1AA] focus:outline-none focus:border-white"
                     />
                     <button
                       type="submit"
                       aria-label="Subscribe to newsletter"
-                      className="inline-flex shrink-0 items-center justify-center rounded-lg bg-[#6D4AFF] px-4 py-2 text-xs font-semibold text-white hover:bg-[#5436E8] transition-colors"
+                      className="inline-flex shrink-0 items-center justify-center rounded-lg bg-[#18181B] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0A0A0C] transition-colors"
                     >
                       <Send className="h-3.5 w-3.5" />
                     </button>
@@ -175,13 +175,13 @@ export function Footer({ onOpenService }: FooterProps) {
             <h3 className="font-heading text-xs font-semibold uppercase tracking-[0.16em] text-white mb-4">
               Sections
             </h3>
-            <ul className="space-y-2.5 text-sm text-[#C4BDB0]">
+            <ul className="space-y-2.5 text-sm text-[#A1A1AA]">
               {siteConfig.navLinks.map((link) => (
                 <li key={link.to}>
                   <button
                     type="button"
                     onClick={() => scrollToSection(link.to)}
-                    className="hover:text-[#93C5FD] transition-colors"
+                    className="hover:text-[#E4E4E7] transition-colors"
                   >
                     {link.label}
                   </button>
@@ -204,13 +204,13 @@ export function Footer({ onOpenService }: FooterProps) {
             <h3 className="font-heading text-xs font-semibold uppercase tracking-[0.16em] text-white mb-4">
               Services ({servicesData.length})
             </h3>
-            <ul className="space-y-2.5 text-sm text-[#C4BDB0]">
+            <ul className="space-y-2.5 text-sm text-[#A1A1AA]">
               {servicesData.map((service) => (
                 <li key={service.slug}>
                   <button
                     type="button"
                     onClick={() => handleServiceClick(service.slug)}
-                    className="text-left hover:text-[#93C5FD] transition-colors"
+                    className="text-left hover:text-[#E4E4E7] transition-colors"
                   >
                     {service.title}
                   </button>
@@ -225,13 +225,13 @@ export function Footer({ onOpenService }: FooterProps) {
               <h3 className="font-heading text-xs font-semibold uppercase tracking-[0.16em] text-white mb-4">
                 Industries
               </h3>
-              <ul className="grid grid-cols-2 gap-x-3 gap-y-2 text-sm text-[#C4BDB0]">
+              <ul className="grid grid-cols-2 gap-x-3 gap-y-2 text-sm text-[#A1A1AA]">
                 {industriesData.slice(0, 6).map((ind) => (
                   <li key={ind.id}>
                     <button
                       type="button"
                       onClick={() => scrollToSection('industries')}
-                      className="hover:text-[#93C5FD] transition-colors"
+                      className="hover:text-[#E4E4E7] transition-colors"
                     >
                       {ind.name}
                     </button>
@@ -244,9 +244,9 @@ export function Footer({ onOpenService }: FooterProps) {
               <h3 className="font-heading text-xs font-semibold uppercase tracking-[0.16em] text-white mb-3">
                 Contact
               </h3>
-              <ul className="space-y-2.5 text-xs sm:text-sm text-[#C4BDB0]">
+              <ul className="space-y-2.5 text-xs sm:text-sm text-[#A1A1AA]">
                 <li className="flex items-start gap-2.5">
-                  <Mail className="h-4 w-4 text-[#93C5FD] shrink-0 mt-0.5" />
+                  <Mail className="h-4 w-4 text-[#E4E4E7] shrink-0 mt-0.5" />
                   <a
                     href={`mailto:${siteConfig.contact.email}`}
                     className="hover:text-white transition-colors break-all"
@@ -255,11 +255,11 @@ export function Footer({ onOpenService }: FooterProps) {
                   </a>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <Phone className="h-4 w-4 text-[#93C5FD] shrink-0 mt-0.5" />
+                  <Phone className="h-4 w-4 text-[#E4E4E7] shrink-0 mt-0.5" />
                   <span>{siteConfig.contact.phone}</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <MapPin className="h-4 w-4 text-[#93C5FD] shrink-0 mt-0.5" />
+                  <MapPin className="h-4 w-4 text-[#E4E4E7] shrink-0 mt-0.5" />
                   <span>{siteConfig.contact.address}</span>
                 </li>
               </ul>
@@ -267,7 +267,7 @@ export function Footer({ onOpenService }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-white/10 pt-7 text-xs text-[#9E978B]">
+        <div className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-white/10 pt-7 text-xs text-[#A1A1AA]">
           <p>{siteConfig.copyright}</p>
           <div className="flex items-center gap-6">
             <button
@@ -322,7 +322,7 @@ export function Footer({ onOpenService }: FooterProps) {
               </h4>
               <p>
                 Request deletion or updates anytime at{' '}
-                <a href={`mailto:${siteConfig.contact.email}`} className="text-[#5436E8] underline">
+                <a href={`mailto:${siteConfig.contact.email}`} className="text-[#0A0A0C] underline">
                   {siteConfig.contact.email}
                 </a>
                 .
@@ -356,7 +356,7 @@ export function Footer({ onOpenService }: FooterProps) {
               </h4>
               <p>
                 Questions regarding these terms may be sent to{' '}
-                <a href={`mailto:${siteConfig.contact.email}`} className="text-[#5436E8] underline">
+                <a href={`mailto:${siteConfig.contact.email}`} className="text-[#0A0A0C] underline">
                   {siteConfig.contact.email}
                 </a>
                 .

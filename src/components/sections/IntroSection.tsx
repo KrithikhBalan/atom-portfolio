@@ -14,36 +14,36 @@ import { fadeUp, staggerContainer, defaultViewport } from '@/lib/animations';
 const values = [
   {
     icon: Sparkles,
-    bg: 'bg-[#EFF6FF]',
-    border: 'border-[#DCEAFE]',
-    iconColor: 'text-[#2E6BE6]',
+    bg: 'bg-[#F4F4F5]',
+    border: 'border-[#E4E4E7]',
+    iconColor: 'text-[#18181B]',
     title: 'Clarity Over Complexity',
     description:
       'Simple, intuitive digital tools backed by clean, maintainable engineering underneath.',
   },
   {
     icon: ShieldCheck,
-    bg: 'bg-[#F3F0FF]',
-    border: 'border-[#E4DCFF]',
-    iconColor: 'text-[#6D4AFF]',
+    bg: 'bg-[#F4F4F5]',
+    border: 'border-[#E4E4E7]',
+    iconColor: 'text-[#18181B]',
     title: 'Honest Craftsmanship',
     description:
       'Realistic timelines, readable code, and genuine attention to detail without shortcuts.',
   },
   {
     icon: HeartHandshake,
-    bg: 'bg-[#FFF4ED]',
-    border: 'border-[#FFE2CE]',
-    iconColor: 'text-[#EA580C]',
+    bg: 'bg-[#F4F4F5]',
+    border: 'border-[#E4E4E7]',
+    iconColor: 'text-[#27272A]',
     title: 'Collaborative Partnership',
     description:
       'Direct teamwork with founders and teams so every technical choice serves business goals.',
   },
   {
     icon: Layers,
-    bg: 'bg-[#EEF2FF]',
-    border: 'border-[#DCE3FF]',
-    iconColor: 'text-[#2563EB]',
+    bg: 'bg-[#F4F4F5]',
+    border: 'border-[#E4E4E7]',
+    iconColor: 'text-[#18181B]',
     title: 'Continuous Evolution',
     description:
       'Modern frameworks, clean standards, and adaptable systems built to grow alongside you.',
@@ -54,7 +54,7 @@ export function IntroSection() {
   return (
     <section
       id="about"
-      className="relative scroll-mt-20 bg-[#F8FAFF] py-16 sm:py-20 border-y border-[#E6EAF5]"
+      className="relative scroll-mt-20 bg-[#FAFAFA] py-16 sm:py-20 border-y border-[#E4E4E7]"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -66,31 +66,31 @@ export function IntroSection() {
             className="lg:col-span-6 space-y-5"
           >
             <div className="inline-flex items-center gap-3">
-              <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#5436E8]">
+              <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#0A0A0C]">
                 ABOUT DOVA TECHNOLOGY
               </span>
-              <span className="h-px w-8 bg-gradient-to-r from-[#6D4AFF] to-transparent" />
+              <span className="h-px w-8 bg-gradient-to-r from-[#0A0A0C] to-transparent" />
             </div>
 
-            <h2 className="font-heading text-3xl sm:text-4xl lg:text-[2.5rem] font-extrabold text-[#0B1033] leading-[1.15]">
+            <h2 className="font-heading text-3xl sm:text-4xl lg:text-[2.5rem] font-extrabold text-[#0A0A0C] leading-[1.15]">
               A Focused Technology Partner for{' '}
               <span className="text-gradient-blue">Modern Businesses</span>
             </h2>
 
-            <p className="text-sm sm:text-base text-[#4E5775] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#52525B] leading-relaxed">
               DOVA TECHNOLOGY was founded as an independent technology studio to bring websites,
               web applications, mobile builds, digital products, and company brochures together
               under one cohesive team.
             </p>
 
-            <ul className="space-y-2.5 text-sm text-[#2C3454] pt-1">
+            <ul className="space-y-2.5 text-sm text-[#27272A] pt-1">
               {[
                 'Direct collaboration with the engineers building your product',
                 'Full source code ownership, clean documentation, and handover',
                 'Responsive, security-conscious builds designed to scale cleanly',
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
-                  <CheckCircle2 className="h-4 w-4 text-[#6D4AFF] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="h-4 w-4 text-[#18181B] shrink-0 mt-0.5" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -135,8 +135,8 @@ export function IntroSection() {
                   >
                     <Icon className="h-5 w-5" />
                   </div>
-                  <h3 className="font-heading text-base font-bold text-[#0B1033]">{v.title}</h3>
-                  <p className="mt-1.5 text-sm text-[#4E5775] leading-relaxed">{v.description}</p>
+                  <h3 className="font-heading text-base font-bold text-[#0A0A0C]">{v.title}</h3>
+                  <p className="mt-1.5 text-sm text-[#52525B] leading-relaxed">{v.description}</p>
                 </motion.div>
               );
             })}

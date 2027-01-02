@@ -5,75 +5,46 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Deep Midnight Navy bookends (matches reference Hero CTA & Banner)
+        // Pure Obsidian Black & Graphite matching official DOVA TECHNOLOGY logo
         obsidian: {
-          950: '#060922',
-          900: '#0B1033',
-          850: '#101744',
-          800: '#182157',
-          700: '#263173',
+          950: '#050506',
+          900: '#0A0A0C',
+          850: '#121215',
+          800: '#18181B',
+          700: '#27272A',
         },
-        // Clean crisp white & subtle lavender-ice surfaces
+        // Architectural Pure White & Cool Neutral Zinc surfaces
         alabaster: {
-          50: '#FAFBFF',
-          100: '#F4F6FD',
-          200: '#EAEEFA',
-          300: '#DCE2F2',
+          50: '#FAFAFA',
+          100: '#F4F4F5',
+          200: '#E4E4E7',
+          300: '#D4D4D8',
         },
-        // Crisp high-contrast midnight-slate typography
+        // Crisp monochrome typography scale
         ink: {
-          950: '#060922',
-          900: '#0B1033',
-          700: '#2C3454',
-          600: '#4E5775',
-          500: '#6A7390',
-          400: '#8D96B0',
+          950: '#050506',
+          900: '#0A0A0C',
+          700: '#27272A',
+          600: '#52525B',
+          500: '#71717A',
+          400: '#A1A1AA',
         },
-        // Electric Violet / Indigo & Royal Blue accents (remaps legacy bronze classes cleanly!)
+        // Restrained graphite/steel aliases (zero loud neon/purple)
         bronze: {
-          50: '#F3F0FF',
-          100: '#E7E0FF',
-          200: '#CFC4FF',
-          400: '#7C5CFF',
-          500: '#6D4AFF',
-          600: '#5436E8',
-          700: '#4226C7',
-        },
-        violetBrand: {
-          50: '#F3F0FF',
-          100: '#E7E0FF',
-          400: '#7C5CFF',
-          500: '#6D4AFF',
-          600: '#5436E8',
-        },
-        navy: {
-          950: '#060922',
-          900: '#0B1033',
-          850: '#101744',
-          800: '#182157',
-          700: '#263173',
-        },
-        royal: {
-          500: '#2E6BE6',
-          600: '#2556C9',
-          700: '#1D44A6',
-        },
-        electric: {
-          400: '#60A5FA',
-          500: '#3B82F6',
-          600: '#2563EB',
-        },
-        coralAccent: {
-          50: '#FFF4ED',
-          500: '#F97316',
-          600: '#EA580C',
+          50: '#F4F4F5',
+          100: '#E4E4E7',
+          200: '#D4D4D8',
+          400: '#71717A',
+          500: '#27272A',
+          600: '#18181B',
+          700: '#0A0A0C',
         },
         silver: {
-          100: '#F8FAFF',
-          200: '#E2E7F5',
-          300: '#C5CEE6',
-          400: '#8D96B0',
-          500: '#6A7390',
+          100: '#FAFAFA',
+          200: '#E4E4E7',
+          300: '#D4D4D8',
+          400: '#A1A1AA',
+          500: '#71717A',
         },
       },
       fontFamily: {
@@ -86,17 +57,17 @@ const config: Config = {
         '4xl': '1.75rem',
       },
       boxShadow: {
-        card: '0 2px 6px rgba(11, 16, 51, 0.04), 0 12px 32px rgba(11, 16, 51, 0.06)',
-        'card-hover': '0 6px 16px rgba(11, 16, 51, 0.07), 0 22px 44px rgba(109, 74, 255, 0.12)',
-        floating: '0 14px 44px rgba(11, 16, 51, 0.08)',
-        'glow-sm': '0 6px 20px rgba(109, 74, 255, 0.28)',
-        'glow-md': '0 10px 30px rgba(109, 74, 255, 0.34)',
-        'glow-lg': '0 20px 52px rgba(11, 16, 51, 0.22)',
-        glass: '0 4px 20px rgba(11, 16, 51, 0.06)',
+        card: '0 1px 2px rgba(10, 10, 12, 0.04), 0 10px 28px rgba(10, 10, 12, 0.05)',
+        'card-hover': '0 6px 16px rgba(10, 10, 12, 0.06), 0 18px 36px rgba(10, 10, 12, 0.09)',
+        floating: '0 14px 40px rgba(10, 10, 12, 0.07)',
+        'glow-sm': '0 6px 20px rgba(10, 10, 12, 0.16)',
+        'glow-md': '0 10px 28px rgba(10, 10, 12, 0.2)',
+        'glow-lg': '0 20px 48px rgba(10, 10, 12, 0.22)',
+        glass: '0 4px 20px rgba(10, 10, 12, 0.05)',
       },
       backgroundImage: {
-        'brand-gradient': 'linear-gradient(95deg, #6D4AFF 0%, #3B82F6 55%, #1E88C8 100%)',
-        'cta-gradient': 'linear-gradient(125deg, #070B2A 0%, #0E1648 55%, #132166 100%)',
+        'brand-gradient': 'linear-gradient(95deg, #0A0A0C 0%, #3F3F46 100%)',
+        'cta-gradient': 'linear-gradient(135deg, #0A0A0C 0%, #141418 55%, #232329 100%)',
       },
     },
   },

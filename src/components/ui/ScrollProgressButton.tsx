@@ -65,12 +65,12 @@ export function ScrollProgressButton() {
                 animate={{ opacity: 1, x: 0, scale: 1 }}
                 exit={{ opacity: 0, x: 8, scale: 0.95 }}
                 transition={{ duration: 0.16 }}
-                className="pointer-events-none mr-3 relative hidden sm:inline-flex items-center whitespace-nowrap rounded-lg bg-[#0B1033] px-3 py-1.5 text-xs font-semibold text-white border border-[#6D4AFF]/35 shadow-lg"
+                className="pointer-events-none mr-3 relative hidden sm:inline-flex items-center whitespace-nowrap rounded-lg bg-[#0A0A0C] px-3 py-1.5 text-xs font-semibold text-white border border-[#18181B]/35 shadow-lg"
               >
                 Back to top
                 <span
                   aria-hidden="true"
-                  className="absolute -right-1 top-1/2 -translate-y-1/2 h-2 w-2 rotate-45 bg-[#0B1033] border-r border-t border-[#6D4AFF]/35"
+                  className="absolute -right-1 top-1/2 -translate-y-1/2 h-2 w-2 rotate-45 bg-[#0A0A0C] border-r border-t border-[#18181B]/35"
                 />
               </motion.span>
             )}
@@ -84,11 +84,11 @@ export function ScrollProgressButton() {
             onFocus={() => setHovered(true)}
             onBlur={() => setHovered(false)}
             aria-label={`Back to top (${percent}% scrolled)`}
-            className="group relative flex h-12 w-12 items-center justify-center rounded-full shadow-[0_10px_28px_rgba(11,16,51,0.28)] transition-transform duration-200 hover:scale-105 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6D4AFF] focus-visible:ring-offset-2"
+            className="group relative flex h-12 w-12 items-center justify-center rounded-full shadow-[0_10px_28px_rgba(10,10,12,0.28)] transition-transform duration-200 hover:scale-105 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#18181B] focus-visible:ring-offset-2"
             style={{
               background: `conic-gradient(${
-                showArrow ? '#5436E8' : '#6D4AFF'
-              } ${percent * 3.6}deg, #0B1033 ${percent * 3.6}deg 360deg)`,
+                showArrow ? '#0A0A0C' : '#18181B'
+              } ${percent * 3.6}deg, #0A0A0C ${percent * 3.6}deg 360deg)`,
             }}
           >
             <AnimatePresence mode="wait" initial={false}>

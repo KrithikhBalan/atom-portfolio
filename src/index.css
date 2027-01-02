@@ -5,19 +5,17 @@
 @layer base {
   :root {
     --surface-white: #ffffff;
-    --surface-alabaster: #f4f6fd;
+    --surface-alabaster: #f7f7f8;
     --surface-card: #ffffff;
-    --surface-obsidian: #0b1033;
-    --ink-primary: #0b1033;
-    --ink-secondary: #4e5775;
-    --border-hairline: #dce2f2;
-    --violet-accent: #6d4aff;
-    --cobalt-accent: #2e6be6;
+    --surface-obsidian: #0a0a0c;
+    --ink-primary: #0a0a0c;
+    --ink-secondary: #52525b;
+    --border-hairline: #e4e4e7;
   }
 
   html {
     background-color: #ffffff;
-    color: #0b1033;
+    color: #0a0a0c;
     font-family: 'Inter', system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -26,7 +24,7 @@
   body {
     overflow-x: hidden;
     background-color: #ffffff;
-    color: #0b1033;
+    color: #0a0a0c;
   }
 
   h1,
@@ -39,48 +37,46 @@
     letter-spacing: -0.025em;
   }
 
-  /* Crisp light scrollbar matching white + violet theme */
   ::-webkit-scrollbar {
     width: 9px;
   }
 
   ::-webkit-scrollbar-track {
-    background: #f4f6fd;
+    background: #f4f4f5;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #c7d0eb;
+    background: #d4d4d8;
     border-radius: 9999px;
-    border: 2px solid #f4f6fd;
+    border: 2px solid #f4f4f5;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #6d4aff;
+    background: #0a0a0c;
   }
 }
 
 @layer utilities {
-  /* Signature indigo -> royal blue -> sky teal gradient text */
+  /* Architectural Obsidian -> Cool Graphite gradient matching the DOVA TECHNOLOGY logo */
   .text-gradient-blue {
-    background: linear-gradient(95deg, #6d4aff 0%, #3b6ff5 52%, #1e88c8 100%);
+    background: linear-gradient(95deg, #0a0a0c 0%, #3f3f46 58%, #71717a 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 
-  /* Luminous sky-cyan gradient for dark midnight-navy banners */
+  /* Pure White -> Cool Silver gradient for dark Obsidian banners */
   .text-gradient-gold {
-    background: linear-gradient(95deg, #a5b4fc 0%, #60a5fa 55%, #38bdf8 100%);
+    background: linear-gradient(95deg, #ffffff 0%, #d4d4d8 65%, #a1a1aa 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 
-  /* Clean crisp white corporate card */
   .card-corporate {
     background-color: #ffffff;
-    border: 1px solid #e4e9f5;
-    box-shadow: 0 2px 6px rgba(11, 16, 51, 0.03), 0 12px 30px rgba(11, 16, 51, 0.05);
+    border: 1px solid #e4e4e7;
+    box-shadow: 0 1px 2px rgba(10, 10, 12, 0.03), 0 8px 24px rgba(10, 10, 12, 0.04);
   }
 
   .card-corporate-hover {
@@ -88,9 +84,9 @@
   }
 
   .card-corporate-hover:hover {
-    transform: translateY(-4px);
-    border-color: #c4b5fd;
-    box-shadow: 0 10px 26px rgba(11, 16, 51, 0.07), 0 20px 44px rgba(109, 74, 255, 0.12);
+    transform: translateY(-3px);
+    border-color: #a1a1aa;
+    box-shadow: 0 8px 22px rgba(10, 10, 12, 0.06), 0 18px 36px rgba(10, 10, 12, 0.08);
   }
 
   .bg-grid-dark {
@@ -103,7 +99,7 @@
   .animate-marquee {
     display: flex;
     width: max-content;
-    animation: marquee 28s linear infinite;
+    animation: marquee 32s linear infinite;
   }
 
   .animate-marquee:hover {

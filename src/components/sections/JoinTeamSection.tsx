@@ -41,7 +41,7 @@ export function JoinTeamSection() {
   return (
     <section
       id="careers"
-      className="relative scroll-mt-20 bg-[#F8FAFF] py-16 sm:py-20 border-b border-[#E6EAF5]"
+      className="relative scroll-mt-20 bg-[#FAFAFA] py-16 sm:py-20 border-b border-[#E4E4E7]"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -50,16 +50,16 @@ export function JoinTeamSection() {
           whileInView="visible"
           viewport={defaultViewport}
         >
-          <SpotlightCard className="rounded-3xl bg-cta-gradient border border-[#1E2A6B] p-7 sm:p-10 lg:p-12 text-white shadow-glow-lg">
+          <SpotlightCard className="rounded-3xl bg-cta-gradient border border-[#27272A] p-7 sm:p-10 lg:p-12 text-white shadow-glow-lg">
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-transparent via-[#6D4AFF] to-transparent"
+            className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-transparent via-[#A1A1AA] to-transparent"
           />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-7 space-y-5">
               <div className="inline-flex items-center gap-3">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#93C5FD]">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#E4E4E7]">
                   JOIN OUR TEAM
                 </span>
                 <span className="h-px w-8 bg-white/25" />
@@ -69,19 +69,19 @@ export function JoinTeamSection() {
                 Career <span className="text-gradient-gold">Development</span>
               </h2>
 
-              <p className="text-sm sm:text-base text-[#CBD5E1] leading-relaxed">{role.summary}</p>
+              <p className="text-sm sm:text-base text-[#D4D4D8] leading-relaxed">{role.summary}</p>
 
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.08] border border-white/15 px-3.5 py-1.5 text-xs text-[#E0F2FE]">
-                <MapPin className="h-3.5 w-3.5 text-[#93C5FD]" /> {role.location}
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.08] border border-white/15 px-3.5 py-1.5 text-xs text-[#F4F4F5]">
+                <MapPin className="h-3.5 w-3.5 text-[#E4E4E7]" /> {role.location}
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-1 text-xs sm:text-sm text-[#CBD5E1]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-1 text-xs sm:text-sm text-[#D4D4D8]">
                 <div>
                   <p className="font-heading font-semibold text-white mb-2">What You Will Do</p>
                   <ul className="space-y-1.5">
                     {role.responsibilities.map((r) => (
                       <li key={r} className="flex items-start gap-2">
-                        <CheckCircle2 className="h-3.5 w-3.5 text-[#60A5FA] shrink-0 mt-1" />
+                        <CheckCircle2 className="h-3.5 w-3.5 text-[#D4D4D8] shrink-0 mt-1" />
                         <span>{r}</span>
                       </li>
                     ))}
@@ -92,7 +92,7 @@ export function JoinTeamSection() {
                   <ul className="space-y-1.5">
                     {role.requirements.map((r) => (
                       <li key={r} className="flex items-start gap-2">
-                        <CheckCircle2 className="h-3.5 w-3.5 text-[#60A5FA] shrink-0 mt-1" />
+                        <CheckCircle2 className="h-3.5 w-3.5 text-[#D4D4D8] shrink-0 mt-1" />
                         <span>{r}</span>
                       </li>
                     ))}
@@ -121,11 +121,11 @@ export function JoinTeamSection() {
                   key={h.title}
                   className="rounded-2xl bg-white/[0.05] border border-white/10 p-5 space-y-2"
                 >
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#6D4AFF]/25 border border-[#7C5CFF]/40 text-[#C4B5FD]">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#18181B]/25 border border-[#3F3F46]/40 text-[#D4D4D8]">
                     <Sparkles className="h-4 w-4" />
                   </div>
                   <h3 className="font-heading text-sm font-semibold text-white">{h.title}</h3>
-                  <p className="text-xs text-[#CBD5E1] leading-relaxed">{h.description}</p>
+                  <p className="text-xs text-[#D4D4D8] leading-relaxed">{h.description}</p>
                 </div>
               ))}
             </div>
@@ -142,16 +142,16 @@ export function JoinTeamSection() {
       >
         {submitted ? (
           <div className="py-6 text-center space-y-4">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#F3F0FF] border border-[#DDD6FE] text-[#6D4AFF]">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#F4F4F5] border border-[#E4E4E7] text-[#18181B]">
               <CheckCircle2 className="h-7 w-7" />
             </div>
-            <h4 className="font-heading text-xl font-bold text-[#0B1033]">
+            <h4 className="font-heading text-xl font-bold text-[#0A0A0C]">
               Thanks, {name.trim()}!
             </h4>
-            <p className="text-sm text-[#4E5775] max-w-md mx-auto">
+            <p className="text-sm text-[#52525B] max-w-md mx-auto">
               Your <strong>{track}</strong> application summary is ready. Send your resume or
               details directly to{' '}
-              <a href={`mailto:${siteConfig.contact.email}`} className="text-[#5436E8] underline">
+              <a href={`mailto:${siteConfig.contact.email}`} className="text-[#0A0A0C] underline">
                 {siteConfig.contact.email}
               </a>
               .
@@ -179,8 +179,8 @@ export function JoinTeamSection() {
           </div>
         ) : (
           <form onSubmit={handleApply} className="space-y-4" noValidate>
-            <div className="flex items-center gap-2 rounded-xl bg-[#F4F6FD] border border-[#DCE2F2] px-4 py-2.5 text-xs text-[#4E5775]">
-              <Briefcase className="h-4 w-4 text-[#6D4AFF]" />
+            <div className="flex items-center gap-2 rounded-xl bg-[#F4F4F5] border border-[#E4E4E7] px-4 py-2.5 text-xs text-[#52525B]">
+              <Briefcase className="h-4 w-4 text-[#18181B]" />
               <span>Select your preferred track below and share your portfolio or GitHub.</span>
             </div>
 

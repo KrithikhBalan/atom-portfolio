@@ -26,12 +26,12 @@ export function AvailabilityBadge() {
       className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[11px] font-semibold ${
         open
           ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
-          : 'border-[#DCE2F2] bg-[#F4F6FD] text-[#4E5775]'
+          : 'border-[#E4E4E7] bg-[#F4F4F5] text-[#52525B]'
       }`}
     >
       <span
         className={`h-2 w-2 rounded-full ${
-          open ? 'bg-emerald-500 animate-pulse' : 'bg-[#8D96B0]'
+          open ? 'bg-emerald-500 animate-pulse' : 'bg-[#A1A1AA]'
         }`}
       />
       <span>{open ? 'Open now · IST Hours' : 'After hours · Opens 9 AM IST'}</span>

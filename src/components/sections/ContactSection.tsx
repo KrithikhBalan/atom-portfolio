@@ -141,7 +141,7 @@ export function ContactSection({ selectedService }: ContactSectionProps) {
     : '';
 
   return (
-    <section id="contact" className="relative scroll-mt-20 bg-[#F8FAFF] py-16 sm:py-20">
+    <section id="contact" className="relative scroll-mt-20 bg-[#FAFAFA] py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
           variants={fadeUp}
@@ -152,15 +152,15 @@ export function ContactSection({ selectedService }: ContactSectionProps) {
         >
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-3 mb-3">
-              <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#5436E8]">
+              <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#0A0A0C]">
                 CONTACT US
               </span>
-              <span className="h-px w-8 bg-gradient-to-r from-[#6D4AFF] to-transparent" />
+              <span className="h-px w-8 bg-gradient-to-r from-[#0A0A0C] to-transparent" />
             </div>
-            <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#0B1033] leading-[1.15]">
+            <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#0A0A0C] leading-[1.15]">
               Let&apos;s Start a <span className="text-gradient-blue">Conversation</span>
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-[#4E5775] leading-relaxed">
+            <p className="mt-3 text-sm sm:text-base text-[#52525B] leading-relaxed">
               Pick what you are building below and send your note right here — zero redirects.
             </p>
           </div>
@@ -176,16 +176,16 @@ export function ContactSection({ selectedService }: ContactSectionProps) {
             viewport={defaultViewport}
             className="lg:col-span-7"
           >
-            <GlassCard hoverGlow={false} className="p-6 sm:p-8 border-[#DCE2F2]">
+            <GlassCard hoverGlow={false} className="p-6 sm:p-8 border-[#E4E4E7]">
               {submitStatus === 'success' && lastSubmitted ? (
-                <div className="rounded-2xl border border-[#DDD6FE] bg-[#F3F0FF] p-6 space-y-4">
+                <div className="rounded-2xl border border-[#E4E4E7] bg-[#F4F4F5] p-6 space-y-4">
                   <div className="flex items-start gap-3">
-                    <CheckCircle2 className="h-6 w-6 text-[#6D4AFF] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="h-6 w-6 text-[#18181B] shrink-0 mt-0.5" />
                     <div>
-                      <h3 className="font-heading text-lg font-bold text-[#0B1033]">
+                      <h3 className="font-heading text-lg font-bold text-[#0A0A0C]">
                         Thanks, {lastSubmitted.name}!
                       </h3>
-                      <p className="mt-1 text-sm text-[#4E5775] leading-relaxed">
+                      <p className="mt-1 text-sm text-[#52525B] leading-relaxed">
                         Your <strong>{lastSubmitted.service}</strong> inquiry is ready for{' '}
                         {siteConfig.name}.{' '}
                         {siteConfig.formEndpoint
@@ -194,7 +194,7 @@ export function ContactSection({ selectedService }: ContactSectionProps) {
                       </p>
                     </div>
                   </div>
-                  <div className="rounded-xl bg-white border border-[#DCE2F2] p-3.5 text-xs text-[#4E5775] whitespace-pre-line">
+                  <div className="rounded-xl bg-white border border-[#E4E4E7] p-3.5 text-xs text-[#52525B] whitespace-pre-line">
                     {summaryText}
                   </div>
                   <div className="flex flex-wrap items-center gap-2.5 pt-1">
@@ -218,7 +218,7 @@ export function ContactSection({ selectedService }: ContactSectionProps) {
                 <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
                   {/* Interactive Quick Project Picker */}
                   <div className="space-y-2 pb-1">
-                    <p className="text-xs font-semibold text-[#0B1033]">
+                    <p className="text-xs font-semibold text-[#0A0A0C]">
                       What are you looking to build?
                     </p>
                     <div className="flex flex-wrap gap-2">
@@ -229,8 +229,8 @@ export function ContactSection({ selectedService }: ContactSectionProps) {
                           onClick={() => pickTopic(t.label)}
                           className={`rounded-full px-3.5 py-1.5 text-xs font-medium border transition-colors ${
                             activeTopic === t.label
-                              ? 'bg-[#0B1033] text-white border-[#0B1033]'
-                              : 'bg-[#F4F6FD] text-[#4E5775] border-[#DCE2F2] hover:border-[#6D4AFF] hover:text-[#0B1033]'
+                              ? 'bg-[#0A0A0C] text-white border-[#0A0A0C]'
+                              : 'bg-[#F4F4F5] text-[#52525B] border-[#E4E4E7] hover:border-[#18181B] hover:text-[#0A0A0C]'
                           }`}
                         >
                           {t.label}
@@ -238,7 +238,7 @@ export function ContactSection({ selectedService }: ContactSectionProps) {
                       ))}
                     </div>
                     {activeHint && (
-                      <p className="text-xs text-[#5B6482]">{activeHint}</p>
+                      <p className="text-xs text-[#52525B]">{activeHint}</p>
                     )}
                   </div>
 
@@ -247,7 +247,7 @@ export function ContactSection({ selectedService }: ContactSectionProps) {
                       <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
                       <span>
                         Could not reach the form endpoint right now. Please try again or{' '}
-                        <a href={mailtoFallback} className="underline text-[#0B1033]">
+                        <a href={mailtoFallback} className="underline text-[#0A0A0C]">
                           send directly via email
                         </a>
                         .
@@ -346,20 +346,20 @@ export function ContactSection({ selectedService }: ContactSectionProps) {
             viewport={defaultViewport}
             className="lg:col-span-5 space-y-5"
           >
-            <GlassCard hoverGlow={false} className="p-6 space-y-4 border-[#DCE2F2]">
-              <h3 className="font-heading text-xl font-bold text-[#0B1033]">Contact Details</h3>
+            <GlassCard hoverGlow={false} className="p-6 space-y-4 border-[#E4E4E7]">
+              <h3 className="font-heading text-xl font-bold text-[#0A0A0C]">Contact Details</h3>
 
               <div className="space-y-4 text-sm">
                 <div className="flex items-start gap-3.5">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F3F0FF] border border-[#DDD6FE] text-[#6D4AFF]">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F4F4F5] border border-[#E4E4E7] text-[#18181B]">
                     <Mail className="h-5 w-5" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs text-[#6A7390]">Email</p>
+                    <p className="text-xs text-[#71717A]">Email</p>
                     <div className="flex flex-wrap items-center gap-2 mt-0.5">
                       <a
                         href={`mailto:${siteConfig.contact.email}`}
-                        className="font-medium text-[#0B1033] hover:text-[#6D4AFF] transition-colors break-all"
+                        className="font-medium text-[#0A0A0C] hover:text-[#18181B] transition-colors break-all"
                       >
                         {siteConfig.contact.email}
                       </a>
@@ -369,49 +369,49 @@ export function ContactSection({ selectedService }: ContactSectionProps) {
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F3F0FF] border border-[#DDD6FE] text-[#6D4AFF]">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F4F4F5] border border-[#E4E4E7] text-[#18181B]">
                     <Phone className="h-5 w-5" />
                   </div>
                   <div>
-                    <p className="text-xs text-[#6A7390]">Phone</p>
-                    <p className="font-medium text-[#0B1033]">{siteConfig.contact.phone}</p>
+                    <p className="text-xs text-[#71717A]">Phone</p>
+                    <p className="font-medium text-[#0A0A0C]">{siteConfig.contact.phone}</p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F3F0FF] border border-[#DDD6FE] text-[#6D4AFF]">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F4F4F5] border border-[#E4E4E7] text-[#18181B]">
                     <MapPin className="h-5 w-5" />
                   </div>
                   <div>
-                    <p className="text-xs text-[#6A7390]">Office Location</p>
-                    <p className="font-medium text-[#0B1033]">{siteConfig.contact.address}</p>
+                    <p className="text-xs text-[#71717A]">Office Location</p>
+                    <p className="font-medium text-[#0A0A0C]">{siteConfig.contact.address}</p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F3F0FF] border border-[#DDD6FE] text-[#6D4AFF]">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F4F4F5] border border-[#E4E4E7] text-[#18181B]">
                     <Clock className="h-5 w-5" />
                   </div>
                   <div>
-                    <p className="text-xs text-[#6A7390]">Business Hours</p>
-                    <p className="font-medium text-[#0B1033]">{siteConfig.contact.hours} IST</p>
+                    <p className="text-xs text-[#71717A]">Business Hours</p>
+                    <p className="font-medium text-[#0A0A0C]">{siteConfig.contact.hours} IST</p>
                   </div>
                 </div>
               </div>
             </GlassCard>
 
             {/* 3 Honest Trust Promises */}
-            <div className="rounded-2xl bg-cta-gradient border border-[#1E2A6B] p-6 text-white shadow-card space-y-4">
+            <div className="rounded-2xl bg-cta-gradient border border-[#27272A] p-6 text-white shadow-card space-y-4">
               {trustPromises.map((item) => {
                 const Icon = item.icon;
                 return (
                   <div key={item.title} className="flex items-start gap-3">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#6D4AFF]/25 border border-[#7C5CFF]/40 text-[#C4B5FD]">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#18181B]/25 border border-[#3F3F46]/40 text-[#D4D4D8]">
                       <Icon className="h-4 w-4" />
                     </div>
                     <div>
                       <h4 className="font-heading text-sm font-semibold text-white">{item.title}</h4>
-                      <p className="text-xs text-[#CBD5E1] leading-relaxed">{item.desc}</p>
+                      <p className="text-xs text-[#D4D4D8] leading-relaxed">{item.desc}</p>
                     </div>
                   </div>
                 );

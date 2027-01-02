@@ -12,32 +12,32 @@ export const serviceIconMap: Record<string, LucideIcon> = { Globe, Smartphone, B
 
 const cardStyles: Record<string, { bg: string; border: string; img: string; arrow: string; hover: string }> = {
   'web-and-web-app-development': {
-    bg: 'bg-[#EFF6FF]',
-    border: 'border-[#DCEAFE]',
+    bg: 'bg-[#F4F4F5]',
+    border: 'border-[#E4E4E7]',
     img: '/illustrations/web-design.webp',
-    arrow: 'bg-[#2E6BE6] group-hover:bg-[#1D4ED8]',
-    hover: 'hover:border-[#93C5FD]',
+    arrow: 'bg-[#18181B] group-hover:bg-[#27272A]',
+    hover: 'hover:border-[#E4E4E7]',
   },
   'mobile-application-development': {
-    bg: 'bg-[#FFF4ED]',
-    border: 'border-[#FFE2CE]',
+    bg: 'bg-[#F4F4F5]',
+    border: 'border-[#E4E4E7]',
     img: '/illustrations/mobile-app.webp',
-    arrow: 'bg-[#F97316] group-hover:bg-[#EA580C]',
-    hover: 'hover:border-[#FDBA74]',
+    arrow: 'bg-[#18181B] group-hover:bg-[#27272A]',
+    hover: 'hover:border-[#A1A1AA]',
   },
   'product-development': {
-    bg: 'bg-[#EEF2FF]',
-    border: 'border-[#DCE3FF]',
+    bg: 'bg-[#F4F4F5]',
+    border: 'border-[#E4E4E7]',
     img: '/illustrations/product-dev.webp',
-    arrow: 'bg-[#2563EB] group-hover:bg-[#1D4ED8]',
-    hover: 'hover:border-[#A5B4FC]',
+    arrow: 'bg-[#18181B] group-hover:bg-[#27272A]',
+    hover: 'hover:border-[#A1A1AA]',
   },
   'brochure-design': {
-    bg: 'bg-[#F5F3FF]',
-    border: 'border-[#E5DFFF]',
+    bg: 'bg-[#F4F4F5]',
+    border: 'border-[#E4E4E7]',
     img: '/illustrations/brochure.webp',
-    arrow: 'bg-[#6D4AFF] group-hover:bg-[#5436E8]',
-    hover: 'hover:border-[#C4B5FD]',
+    arrow: 'bg-[#18181B] group-hover:bg-[#0A0A0C]',
+    hover: 'hover:border-[#D4D4D8]',
   },
 };
 
@@ -77,18 +77,18 @@ export function ServicesSection({
         >
           <div className="flex items-center justify-center gap-4">
             <span className="hidden sm:inline-flex items-center gap-1.5">
-              <span className="h-px w-12 bg-[#0B1033]/25" />
-              <span className="h-1.5 w-1.5 rounded-full bg-[#2E6BE6]" />
+              <span className="h-px w-12 bg-[#0A0A0C]/25" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#18181B]" />
             </span>
-            <h2 className="font-heading text-3xl sm:text-[2.25rem] font-extrabold text-[#0B1033]">
+            <h2 className="font-heading text-3xl sm:text-[2.25rem] font-extrabold text-[#0A0A0C]">
               What We Do
             </h2>
             <span className="hidden sm:inline-flex items-center gap-1.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#6D4AFF]" />
-              <span className="h-px w-12 bg-[#0B1033]/25" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#18181B]" />
+              <span className="h-px w-12 bg-[#0A0A0C]/25" />
             </span>
           </div>
-          <p className="mt-2.5 text-sm sm:text-base text-[#5B6482]">
+          <p className="mt-2.5 text-sm sm:text-base text-[#52525B]">
             Focused digital services built to launch cleanly and scale with your goals.
           </p>
         </motion.div>
@@ -111,7 +111,7 @@ export function ServicesSection({
                     setSelected(service);
                     setModalTab('deliverables');
                   }}
-                  className={`group flex flex-col justify-between text-left w-full h-full rounded-3xl border ${st.bg} ${st.border} ${st.hover} p-5 transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_18px_36px_rgba(11,16,51,0.08)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6D4AFF]`}
+                  className={`group flex flex-col justify-between text-left w-full h-full rounded-3xl border ${st.bg} ${st.border} ${st.hover} p-5 transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_18px_36px_rgba(10,10,12,0.08)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#18181B]`}
                 >
                   <div className="w-full">
                     <div className="mb-4 rounded-2xl overflow-hidden aspect-square">
@@ -123,12 +123,13 @@ export function ServicesSection({
                         loading="lazy"
                         decoding="async"
                         className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                        style={{ mixBlendMode: 'multiply' }}
                       />
                     </div>
-                    <h3 className="font-heading text-lg font-bold text-[#0B1033] leading-snug">
+                    <h3 className="font-heading text-lg font-bold text-[#0A0A0C] leading-snug">
                       {service.title}
                     </h3>
-                    <p className="mt-1.5 text-xs sm:text-[13px] text-[#4E5775] leading-relaxed">
+                    <p className="mt-1.5 text-xs sm:text-[13px] text-[#52525B] leading-relaxed">
                       {service.shortDescription}
                     </p>
                   </div>
@@ -157,12 +158,12 @@ export function ServicesSection({
         {selected && (
           <div className="space-y-5">
             <Badge variant="blue">{selected.category}</Badge>
-            <p className="text-sm sm:text-base text-[#4E5775] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#52525B] leading-relaxed">
               {selected.fullDescription}
             </p>
 
             {/* Interactive 3-tab switcher — zero wall of text */}
-            <div className="inline-flex rounded-xl bg-[#F4F6FD] border border-[#DCE2F2] p-1 gap-1">
+            <div className="inline-flex rounded-xl bg-[#F4F4F5] border border-[#E4E4E7] p-1 gap-1">
               {(
                 [
                   { id: 'deliverables', label: 'Deliverables' },
@@ -176,8 +177,8 @@ export function ServicesSection({
                   onClick={() => setModalTab(t.id)}
                   className={`rounded-lg px-4 py-1.5 text-xs font-semibold transition-colors ${
                     modalTab === t.id
-                      ? 'bg-[#0B1033] text-white shadow-sm'
-                      : 'text-[#4E5775] hover:text-[#0B1033]'
+                      ? 'bg-[#0A0A0C] text-white shadow-sm'
+                      : 'text-[#52525B] hover:text-[#0A0A0C]'
                   }`}
                 >
                   {t.label}
@@ -186,10 +187,10 @@ export function ServicesSection({
             </div>
 
             {modalTab === 'deliverables' && (
-              <div className="rounded-2xl bg-[#F4F6FD] border border-[#DCE2F2] p-5 space-y-2.5">
+              <div className="rounded-2xl bg-[#F4F4F5] border border-[#E4E4E7] p-5 space-y-2.5">
                 {selected.deliverables.map((item) => (
-                  <div key={item} className="flex items-start gap-2.5 text-sm text-[#2C3454]">
-                    <CheckCircle2 className="h-4 w-4 text-[#6D4AFF] shrink-0 mt-0.5" />
+                  <div key={item} className="flex items-start gap-2.5 text-sm text-[#27272A]">
+                    <CheckCircle2 className="h-4 w-4 text-[#18181B] shrink-0 mt-0.5" />
                     <span>{item}</span>
                   </div>
                 ))}
@@ -199,18 +200,18 @@ export function ServicesSection({
             {modalTab === 'workflow' && (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {selected.process.map((p, idx) => (
-                  <div key={p.step} className="rounded-xl bg-[#F8FAFF] border border-[#DCE2F2] p-4">
-                    <span className="font-heading text-[10px] font-bold uppercase tracking-widest text-[#6D4AFF]">
+                  <div key={p.step} className="rounded-xl bg-[#FAFAFA] border border-[#E4E4E7] p-4">
+                    <span className="font-heading text-[10px] font-bold uppercase tracking-widest text-[#18181B]">
                       0{idx + 1} &middot; {p.step}
                     </span>
-                    <p className="mt-1 text-xs sm:text-sm text-[#4E5775]">{p.detail}</p>
+                    <p className="mt-1 text-xs sm:text-sm text-[#52525B]">{p.detail}</p>
                   </div>
                 ))}
               </div>
             )}
 
             {modalTab === 'stack' && (
-              <div className="rounded-2xl bg-[#F4F6FD] border border-[#DCE2F2] p-5">
+              <div className="rounded-2xl bg-[#F4F4F5] border border-[#E4E4E7] p-5">
                 <div className="flex flex-wrap gap-2">
                   {selected.techUsed.map((t) => (
                     <Badge key={t} variant="cyan" className="px-3.5 py-1.5 text-xs">
@@ -223,7 +224,7 @@ export function ServicesSection({
 
             {selected.faqs.length > 0 && <Accordion items={selected.faqs} />}
 
-            <div className="flex justify-end gap-3 pt-3 border-t border-[#DCE2F2]">
+            <div className="flex justify-end gap-3 pt-3 border-t border-[#E4E4E7]">
               <Button variant="ghost" type="button" onClick={() => setSelected(null)}>
                 Close
               </Button>

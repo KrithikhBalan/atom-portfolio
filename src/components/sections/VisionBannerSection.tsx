@@ -23,31 +23,31 @@ export function VisionBannerSection() {
           {/* Subtle decorative radial glow */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -left-16 top-1/2 -translate-y-1/2 h-56 w-56 rounded-full bg-[#3B82F6]/25 blur-3xl"
+            className="pointer-events-none absolute -left-16 top-1/2 -translate-y-1/2 h-56 w-56 rounded-full bg-[#52525B]/25 blur-3xl"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute right-20 -bottom-10 h-44 w-44 rounded-full bg-[#6D4AFF]/25 blur-3xl"
+            className="pointer-events-none absolute right-20 -bottom-10 h-44 w-44 rounded-full bg-[#18181B]/25 blur-3xl"
           />
 
           <div className="relative z-10 flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left">
             {/* Crisp Target Bullseye emblem */}
             <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-white/5 border border-white/10 shadow-inner">
               <svg viewBox="0 0 80 80" fill="none" className="h-16 w-16" aria-hidden="true">
-                <circle cx="38" cy="42" r="28" fill="#1E3A8A" />
-                <circle cx="38" cy="42" r="22" fill="#E0F2FE" />
-                <circle cx="38" cy="42" r="16" fill="#2563EB" />
+                <circle cx="38" cy="42" r="28" fill="#27272A" />
+                <circle cx="38" cy="42" r="22" fill="#F4F4F5" />
+                <circle cx="38" cy="42" r="16" fill="#18181B" />
                 <circle cx="38" cy="42" r="10" fill="#FFFFFF" />
-                <circle cx="38" cy="42" r="5" fill="#6D4AFF" />
+                <circle cx="38" cy="42" r="5" fill="#18181B" />
                 <path
                   d="M40 40L64 16"
-                  stroke="#38BDF8"
+                  stroke="#FFFFFF"
                   strokeWidth="3.5"
                   strokeLinecap="round"
                 />
                 <path
                   d="M58 14L66 14L66 22"
-                  stroke="#93C5FD"
+                  stroke="#E4E4E7"
                   strokeWidth="2.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -60,7 +60,7 @@ export function VisionBannerSection() {
                 Your Vision. Our Expertise.
                 <span className="block text-gradient-gold">Endless Possibilities.</span>
               </h2>
-              <p className="mt-2 text-sm text-[#CBD5E1]">
+              <p className="mt-2 text-sm text-[#D4D4D8]">
                 Let&apos;s build something extraordinary together.
               </p>
             </div>
@@ -70,7 +70,7 @@ export function VisionBannerSection() {
             <button
               type="button"
               onClick={() => scrollToSection('contact')}
-              className="group inline-flex items-center gap-2.5 rounded-xl bg-gradient-to-r from-[#2E6BE6] to-[#6D4AFF] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(46,107,230,0.35)] hover:from-[#2556C9] hover:to-[#5436E8] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#93C5FD]"
+              className="group inline-flex items-center gap-2.5 rounded-xl bg-white px-7 py-3.5 text-sm font-semibold text-[#0A0A0C] shadow-[0_8px_24px_rgba(255,255,255,0.16)] hover:bg-[#E4E4E7] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               <span>Let&apos;s Talk</span>
               <Send className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

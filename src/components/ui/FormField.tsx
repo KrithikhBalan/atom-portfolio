@@ -12,7 +12,7 @@ export function FormField({ id, label, error, required, children }: FormFieldPro
   return (
     <div className="space-y-1.5">
       <label htmlFor={id} className="block text-xs font-semibold text-ink-700">
-        {label} {required && <span className="text-[#6D4AFF]">*</span>}
+        {label} {required && <span className="text-[#18181B]">*</span>}
       </label>
       {children}
       {error && (
@@ -25,4 +25,4 @@ export function FormField({ id, label, error, required, children }: FormFieldPro
 }
 
 export const inputBaseClass =
-  'w-full rounded-xl bg-white border border-[#DCE2F2] px-4 py-3 text-sm text-[#0B1033] placeholder:text-[#8D96B0] transition-colors focus:outline-none focus:border-[#6D4AFF] focus:ring-2 focus:ring-[#6D4AFF]/20';
+  'w-full rounded-xl bg-white border border-[#E4E4E7] px-4 py-3 text-sm text-[#0A0A0C] placeholder:text-[#A1A1AA] transition-colors focus:outline-none focus:border-[#18181B] focus:ring-2 focus:ring-[#18181B]/20';

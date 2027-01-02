@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Send } from 'lucide-react';
+import { SpotlightCard } from '@/components/ui/SpotlightCard';
 import { scrollToSection } from '@/lib/scroll';
 import { fadeUp, defaultViewport } from '@/lib/animations';
 
@@ -16,8 +17,9 @@ export function VisionBannerSection() {
           initial="hidden"
           whileInView="visible"
           viewport={defaultViewport}
-          className="relative overflow-hidden rounded-3xl bg-cta-gradient px-7 py-8 sm:px-12 sm:py-10 shadow-glow-lg flex flex-col md:flex-row items-center justify-between gap-6"
         >
+          <SpotlightCard className="rounded-3xl bg-cta-gradient px-7 py-8 sm:px-12 sm:py-10 shadow-glow-lg">
+            <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           {/* Subtle decorative radial glow */}
           <div
             aria-hidden="true"
@@ -74,6 +76,8 @@ export function VisionBannerSection() {
               <Send className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </button>
           </div>
+          </div>
+          </SpotlightCard>
         </motion.div>
       </div>
     </section>

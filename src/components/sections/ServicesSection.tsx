@@ -53,11 +53,15 @@ export function ServicesSection({
   onRequestService,
 }: ServicesSectionProps) {
   const [selected, setSelected] = useState<ServiceItem | null>(null);
+  const [modalTab, setModalTab] = useState<'deliverables' | 'workflow' | 'stack'>('deliverables');
 
   useEffect(() => {
     if (!externalSelectedSlug) return;
     const found = servicesData.find((s) => s.slug === externalSelectedSlug);
-    if (found) setSelected(found);
+    if (found) {
+      setSelected(found);
+      setModalTab('deliverables');
+    }
     onClearExternalSlug?.();
   }, [externalSelectedSlug, onClearExternalSlug]);
 
@@ -103,7 +107,10 @@ export function ServicesSection({
               <motion.div key={service.slug} variants={fadeUp} className="h-full">
                 <button
                   type="button"
-                  onClick={() => setSelected(service)}
+                  onClick={() => {
+                    setSelected(service);
+                    setModalTab('deliverables');
+                  }}
                   className={`group flex flex-col justify-between text-left w-full h-full rounded-3xl border ${st.bg} ${st.border} ${st.hover} p-5 transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_18px_36px_rgba(11,16,51,0.08)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6D4AFF]`}
                 >
                   <div className="w-full">
@@ -136,7 +143,7 @@ export function ServicesSection({
         </motion.div>
       </div>
 
-      {/* Inline Service Detail Modal */}
+      {/* Inline Tabbed Service Detail Modal */}
       <Modal
         isOpen={Boolean(selected)}
         onClose={() => setSelected(null)}
@@ -150,42 +157,65 @@ export function ServicesSection({
               {selected.fullDescription}
             </p>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="rounded-2xl bg-[#F4F6FD] border border-[#DCE2F2] p-5">
-                <h4 className="font-heading text-sm font-semibold text-[#0B1033] mb-3">
-                  Key Deliverables
-                </h4>
-                <ul className="space-y-2">
-                  {selected.deliverables.map((item) => (
-                    <li key={item} className="flex items-start gap-2 text-xs sm:text-sm text-[#2C3454]">
-                      <CheckCircle2 className="h-4 w-4 text-[#6D4AFF] shrink-0 mt-0.5" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="rounded-2xl bg-[#F4F6FD] border border-[#DCE2F2] p-5">
-                <h4 className="font-heading text-sm font-semibold text-[#0B1033] mb-3">
-                  Tools &amp; Stack
-                </h4>
-                <div className="flex flex-wrap gap-2">
-                  {selected.techUsed.map((t) => (
-                    <Badge key={t} variant="cyan">{t}</Badge>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {selected.process.map((p, idx) => (
-                <div key={p.step} className="rounded-xl bg-white border border-[#DCE2F2] p-3.5">
-                  <span className="font-heading text-[10px] font-bold uppercase tracking-widest text-[#6D4AFF]">
-                    0{idx + 1} &middot; {p.step}
-                  </span>
-                  <p className="mt-1 text-xs text-[#4E5775]">{p.detail}</p>
-                </div>
+            {/* Interactive 3-tab switcher — zero wall of text */}
+            <div className="inline-flex rounded-xl bg-[#F4F6FD] border border-[#DCE2F2] p-1 gap-1">
+              {(
+                [
+                  { id: 'deliverables', label: 'Deliverables' },
+                  { id: 'workflow', label: 'Workflow' },
+                  { id: 'stack', label: 'Tech Stack' },
+                ] as const
+              ).map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => setModalTab(t.id)}
+                  className={`rounded-lg px-4 py-1.5 text-xs font-semibold transition-colors ${
+                    modalTab === t.id
+                      ? 'bg-[#0B1033] text-white shadow-sm'
+                      : 'text-[#4E5775] hover:text-[#0B1033]'
+                  }`}
+                >
+                  {t.label}
+                </button>
               ))}
             </div>
+
+            {modalTab === 'deliverables' && (
+              <div className="rounded-2xl bg-[#F4F6FD] border border-[#DCE2F2] p-5 space-y-2.5">
+                {selected.deliverables.map((item) => (
+                  <div key={item} className="flex items-start gap-2.5 text-sm text-[#2C3454]">
+                    <CheckCircle2 className="h-4 w-4 text-[#6D4AFF] shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {modalTab === 'workflow' && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {selected.process.map((p, idx) => (
+                  <div key={p.step} className="rounded-xl bg-[#F8FAFF] border border-[#DCE2F2] p-4">
+                    <span className="font-heading text-[10px] font-bold uppercase tracking-widest text-[#6D4AFF]">
+                      0{idx + 1} &middot; {p.step}
+                    </span>
+                    <p className="mt-1 text-xs sm:text-sm text-[#4E5775]">{p.detail}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {modalTab === 'stack' && (
+              <div className="rounded-2xl bg-[#F4F6FD] border border-[#DCE2F2] p-5">
+                <div className="flex flex-wrap gap-2">
+                  {selected.techUsed.map((t) => (
+                    <Badge key={t} variant="cyan" className="px-3.5 py-1.5 text-xs">
+                      {t}
+                    </Badge>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {selected.faqs.length > 0 && <Accordion items={selected.faqs} />}
 

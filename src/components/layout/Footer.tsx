@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { Mail, MapPin, Phone, Send, CheckCircle2 } from 'lucide-react';
 import { Logo } from '@/components/ui/Logo';
 import { Modal } from '@/components/ui/Modal';
+import { CopyEmailButton } from '@/components/ui/CopyEmailButton';
 import { siteConfig } from '@/config/site';
 import { servicesData } from '@/data/services';
 import { industriesData } from '@/data/industries';
@@ -81,15 +82,18 @@ export function Footer({ onOpenService }: FooterProps) {
     <footer className="relative bg-obsidian-900 text-silver-200 border-t border-white/10 pt-14 pb-9">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-10 flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl bg-white border border-[#E6EAF5] shadow-card px-6 py-4">
-          <a
-            href={`mailto:${siteConfig.contact.email}`}
-            className="inline-flex items-center gap-3 text-sm sm:text-base font-semibold text-[#0B1033] hover:text-[#6D4AFF] transition-colors"
-          >
-            <span className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#0B1033] text-[#0B1033]">
-              <Mail className="h-4 w-4" />
-            </span>
-            <span>{siteConfig.contact.email}</span>
-          </a>
+          <div className="inline-flex flex-wrap items-center justify-center gap-3">
+            <a
+              href={`mailto:${siteConfig.contact.email}`}
+              className="inline-flex items-center gap-3 text-sm sm:text-base font-semibold text-[#0B1033] hover:text-[#6D4AFF] transition-colors"
+            >
+              <span className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#0B1033] text-[#0B1033]">
+                <Mail className="h-4 w-4" />
+              </span>
+              <span>{siteConfig.contact.email}</span>
+            </a>
+            <CopyEmailButton value={siteConfig.contact.email} />
+          </div>
 
           <div className="inline-flex items-center gap-3 text-sm sm:text-base font-semibold text-[#0B1033]">
             <span className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#0B1033] text-[#0B1033]">

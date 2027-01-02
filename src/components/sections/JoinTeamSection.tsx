@@ -3,6 +3,8 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Briefcase, CheckCircle2, MapPin, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Modal } from '@/components/ui/Modal';
+import { SpotlightCard } from '@/components/ui/SpotlightCard';
+import { CopyEmailButton } from '@/components/ui/CopyEmailButton';
 import { FormField, inputBaseClass } from '@/components/ui/FormField';
 import { careerHighlights, careerTracks, openRolesData } from '@/data/careers';
 import { siteConfig } from '@/config/site';
@@ -47,8 +49,8 @@ export function JoinTeamSection() {
           initial="hidden"
           whileInView="visible"
           viewport={defaultViewport}
-          className="relative overflow-hidden rounded-3xl bg-cta-gradient border border-[#1E2A6B] p-7 sm:p-10 lg:p-12 text-white shadow-glow-lg"
         >
+          <SpotlightCard className="rounded-3xl bg-cta-gradient border border-[#1E2A6B] p-7 sm:p-10 lg:p-12 text-white shadow-glow-lg">
           <div
             aria-hidden="true"
             className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-transparent via-[#6D4AFF] to-transparent"
@@ -128,6 +130,7 @@ export function JoinTeamSection() {
               ))}
             </div>
           </div>
+          </SpotlightCard>
         </motion.div>
       </div>
 
@@ -142,18 +145,37 @@ export function JoinTeamSection() {
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#F3F0FF] border border-[#DDD6FE] text-[#6D4AFF]">
               <CheckCircle2 className="h-7 w-7" />
             </div>
-            <h4 className="font-heading text-xl font-bold text-[#0B1033]">Application Recorded</h4>
+            <h4 className="font-heading text-xl font-bold text-[#0B1033]">
+              Thanks, {name.trim()}!
+            </h4>
             <p className="text-sm text-[#4E5775] max-w-md mx-auto">
-              Thank you for applying to {siteConfig.name} ({track}). You can also share your resume
-              at{' '}
+              Your <strong>{track}</strong> application summary is ready. Send your resume or
+              details directly to{' '}
               <a href={`mailto:${siteConfig.contact.email}`} className="text-[#5436E8] underline">
                 {siteConfig.contact.email}
               </a>
               .
             </p>
-            <Button variant="primary" type="button" onClick={() => setModalOpen(false)}>
-              Close
-            </Button>
+            <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+              <CopyEmailButton
+                label="Copy Summary"
+                value={`Track: ${track}\nName: ${name}\nEmail: ${email}\nPortfolio: ${portfolioUrl || 'N/A'}\nNote: ${note || 'N/A'}`}
+              />
+              <Button
+                variant="primary"
+                size="sm"
+                href={`mailto:${siteConfig.contact.email}?subject=${encodeURIComponent(
+                  `[DOVA TECHNOLOGY Career] ${track} — ${name}`
+                )}&body=${encodeURIComponent(
+                  `Track: ${track}\nName: ${name}\nEmail: ${email}\nPortfolio: ${portfolioUrl || 'N/A'}\n\n${note}`
+                )}`}
+              >
+                Open in Email App
+              </Button>
+              <Button variant="ghost" size="sm" type="button" onClick={() => setModalOpen(false)}>
+                Close
+              </Button>
+            </div>
           </div>
         ) : (
           <form onSubmit={handleApply} className="space-y-4" noValidate>

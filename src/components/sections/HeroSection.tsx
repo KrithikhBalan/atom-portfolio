@@ -51,7 +51,7 @@ export function HeroSection() {
             className="lg:col-span-6 flex items-center justify-center"
           >
             <motion.img
-              src="/illustrations/hero-3d.webp?v=2"
+              src="/illustrations/hero-3d.webp?v=3"
               alt="DOVA TECHNOLOGY product engineering illustration"
               width={870}
               height={627}

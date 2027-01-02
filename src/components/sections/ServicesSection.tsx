@@ -10,34 +10,38 @@ import { fadeUp, staggerContainer, defaultViewport } from '@/lib/animations';
 
 export const serviceIconMap: Record<string, LucideIcon> = { Globe, Smartphone, Box, BookOpen };
 
-const cardStyles: Record<string, { bg: string; border: string; img: string; arrow: string; hover: string }> = {
+const cardStyles: Record<string, { bg: string; imgBg: string; border: string; img: string; arrow: string; hover: string }> = {
   'web-and-web-app-development': {
-    bg: 'bg-[#F4F4F5]',
+    bg: 'bg-white',
+    imgBg: 'bg-[#F0F6FF]',
     border: 'border-[#E4E4E7]',
-    img: '/illustrations/web-design.webp?v=2',
-    arrow: 'bg-[#18181B] group-hover:bg-[#27272A]',
-    hover: 'hover:border-[#E4E4E7]',
+    img: '/illustrations/web-design.webp?v=3',
+    arrow: 'bg-[#0A0A0C] group-hover:bg-[#27272A]',
+    hover: 'hover:border-[#0A0A0C]',
   },
   'mobile-application-development': {
-    bg: 'bg-[#F4F4F5]',
+    bg: 'bg-white',
+    imgBg: 'bg-[#FFF3EB]',
     border: 'border-[#E4E4E7]',
-    img: '/illustrations/mobile-app.webp?v=2',
-    arrow: 'bg-[#18181B] group-hover:bg-[#27272A]',
-    hover: 'hover:border-[#A1A1AA]',
+    img: '/illustrations/mobile-app.webp?v=3',
+    arrow: 'bg-[#0A0A0C] group-hover:bg-[#27272A]',
+    hover: 'hover:border-[#0A0A0C]',
   },
   'product-development': {
-    bg: 'bg-[#F4F4F5]',
+    bg: 'bg-white',
+    imgBg: 'bg-[#EEF2FF]',
     border: 'border-[#E4E4E7]',
-    img: '/illustrations/product-dev.webp?v=2',
-    arrow: 'bg-[#18181B] group-hover:bg-[#27272A]',
-    hover: 'hover:border-[#A1A1AA]',
+    img: '/illustrations/product-dev.webp?v=3',
+    arrow: 'bg-[#0A0A0C] group-hover:bg-[#27272A]',
+    hover: 'hover:border-[#0A0A0C]',
   },
   'brochure-design': {
-    bg: 'bg-[#F4F4F5]',
+    bg: 'bg-white',
+    imgBg: 'bg-[#F5F3FF]',
     border: 'border-[#E4E4E7]',
-    img: '/illustrations/brochure.webp?v=2',
-    arrow: 'bg-[#18181B] group-hover:bg-[#0A0A0C]',
-    hover: 'hover:border-[#D4D4D8]',
+    img: '/illustrations/brochure.webp?v=3',
+    arrow: 'bg-[#0A0A0C] group-hover:bg-[#27272A]',
+    hover: 'hover:border-[#0A0A0C]',
   },
 };
 
@@ -114,7 +118,7 @@ export function ServicesSection({
                   className={`group flex flex-col justify-between text-left w-full h-full rounded-3xl border ${st.bg} ${st.border} ${st.hover} p-5 transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_18px_36px_rgba(10,10,12,0.08)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#18181B]`}
                 >
                   <div className="w-full">
-                    <div className="mb-4 rounded-2xl overflow-hidden aspect-square">
+                    <div className={`mb-4 rounded-2xl overflow-hidden aspect-square ${st.imgBg}`}>
                       <img
                         src={st.img}
                         alt={service.title}
@@ -122,8 +126,7 @@ export function ServicesSection({
                         height={600}
                         loading="lazy"
                         decoding="async"
-                        className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
-                        style={{ mixBlendMode: 'multiply' }}
+                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                       />
                     </div>
                     <h3 className="font-heading text-lg font-bold text-[#0A0A0C] leading-snug">

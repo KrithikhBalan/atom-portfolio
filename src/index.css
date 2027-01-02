@@ -4,18 +4,19 @@
 
 @layer base {
   :root {
-    --surface-white: #ffffff;
-    --surface-alabaster: #f7f7f8;
-    --surface-card: #ffffff;
-    --surface-obsidian: #0a0a0c;
-    --ink-primary: #0a0a0c;
-    --ink-secondary: #52525b;
-    --border-hairline: #e4e4e7;
+    --surface-cream: #f6f1e7;
+    --surface-ivory: #fcf9f2;
+    --surface-sand: #ece5d5;
+    --surface-black: #111110;
+    --ink-primary: #111110;
+    --ink-secondary: #4b463f;
+    --border-hairline: #ddd3c0;
+    --accent-orange: #ea580c;
   }
 
   html {
-    background-color: #ffffff;
-    color: #0a0a0c;
+    background-color: #f6f1e7;
+    color: #111110;
     font-family: 'Inter', system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -23,8 +24,8 @@
 
   body {
     overflow-x: hidden;
-    background-color: #ffffff;
-    color: #0a0a0c;
+    background-color: #f6f1e7;
+    color: #111110;
   }
 
   h1,
@@ -42,41 +43,47 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: #f4f4f5;
+    background: #ece5d5;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #d4d4d8;
+    background: #c8beab;
     border-radius: 9999px;
-    border: 2px solid #f4f4f5;
+    border: 2px solid #ece5d5;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #0a0a0c;
+    background: #ea580c;
   }
 }
 
 @layer utilities {
-  /* Architectural Obsidian -> Cool Graphite gradient matching the DOVA TECHNOLOGY logo */
+  /* Soften plain bg-white bands into warm Cream so the whole site shares one Cream + Black + Orange grade */
+  .bg-white {
+    background-color: #f6f1e7;
+  }
+
+  /* Signature Studio Orange gradient on Cream backgrounds */
   .text-gradient-blue {
-    background: linear-gradient(95deg, #0a0a0c 0%, #3f3f46 58%, #71717a 100%);
+    background: linear-gradient(95deg, #c2410c 0%, #ea580c 52%, #f97316 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 
-  /* Pure White -> Cool Silver gradient for dark Obsidian banners */
+  /* Warm luminous Orange -> Amber gradient on dark Jet Black banners */
   .text-gradient-gold {
-    background: linear-gradient(95deg, #ffffff 0%, #d4d4d8 65%, #a1a1aa 100%);
+    background: linear-gradient(95deg, #fdba74 0%, #fb923c 55%, #f97316 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 
+  /* Crisp Warm Ivory cards sitting on Cream */
   .card-corporate {
-    background-color: #ffffff;
-    border: 1px solid #e4e4e7;
-    box-shadow: 0 1px 2px rgba(10, 10, 12, 0.03), 0 8px 24px rgba(10, 10, 12, 0.04);
+    background-color: #fcf9f2;
+    border: 1px solid #ddd3c0;
+    box-shadow: 0 1px 2px rgba(17, 17, 16, 0.04), 0 8px 24px rgba(17, 17, 16, 0.05);
   }
 
   .card-corporate-hover {
@@ -85,8 +92,8 @@
 
   .card-corporate-hover:hover {
     transform: translateY(-3px);
-    border-color: #a1a1aa;
-    box-shadow: 0 8px 22px rgba(10, 10, 12, 0.06), 0 18px 36px rgba(10, 10, 12, 0.08);
+    border-color: #ea580c;
+    box-shadow: 0 8px 22px rgba(17, 17, 16, 0.07), 0 18px 36px rgba(234, 88, 12, 0.13);
   }
 
   .bg-grid-dark {

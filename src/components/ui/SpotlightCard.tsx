@@ -38,7 +38,7 @@ export function SpotlightCard({ children, className = '' }: SpotlightCardProps) 
         style={{
           opacity: 'var(--ms, 0)',
           background:
-            'radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.14), rgba(212, 212, 216, 0.05) 45%, transparent 72%)',
+            'radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(249, 115, 22, 0.24), rgba(234, 88, 12, 0.08) 45%, transparent 72%)',
         }}
       />
       <div className="relative z-10">{children}</div>

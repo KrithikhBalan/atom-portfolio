@@ -152,10 +152,10 @@ export function ContactSection({ selectedService }: ContactSectionProps) {
         >
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-3 mb-3">
-              <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#0A0A0C]">
+              <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#C2410C]">
                 CONTACT US
               </span>
-              <span className="h-px w-8 bg-gradient-to-r from-[#0A0A0C] to-transparent" />
+              <span className="h-px w-8 bg-gradient-to-r from-[#EA580C] to-transparent" />
             </div>
             <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#0A0A0C] leading-[1.15]">
               Let&apos;s Start a <span className="text-gradient-blue">Conversation</span>
@@ -351,7 +351,7 @@ export function ContactSection({ selectedService }: ContactSectionProps) {
 
               <div className="space-y-4 text-sm">
                 <div className="flex items-start gap-3.5">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F4F4F5] border border-[#E4E4E7] text-[#18181B]">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FFF4ED] border border-[#FDBA74] text-[#EA580C]">
                     <Mail className="h-5 w-5" />
                   </div>
                   <div className="min-w-0 flex-1">
@@ -369,7 +369,7 @@ export function ContactSection({ selectedService }: ContactSectionProps) {
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F4F4F5] border border-[#E4E4E7] text-[#18181B]">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FFF4ED] border border-[#FDBA74] text-[#EA580C]">
                     <Phone className="h-5 w-5" />
                   </div>
                   <div>
@@ -379,7 +379,7 @@ export function ContactSection({ selectedService }: ContactSectionProps) {
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F4F4F5] border border-[#E4E4E7] text-[#18181B]">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FFF4ED] border border-[#FDBA74] text-[#EA580C]">
                     <MapPin className="h-5 w-5" />
                   </div>
                   <div>
@@ -389,7 +389,7 @@ export function ContactSection({ selectedService }: ContactSectionProps) {
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F4F4F5] border border-[#E4E4E7] text-[#18181B]">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FFF4ED] border border-[#FDBA74] text-[#EA580C]">
                     <Clock className="h-5 w-5" />
                   </div>
                   <div>
@@ -406,7 +406,7 @@ export function ContactSection({ selectedService }: ContactSectionProps) {
                 const Icon = item.icon;
                 return (
                   <div key={item.title} className="flex items-start gap-3">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#18181B]/25 border border-[#3F3F46]/40 text-[#D4D4D8]">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EA580C]/20 border border-[#F97316]/40 text-[#FB923C]">
                       <Icon className="h-4 w-4" />
                     </div>
                     <div>

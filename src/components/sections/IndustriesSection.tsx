@@ -114,7 +114,7 @@ export function IndustriesSection() {
                 className="flex flex-col justify-between rounded-2xl card-corporate card-corporate-hover p-5 h-full"
               >
                 <div>
-                  <div className="flex h-10 w-10 mb-3 items-center justify-center rounded-xl bg-[#F4F4F5] border border-[#E4E4E7] text-[#0A0A0C]">
+                  <div className="flex h-10 w-10 mb-3 items-center justify-center rounded-xl bg-[#FFF4ED] border border-[#FDBA74] text-[#EA580C]">
                     <Icon className="h-5 w-5" />
                   </div>
                   <h3 className="font-heading text-base font-bold text-[#0A0A0C]">{ind.name}</h3>
@@ -124,7 +124,7 @@ export function IndustriesSection() {
                 <ul className="mt-4 pt-3 border-t border-[#E4E4E7] space-y-1.5">
                   {ind.solutions.slice(0, 2).map((sol) => (
                     <li key={sol} className="flex items-start gap-1.5 text-[11px] text-[#27272A]">
-                      <CheckCircle2 className="h-3 w-3 text-[#18181B] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="h-3 w-3 text-[#EA580C] shrink-0 mt-0.5" />
                       <span>{sol}</span>
                     </li>
                   ))}
@@ -142,8 +142,8 @@ export function IndustriesSection() {
       </div>
 
       {/* Privacy-Safe Monochrome Client Name & Monogram Marquee (no screenshots, URLs, or contact data) */}
-      <div className="mt-14 pt-10 border-t border-[#E4E4E7]">
-        <p className="text-center text-[11px] font-bold uppercase tracking-[0.22em] text-[#52525B] mb-6">
+      <div className="mt-14 pt-10 border-t border-[#DDD3C0]">
+        <p className="text-center text-[11px] font-bold uppercase tracking-[0.22em] text-[#C2410C] mb-6">
           Clients &amp; Organizations
         </p>
         <div className="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
@@ -151,9 +151,9 @@ export function IndustriesSection() {
             {[...clientList, ...clientList].map((client, idx) => (
               <div
                 key={`${client.name}-${idx}`}
-                className="flex shrink-0 items-center gap-3.5 rounded-2xl border border-[#E4E4E7] bg-[#FAFAFA] px-5 py-3.5 transition-colors duration-200 hover:border-[#0A0A0C] hover:bg-white"
+                className="flex shrink-0 items-center gap-3.5 rounded-2xl border border-[#DDD3C0] bg-[#FCF9F2] px-5 py-3.5 transition-colors duration-200 hover:border-[#EA580C] hover:bg-white group"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0A0A0C] font-heading text-xs font-bold tracking-wider text-white">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#111110] font-heading text-xs font-bold tracking-wider text-[#FCF9F2] transition-colors group-hover:bg-[#EA580C]">
                   {client.mark}
                 </span>
                 <div className="min-w-0">

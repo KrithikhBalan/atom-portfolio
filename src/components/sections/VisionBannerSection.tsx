@@ -38,16 +38,16 @@ export function VisionBannerSection() {
                 <circle cx="38" cy="42" r="22" fill="#F4F4F5" />
                 <circle cx="38" cy="42" r="16" fill="#18181B" />
                 <circle cx="38" cy="42" r="10" fill="#FFFFFF" />
-                <circle cx="38" cy="42" r="5" fill="#18181B" />
+                <circle cx="38" cy="42" r="5" fill="#EA580C" />
                 <path
                   d="M40 40L64 16"
-                  stroke="#FFFFFF"
+                  stroke="#FB923C"
                   strokeWidth="3.5"
                   strokeLinecap="round"
                 />
                 <path
                   d="M58 14L66 14L66 22"
-                  stroke="#E4E4E7"
+                  stroke="#FDBA74"
                   strokeWidth="2.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -70,7 +70,7 @@ export function VisionBannerSection() {
             <button
               type="button"
               onClick={() => scrollToSection('contact')}
-              className="group inline-flex items-center gap-2.5 rounded-xl bg-white px-7 py-3.5 text-sm font-semibold text-[#0A0A0C] shadow-[0_8px_24px_rgba(255,255,255,0.16)] hover:bg-[#E4E4E7] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="group inline-flex items-center gap-2.5 rounded-xl bg-[#EA580C] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(234,88,12,0.35)] hover:bg-[#F97316] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FDBA74]"
             >
               <span>Let&apos;s Talk</span>
               <Send className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

@@ -5,46 +5,46 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Pure Obsidian Black & Graphite matching official DOVA TECHNOLOGY logo
+        // Warm Jet Black bookends (pairs naturally with Cream & Orange)
         obsidian: {
-          950: '#050506',
-          900: '#0A0A0C',
-          850: '#121215',
-          800: '#18181B',
-          700: '#27272A',
+          950: '#090908',
+          900: '#111110',
+          850: '#181715',
+          800: '#22201D',
+          700: '#332F2A',
         },
-        // Architectural Pure White & Cool Neutral Zinc surfaces
+        // Warm Architectural Cream surfaces
         alabaster: {
-          50: '#FAFAFA',
-          100: '#F4F4F5',
-          200: '#E4E4E7',
-          300: '#D4D4D8',
+          50: '#FCF9F2',
+          100: '#F6F1E7',
+          200: '#ECE5D5',
+          300: '#DDD3C0',
         },
-        // Crisp monochrome typography scale
+        // Crisp Espresso-Charcoal ink scale
         ink: {
-          950: '#050506',
-          900: '#0A0A0C',
-          700: '#27272A',
-          600: '#52525B',
-          500: '#71717A',
-          400: '#A1A1AA',
+          950: '#090908',
+          900: '#111110',
+          700: '#2E2A25',
+          600: '#4B463F',
+          500: '#70685D',
+          400: '#9A9184',
         },
-        // Restrained graphite/steel aliases (zero loud neon/purple)
+        // Signature Studio Orange accent
         bronze: {
-          50: '#F4F4F5',
-          100: '#E4E4E7',
-          200: '#D4D4D8',
-          400: '#71717A',
-          500: '#27272A',
-          600: '#18181B',
-          700: '#0A0A0C',
+          50: '#FFF4ED',
+          100: '#FFE6D5',
+          200: '#FDBA74',
+          400: '#FB923C',
+          500: '#F97316',
+          600: '#EA580C',
+          700: '#C2410C',
         },
         silver: {
-          100: '#FAFAFA',
-          200: '#E4E4E7',
-          300: '#D4D4D8',
-          400: '#A1A1AA',
-          500: '#71717A',
+          100: '#FCF9F2',
+          200: '#ECE5D5',
+          300: '#D4CBBA',
+          400: '#9A9184',
+          500: '#70685D',
         },
       },
       fontFamily: {
@@ -57,17 +57,17 @@ const config: Config = {
         '4xl': '1.75rem',
       },
       boxShadow: {
-        card: '0 1px 2px rgba(10, 10, 12, 0.04), 0 10px 28px rgba(10, 10, 12, 0.05)',
-        'card-hover': '0 6px 16px rgba(10, 10, 12, 0.06), 0 18px 36px rgba(10, 10, 12, 0.09)',
-        floating: '0 14px 40px rgba(10, 10, 12, 0.07)',
-        'glow-sm': '0 6px 20px rgba(10, 10, 12, 0.16)',
-        'glow-md': '0 10px 28px rgba(10, 10, 12, 0.2)',
-        'glow-lg': '0 20px 48px rgba(10, 10, 12, 0.22)',
-        glass: '0 4px 20px rgba(10, 10, 12, 0.05)',
+        card: '0 1px 2px rgba(17, 17, 16, 0.04), 0 10px 28px rgba(17, 17, 16, 0.06)',
+        'card-hover': '0 8px 22px rgba(17, 17, 16, 0.08), 0 20px 40px rgba(234, 88, 12, 0.12)',
+        floating: '0 14px 40px rgba(17, 17, 16, 0.08)',
+        'glow-sm': '0 6px 20px rgba(234, 88, 12, 0.28)',
+        'glow-md': '0 10px 28px rgba(234, 88, 12, 0.32)',
+        'glow-lg': '0 20px 48px rgba(17, 17, 16, 0.24)',
+        glass: '0 4px 20px rgba(17, 17, 16, 0.06)',
       },
       backgroundImage: {
-        'brand-gradient': 'linear-gradient(95deg, #0A0A0C 0%, #3F3F46 100%)',
-        'cta-gradient': 'linear-gradient(135deg, #0A0A0C 0%, #141418 55%, #232329 100%)',
+        'brand-gradient': 'linear-gradient(95deg, #EA580C 0%, #F97316 55%, #FB923C 100%)',
+        'cta-gradient': 'linear-gradient(135deg, #0E0E0D 0%, #171614 58%, #261C15 100%)',
       },
     },
   },

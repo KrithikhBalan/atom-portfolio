@@ -9,10 +9,10 @@ interface BadgeProps {
 }
 
 const variantClasses: Record<BadgeVariant, string> = {
-  blue: 'bg-[#F4F4F5] text-[#0A0A0C] border-[#E4E4E7]',
-  cyan: 'bg-[#F4F4F5] text-[#27272A] border-[#E4E4E7]',
-  sample: 'bg-[#F4F4F5] text-[#18181B] border-[#E4E4E7]',
-  neutral: 'bg-[#F4F4F5] text-[#52525B] border-[#E4E4E7]',
+  blue: 'bg-[#FFF4ED] text-[#C2410C] border-[#FDBA74]',
+  cyan: 'bg-[#ECE5D5] text-[#111110] border-[#DDD3C0]',
+  sample: 'bg-[#FFF4ED] text-[#C2410C] border-[#FDBA74]',
+  neutral: 'bg-[#F6F1E7] text-[#4B463F] border-[#DDD3C0]',
 };
 
 export function Badge({ children, variant = 'blue', className = '' }: BadgeProps) {

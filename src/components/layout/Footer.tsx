@@ -154,12 +154,12 @@ export function Footer({ onOpenService }: FooterProps) {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="Work email address"
-                      className="w-full rounded-lg bg-white/[0.06] border border-white/15 px-3.5 py-2 text-xs text-white placeholder:text-[#A1A1AA] focus:outline-none focus:border-white"
+                      className="w-full rounded-lg bg-white/[0.06] border border-white/15 px-3.5 py-2 text-xs text-white placeholder:text-[#A1A1AA] focus:outline-none focus:border-[#EA580C]"
                     />
                     <button
                       type="submit"
                       aria-label="Subscribe to newsletter"
-                      className="inline-flex shrink-0 items-center justify-center rounded-lg bg-[#18181B] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0A0A0C] transition-colors"
+                      className="inline-flex shrink-0 items-center justify-center rounded-lg bg-[#EA580C] px-4 py-2 text-xs font-semibold text-white hover:bg-[#F97316] transition-colors"
                     >
                       <Send className="h-3.5 w-3.5" />
                     </button>

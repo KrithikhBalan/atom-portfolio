@@ -12,36 +12,36 @@ export const serviceIconMap: Record<string, LucideIcon> = { Globe, Smartphone, B
 
 const cardStyles: Record<string, { bg: string; imgBg: string; border: string; img: string; arrow: string; hover: string }> = {
   'web-and-web-app-development': {
-    bg: 'bg-white',
+    bg: 'bg-[#FCF9F2]',
     imgBg: 'bg-[#F0F6FF]',
-    border: 'border-[#E4E4E7]',
+    border: 'border-[#DDD3C0]',
     img: '/illustrations/web-design.webp?v=3',
-    arrow: 'bg-[#0A0A0C] group-hover:bg-[#27272A]',
-    hover: 'hover:border-[#0A0A0C]',
+    arrow: 'bg-[#111110] group-hover:bg-[#EA580C]',
+    hover: 'hover:border-[#EA580C]',
   },
   'mobile-application-development': {
-    bg: 'bg-white',
+    bg: 'bg-[#FCF9F2]',
     imgBg: 'bg-[#FFF3EB]',
-    border: 'border-[#E4E4E7]',
+    border: 'border-[#DDD3C0]',
     img: '/illustrations/mobile-app.webp?v=3',
-    arrow: 'bg-[#0A0A0C] group-hover:bg-[#27272A]',
-    hover: 'hover:border-[#0A0A0C]',
+    arrow: 'bg-[#111110] group-hover:bg-[#EA580C]',
+    hover: 'hover:border-[#EA580C]',
   },
   'product-development': {
-    bg: 'bg-white',
+    bg: 'bg-[#FCF9F2]',
     imgBg: 'bg-[#EEF2FF]',
-    border: 'border-[#E4E4E7]',
+    border: 'border-[#DDD3C0]',
     img: '/illustrations/product-dev.webp?v=3',
-    arrow: 'bg-[#0A0A0C] group-hover:bg-[#27272A]',
-    hover: 'hover:border-[#0A0A0C]',
+    arrow: 'bg-[#111110] group-hover:bg-[#EA580C]',
+    hover: 'hover:border-[#EA580C]',
   },
   'brochure-design': {
-    bg: 'bg-white',
+    bg: 'bg-[#FCF9F2]',
     imgBg: 'bg-[#F5F3FF]',
-    border: 'border-[#E4E4E7]',
+    border: 'border-[#DDD3C0]',
     img: '/illustrations/brochure.webp?v=3',
-    arrow: 'bg-[#0A0A0C] group-hover:bg-[#27272A]',
-    hover: 'hover:border-[#0A0A0C]',
+    arrow: 'bg-[#111110] group-hover:bg-[#EA580C]',
+    hover: 'hover:border-[#EA580C]',
   },
 };
 
@@ -82,13 +82,13 @@ export function ServicesSection({
           <div className="flex items-center justify-center gap-4">
             <span className="hidden sm:inline-flex items-center gap-1.5">
               <span className="h-px w-12 bg-[#0A0A0C]/25" />
-              <span className="h-1.5 w-1.5 rounded-full bg-[#18181B]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#EA580C]" />
             </span>
-            <h2 className="font-heading text-3xl sm:text-[2.25rem] font-extrabold text-[#0A0A0C]">
+            <h2 className="font-heading text-3xl sm:text-[2.25rem] font-extrabold text-[#111110]">
               What We Do
             </h2>
             <span className="hidden sm:inline-flex items-center gap-1.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#18181B]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#111110]" />
               <span className="h-px w-12 bg-[#0A0A0C]/25" />
             </span>
           </div>

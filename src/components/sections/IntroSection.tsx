@@ -66,10 +66,10 @@ export function IntroSection() {
             className="lg:col-span-6 space-y-5"
           >
             <div className="inline-flex items-center gap-3">
-              <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#0A0A0C]">
+              <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#C2410C]">
                 ABOUT DOVA TECHNOLOGY
               </span>
-              <span className="h-px w-8 bg-gradient-to-r from-[#0A0A0C] to-transparent" />
+              <span className="h-px w-8 bg-gradient-to-r from-[#EA580C] to-transparent" />
             </div>
 
             <h2 className="font-heading text-3xl sm:text-4xl lg:text-[2.5rem] font-extrabold text-[#0A0A0C] leading-[1.15]">
@@ -90,7 +90,7 @@ export function IntroSection() {
                 'Responsive, security-conscious builds designed to scale cleanly',
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
-                  <CheckCircle2 className="h-4 w-4 text-[#18181B] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="h-4 w-4 text-[#EA580C] shrink-0 mt-0.5" />
                   <span>{item}</span>
                 </li>
               ))}

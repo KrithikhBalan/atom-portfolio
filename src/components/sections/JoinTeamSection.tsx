@@ -53,13 +53,13 @@ export function JoinTeamSection() {
           <SpotlightCard className="rounded-3xl bg-cta-gradient border border-[#27272A] p-7 sm:p-10 lg:p-12 text-white shadow-glow-lg">
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-transparent via-[#A1A1AA] to-transparent"
+            className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-transparent via-[#EA580C] to-transparent"
           />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-7 space-y-5">
               <div className="inline-flex items-center gap-3">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#E4E4E7]">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#FB923C]">
                   JOIN OUR TEAM
                 </span>
                 <span className="h-px w-8 bg-white/25" />
@@ -81,7 +81,7 @@ export function JoinTeamSection() {
                   <ul className="space-y-1.5">
                     {role.responsibilities.map((r) => (
                       <li key={r} className="flex items-start gap-2">
-                        <CheckCircle2 className="h-3.5 w-3.5 text-[#D4D4D8] shrink-0 mt-1" />
+                        <CheckCircle2 className="h-3.5 w-3.5 text-[#FB923C] shrink-0 mt-1" />
                         <span>{r}</span>
                       </li>
                     ))}
@@ -92,7 +92,7 @@ export function JoinTeamSection() {
                   <ul className="space-y-1.5">
                     {role.requirements.map((r) => (
                       <li key={r} className="flex items-start gap-2">
-                        <CheckCircle2 className="h-3.5 w-3.5 text-[#D4D4D8] shrink-0 mt-1" />
+                        <CheckCircle2 className="h-3.5 w-3.5 text-[#FB923C] shrink-0 mt-1" />
                         <span>{r}</span>
                       </li>
                     ))}
@@ -121,7 +121,7 @@ export function JoinTeamSection() {
                   key={h.title}
                   className="rounded-2xl bg-white/[0.05] border border-white/10 p-5 space-y-2"
                 >
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#18181B]/25 border border-[#3F3F46]/40 text-[#D4D4D8]">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EA580C]/20 border border-[#F97316]/40 text-[#FB923C]">
                     <Sparkles className="h-4 w-4" />
                   </div>
                   <h3 className="font-heading text-sm font-semibold text-white">{h.title}</h3>

@@ -145,10 +145,10 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-40 h-[68px] flex items-center bg-white border-b transition-[box-shadow,border-color] duration-150 ${
+      className={`fixed top-0 inset-x-0 z-40 h-[68px] flex items-center bg-[#F6F1E7] border-b transition-[box-shadow,border-color] duration-150 ${
         scrolled
-          ? 'border-[#E4E4E7] shadow-[0_4px_18px_rgba(10,10,12,0.06)]'
-          : 'border-[#EEF1FA] shadow-none'
+          ? 'border-[#DDD3C0] shadow-[0_4px_18px_rgba(17,17,16,0.06)]'
+          : 'border-[#E6DEC9] shadow-none'
       }`}
     >
       <div className="mx-auto w-full flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
@@ -187,11 +187,11 @@ export function Navbar() {
             );
           })}
 
-          {/* Single GPU-composited sliding underline (origin-left, 1px wide scaled via scaleX) */}
+          {/* Single GPU-composited sliding underline — crisp Studio Orange */}
           <span
             ref={barRef}
             aria-hidden="true"
-            className="pointer-events-none absolute left-0 bottom-0 h-[2.5px] w-px origin-left rounded-full bg-gradient-to-r from-[#0A0A0C] to-[#52525B] will-change-transform"
+            className="pointer-events-none absolute left-0 bottom-0 h-[2.5px] w-px origin-left rounded-full bg-gradient-to-r from-[#EA580C] to-[#F97316] will-change-transform"
             style={{
               opacity: 0,
               transform: 'translate3d(0, 0, 0) scaleX(0)',
@@ -204,10 +204,10 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => handleNavClick('#contact')}
-            className={`hidden sm:inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs sm:text-[13.5px] font-semibold text-white transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#18181B] ${
+            className={`hidden sm:inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs sm:text-[13.5px] font-semibold text-white transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C] ${
               activeId === 'contact'
-                ? 'bg-[#0A0A0C] shadow-card'
-                : 'bg-gradient-to-r from-[#0A0A0C] to-[#27272A] shadow-[0_6px_18px_rgba(10,10,12,0.18)] hover:from-[#0A0A0C] hover:to-[#27272A]'
+                ? 'bg-[#EA580C] shadow-[0_6px_18px_rgba(234,88,12,0.28)]'
+                : 'bg-[#111110] shadow-[0_6px_18px_rgba(17,17,16,0.16)] hover:bg-[#EA580C]'
             }`}
           >
             <span>Start a Project</span>

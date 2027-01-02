@@ -1,12 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <defs>
-    <linearGradient id="dova-grad" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#6D4AFF"/>
-      <stop offset="55%" stop-color="#3B82F6"/>
-      <stop offset="100%" stop-color="#1E88C8"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="16" fill="#0B1033"/>
-  <path d="M18 46L32 16L46 46" stroke="url(#dova-grad)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="32" cy="40" r="3.5" fill="#FFFFFF"/>
+  <rect width="64" height="64" rx="15" fill="#0B1033"/>
+  <path
+    d="M14 42V22H23C30.2 22 33.4 25.6 33.4 30.8C33.4 31.6 33.2 32.3 33 33"
+    stroke="#FFFFFF"
+    stroke-width="3.2"
+    stroke-linecap="square"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M14 42H23.2C27.5 42 30.5 39.8 32.6 35.8L40 22L50 42"
+    stroke="#FFFFFF"
+    stroke-width="3.2"
+    stroke-linecap="square"
+    stroke-linejoin="miter"
+  />
 </svg>

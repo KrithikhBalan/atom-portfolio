@@ -50,7 +50,7 @@ export function IndustriesSection() {
   return (
     <section
       id="industries"
-      className="relative scroll-mt-20 bg-white py-16 sm:py-20 border-b border-alabaster-300"
+      className="relative scroll-mt-20 bg-white py-16 sm:py-20 border-b border-[#E6EAF5]"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
@@ -72,8 +72,8 @@ export function IndustriesSection() {
                   onClick={() => setActiveSector(tab)}
                   className={`rounded-full px-3.5 py-1.5 text-xs font-medium border transition-colors ${
                     active
-                      ? 'bg-obsidian-900 text-white border-obsidian-900'
-                      : 'bg-alabaster-50 text-ink-600 border-alabaster-300 hover:border-[#B5841F] hover:text-ink-950'
+                      ? 'bg-[#0B1033] text-white border-[#0B1033]'
+                      : 'bg-[#F4F6FD] text-[#4E5775] border-[#DCE2F2] hover:border-[#6D4AFF] hover:text-[#0B1033]'
                   }`}
                 >
                   {tab === 'All' ? 'All Sectors (10)' : tab}
@@ -100,7 +100,7 @@ export function IndustriesSection() {
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-bronze-50 border border-bronze-200 text-[#8C6310]">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F3F0FF] border border-[#DDD6FE] text-[#6D4AFF]">
                       <Icon className="h-5 w-5" />
                     </div>
                   </div>
@@ -115,7 +115,7 @@ export function IndustriesSection() {
                 <ul className="mt-4 pt-3 border-t border-alabaster-200 space-y-1.5">
                   {industry.solutions.slice(0, 2).map((sol) => (
                     <li key={sol} className="flex items-start gap-1.5 text-[11px] text-ink-700">
-                      <CheckCircle2 className="h-3 w-3 text-[#8C6310] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="h-3 w-3 text-[#2E6BE6] shrink-0 mt-0.5" />
                       <span>{sol}</span>
                     </li>
                   ))}

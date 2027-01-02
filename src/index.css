@@ -4,20 +4,20 @@
 
 @layer base {
   :root {
-    --surface-white: #faf6ee;
-    --surface-alabaster: #f2ece0;
-    --surface-card: #fffdf8;
-    --surface-obsidian: #16130e;
-    --ink-primary: #1c1812;
-    --ink-secondary: #4f473c;
-    --border-hairline: #dcd1bc;
-    --bronze-accent: #946611;
-    --gold-highlight: #d9a438;
+    --surface-white: #ffffff;
+    --surface-alabaster: #f4f6fd;
+    --surface-card: #ffffff;
+    --surface-obsidian: #0b1033;
+    --ink-primary: #0b1033;
+    --ink-secondary: #4e5775;
+    --border-hairline: #dce2f2;
+    --violet-accent: #6d4aff;
+    --cobalt-accent: #2e6be6;
   }
 
   html {
-    background-color: #faf6ee;
-    color: #1c1812;
+    background-color: #ffffff;
+    color: #0b1033;
     font-family: 'Inter', system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -25,8 +25,8 @@
 
   body {
     overflow-x: hidden;
-    background-color: #faf6ee;
-    color: #1c1812;
+    background-color: #ffffff;
+    color: #0b1033;
   }
 
   h1,
@@ -36,113 +36,67 @@
   h5,
   h6 {
     font-family: 'Poppins', 'Inter', system-ui, sans-serif;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
   }
 
-  /* Warm sandstone scrollbar matching Hero entrance palette */
+  /* Crisp light scrollbar matching white + violet theme */
   ::-webkit-scrollbar {
     width: 9px;
   }
 
   ::-webkit-scrollbar-track {
-    background: #efe8d9;
+    background: #f4f6fd;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #c7b89c;
+    background: #c7d0eb;
     border-radius: 9999px;
-    border: 2px solid #efe8d9;
+    border: 2px solid #f4f6fd;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #946611;
+    background: #6d4aff;
   }
 }
 
 @layer utilities {
-
-  /* Soften stark bg-white sections into sunlit warm ivory so Hero & body share ONE color grade */
-  .bg-white {
-    background-color: #faf6ee;
-  }
-
-  /* High-contrast antique bronze gradient for warm travertine corporate sections */
+  /* Signature indigo -> royal blue -> sky teal gradient text */
   .text-gradient-blue {
-    background: linear-gradient(95deg, #8a5c0d 0%, #b8821d 60%, #7a5009 100%);
+    background: linear-gradient(95deg, #6d4aff 0%, #3b6ff5 52%, #1e88c8 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 
-  /* Luminous champagne gold gradient for dark Hero / PageHero / Footer / CTA */
+  /* Luminous sky-cyan gradient for dark midnight-navy banners */
   .text-gradient-gold {
-    background: linear-gradient(95deg, #fae6b4 0%, #eab952 50%, #cb9424 100%);
+    background: linear-gradient(95deg, #a5b4fc 0%, #60a5fa 55%, #38bdf8 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 
-  /* Warm elevated sunlit ivory corporate card */
+  /* Clean crisp white corporate card */
   .card-corporate {
-    background-color: #fffdf8;
-    border: 1px solid #dfd4be;
-    box-shadow: 0 1px 3px rgba(28, 24, 18, 0.04), 0 10px 26px rgba(28, 24, 18, 0.05);
+    background-color: #ffffff;
+    border: 1px solid #e4e9f5;
+    box-shadow: 0 2px 6px rgba(11, 16, 51, 0.03), 0 12px 30px rgba(11, 16, 51, 0.05);
   }
 
   .card-corporate-hover {
-    transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
   }
 
   .card-corporate-hover:hover {
-    border-color: #c99d42;
-    box-shadow: 0 6px 14px rgba(28, 24, 18, 0.06), 0 20px 38px rgba(148, 102, 17, 0.11);
-    transform: translateY(-2px);
-  }
-
-  .bg-grid-subtle {
-    background-image:
-      linear-gradient(to right, rgba(148, 102, 17, 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(148, 102, 17, 0.05) 1px, transparent 1px);
-    background-size: 48px 48px;
+    transform: translateY(-4px);
+    border-color: #c4b5fd;
+    box-shadow: 0 10px 26px rgba(11, 16, 51, 0.07), 0 20px 44px rgba(109, 74, 255, 0.12);
   }
 
   .bg-grid-dark {
     background-image:
-      linear-gradient(to right, rgba(217, 164, 56, 0.07) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(217, 164, 56, 0.07) 1px, transparent 1px);
-    background-size: 48px 48px;
-  }
-}
-
-@keyframes marqueeScroll {
-  0% {
-    transform: translateX(0%);
-  }
-
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-marquee {
-  animation: marqueeScroll 34s linear infinite;
-  will-change: transform;
-}
-
-.animate-marquee-slow {
-  animation: marqueeScroll 44s linear infinite;
-  will-change: transform;
-}
-
-.marquee-wrapper:hover .animate-marquee,
-.marquee-wrapper:hover .animate-marquee-slow {
-  animation-play-state: paused;
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-  .animate-marquee,
-  .animate-marquee-slow {
-    animation: none !important;
+      linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
   }
 }

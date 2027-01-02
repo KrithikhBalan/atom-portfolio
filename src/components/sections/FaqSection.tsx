@@ -37,7 +37,7 @@ export function FaqSection() {
   return (
     <section
       id="faq"
-      className="relative scroll-mt-20 bg-white py-16 sm:py-20 border-b border-alabaster-300"
+      className="relative scroll-mt-20 bg-white py-16 sm:py-20 border-b border-[#E6EAF5]"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
@@ -49,10 +49,10 @@ export function FaqSection() {
             className="lg:col-span-5 space-y-5 lg:sticky lg:top-28"
           >
             <div className="inline-flex items-center gap-3">
-              <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#8C6310]">
+              <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#5436E8]">
                 COMMON QUESTIONS
               </span>
-              <span className="h-px w-8 bg-gradient-to-r from-[#B5841F] to-transparent" />
+              <span className="h-px w-8 bg-gradient-to-r from-[#6D4AFF] to-transparent" />
             </div>
 
             <h2 className="font-heading text-3xl sm:text-4xl font-bold text-ink-900 leading-[1.15]">

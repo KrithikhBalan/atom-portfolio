@@ -18,17 +18,17 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    'bg-obsidian-900 text-white hover:bg-[#8C6310] border border-obsidian-900 hover:border-[#8C6310] shadow-card',
+    'bg-[#0B1033] text-white hover:bg-[#5436E8] border border-[#0B1033] hover:border-[#5436E8] shadow-card',
   gold:
-    'bg-[#D9A438] text-obsidian-950 font-semibold hover:bg-[#F0C665] border border-[#E6BF67]/40 shadow-[0_6px_22px_rgba(217,164,56,0.3)]',
+    'bg-[#6D4AFF] text-white font-semibold hover:bg-[#5436E8] border border-[#6D4AFF] shadow-glow-sm',
   white:
-    'bg-white text-obsidian-950 hover:bg-alabaster-100 shadow-card font-semibold border border-white',
+    'bg-white text-[#0B1033] hover:bg-[#F4F6FD] shadow-card font-semibold border border-white',
   secondary:
-    'bg-white text-ink-900 border border-alabaster-300 hover:border-[#B5841F] hover:text-[#8C6310] hover:bg-bronze-50/60',
+    'bg-white text-[#0B1033] border border-[#DCE2F2] hover:border-[#6D4AFF] hover:text-[#5436E8] hover:bg-[#F3F0FF]/50',
   heroOutline:
-    'bg-white/10 text-white border border-white/30 hover:border-[#E6BF67] hover:bg-white/15',
+    'bg-white text-[#0B1033] border border-[#DCE2F2] hover:border-[#6D4AFF] hover:text-[#5436E8] shadow-sm',
   ghost:
-    'bg-transparent text-ink-700 hover:text-ink-950 hover:bg-alabaster-100',
+    'bg-transparent text-[#4E5775] hover:text-[#0B1033] hover:bg-[#F4F6FD]',
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
@@ -51,7 +51,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
   },
   ref
 ) {
-  const baseClasses = `inline-flex items-center justify-center gap-2 rounded-full font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B5841F] focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none ${variantClasses[variant]} ${sizeClasses[size]} ${className}`;
+  const baseClasses = `inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6D4AFF] focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none ${variantClasses[variant]} ${sizeClasses[size]} ${className}`;
 
   const content = (
     <>

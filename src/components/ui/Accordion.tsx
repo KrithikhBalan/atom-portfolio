@@ -23,19 +23,19 @@ export function Accordion({ items }: AccordionProps) {
             key={item.question}
             className={`rounded-2xl border transition-colors ${
               isOpen
-                ? 'bg-white border-[#C7A04A] shadow-card'
-                : 'bg-alabaster-50 border-alabaster-300 hover:border-[#C7A04A]/60'
+                ? 'bg-white border-[#6D4AFF] shadow-card'
+                : 'bg-[#F8FAFF] border-[#DCE2F2] hover:border-[#C4B5FD]'
             }`}
           >
             <button
               type="button"
               onClick={() => setOpenIndex(isOpen ? null : idx)}
               aria-expanded={isOpen}
-              className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-heading text-sm sm:text-base font-semibold text-ink-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B5841F] rounded-2xl"
+              className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-heading text-sm sm:text-base font-semibold text-[#0B1033] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6D4AFF] rounded-2xl"
             >
               <span>{item.question}</span>
               <ChevronDown
-                className={`h-5 w-5 shrink-0 text-[#8C6310] transition-transform duration-300 ${
+                className={`h-5 w-5 shrink-0 text-[#6D4AFF] transition-transform duration-300 ${
                   isOpen ? 'rotate-180' : ''
                 }`}
               />

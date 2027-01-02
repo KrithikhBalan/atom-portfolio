@@ -64,7 +64,7 @@ export function Modal({
                 type="button"
                 onClick={onClose}
                 aria-label="Close modal"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-alabaster-300 bg-alabaster-100 text-ink-700 hover:bg-alabaster-200 hover:text-ink-950 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B5841F]"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#DCE2F2] bg-[#F4F6FD] text-[#4E5775] hover:bg-[#EAEEFA] hover:text-[#0B1033] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6D4AFF]"
               >
                 <X className="h-4 w-4" />
               </button>

@@ -35,7 +35,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
     if (this.state.hasError) {
       return (
         <section className="min-h-[70vh] flex flex-col items-center justify-center px-6 py-28 text-center bg-alabaster-100">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8C6310] mb-3">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#5436E8] mb-3">
             Navigation Error
           </p>
           <h1 className="font-heading text-3xl font-bold text-ink-900">
@@ -48,14 +48,14 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
             <Link
               to="/"
               onClick={this.handleReset}
-              className="inline-flex items-center justify-center rounded-full bg-obsidian-900 px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#8C6310] transition-colors"
+              className="inline-flex items-center justify-center rounded-full bg-[#0B1033] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#5436E8] transition-colors"
             >
               Back to Home
             </Link>
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="inline-flex items-center justify-center rounded-full border border-alabaster-300 bg-white px-6 py-2.5 text-sm font-semibold text-ink-900 hover:border-[#B5841F] transition-colors"
+              className="inline-flex items-center justify-center rounded-full border border-[#DCE2F2] bg-white px-6 py-2.5 text-sm font-semibold text-[#0B1033] hover:border-[#6D4AFF] transition-colors"
             >
               Reload Page
             </button>

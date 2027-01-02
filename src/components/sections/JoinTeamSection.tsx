@@ -60,7 +60,7 @@ export function JoinTeamSection() {
   return (
     <section
       id="internship"
-      className="relative scroll-mt-20 bg-alabaster-100 py-16 sm:py-20 border-b border-alabaster-300"
+      className="relative scroll-mt-20 bg-[#F8FAFF] py-16 sm:py-20 border-b border-[#E6EAF5]"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -72,14 +72,14 @@ export function JoinTeamSection() {
         >
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-transparent via-[#D9A438] to-transparent"
+            className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-transparent via-[#6D4AFF] to-transparent"
           />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             {/* Left: Main 6-Month Internship Details */}
             <div className="lg:col-span-7 space-y-5">
               <div className="inline-flex items-center gap-3">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#E6BF67]">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#93C5FD]">
                   JOIN OUR TEAM
                 </span>
                 <span className="h-px w-8 bg-white/25" />
@@ -95,13 +95,13 @@ export function JoinTeamSection() {
 
               <div className="flex flex-wrap gap-2.5 text-xs">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.08] border border-white/15 px-3.5 py-1.5 text-[#FEF3C7]">
-                  <Clock className="h-3.5 w-3.5 text-[#E6BF67]" /> Duration: 6 Months
+                  <Clock className="h-3.5 w-3.5 text-[#93C5FD]" /> Duration: 6 Months
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.08] border border-white/15 px-3.5 py-1.5 text-[#FEF3C7]">
-                  <MapPin className="h-3.5 w-3.5 text-[#E6BF67]" /> {internship.location}
+                  <MapPin className="h-3.5 w-3.5 text-[#93C5FD]" /> {internship.location}
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.08] border border-white/15 px-3.5 py-1.5 text-[#FEF3C7]">
-                  <GraduationCap className="h-3.5 w-3.5 text-[#E6BF67]" /> Intern Only
+                  <GraduationCap className="h-3.5 w-3.5 text-[#93C5FD]" /> Intern Only
                 </span>
               </div>
 
@@ -113,7 +113,7 @@ export function JoinTeamSection() {
                   <ul className="space-y-1.5">
                     {internship.responsibilities.map((r) => (
                       <li key={r} className="flex items-start gap-2">
-                        <CheckCircle2 className="h-3.5 w-3.5 text-[#E6BF67] shrink-0 mt-1" />
+                        <CheckCircle2 className="h-3.5 w-3.5 text-[#60A5FA] shrink-0 mt-1" />
                         <span>{r}</span>
                       </li>
                     ))}
@@ -124,7 +124,7 @@ export function JoinTeamSection() {
                   <ul className="space-y-1.5">
                     {internship.requirements.map((r) => (
                       <li key={r} className="flex items-start gap-2">
-                        <CheckCircle2 className="h-3.5 w-3.5 text-[#E6BF67] shrink-0 mt-1" />
+                        <CheckCircle2 className="h-3.5 w-3.5 text-[#60A5FA] shrink-0 mt-1" />
                         <span>{r}</span>
                       </li>
                     ))}
@@ -152,7 +152,7 @@ export function JoinTeamSection() {
                   key={b.title}
                   className="rounded-2xl bg-white/[0.05] border border-white/10 p-5 space-y-2"
                 >
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#D9A438]/15 border border-[#D9A438]/30 text-[#F0C665]">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#6D4AFF]/25 border border-[#7C5CFF]/40 text-[#C4B5FD]">
                     <Sparkles className="h-4 w-4" />
                   </div>
                   <h3 className="font-heading text-sm font-semibold text-white">{b.title}</h3>
@@ -172,14 +172,14 @@ export function JoinTeamSection() {
       >
         {submitted ? (
           <div className="py-6 text-center space-y-4">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-bronze-50 border border-bronze-200 text-[#8C6310]">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#F3F0FF] border border-[#DDD6FE] text-[#6D4AFF]">
               <CheckCircle2 className="h-7 w-7" />
             </div>
             <h4 className="font-heading text-xl font-bold text-ink-900">Application Recorded</h4>
             <p className="text-sm text-ink-600 max-w-md mx-auto">
               Thank you for applying for the 6-Month Internship at ATOM AI TECH! You can also email
               your resume or portfolio directly to{' '}
-              <a href={`mailto:${siteConfig.contact.email}`} className="text-[#8C6310] underline">
+              <a href={`mailto:${siteConfig.contact.email}`} className="text-[#5436E8] underline">
                 {siteConfig.contact.email}
               </a>
               .
@@ -191,7 +191,7 @@ export function JoinTeamSection() {
         ) : (
           <form onSubmit={handleApplySubmit} className="space-y-4" noValidate>
             <div className="flex items-center gap-2 rounded-xl bg-alabaster-100 border border-alabaster-300 px-4 py-2.5 text-xs text-ink-600">
-              <Briefcase className="h-4 w-4 text-[#8C6310]" />
+              <Briefcase className="h-4 w-4 text-[#6D4AFF]" />
               <span>
                 Program: <strong className="text-ink-900">{internship.title}</strong> (
                 {internship.location})

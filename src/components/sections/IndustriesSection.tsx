@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Badge } from '@/components/ui/Badge';
+import { Modal } from '@/components/ui/Modal';
 import { industriesData, type IndustryItem } from '@/data/industries';
 import { fadeUp, staggerContainer } from '@/lib/animations';
 
@@ -39,19 +40,59 @@ const sectorTabs = [
   'Operations & Innovation',
 ] as const;
 
-const clientSlots = [
-  'Client Partner 01',
-  'Client Partner 02',
-  'Client Partner 03',
-  'Client Partner 04',
-  'Client Partner 05',
-  'Client Partner 06',
-  'Client Partner 07',
-  'Client Partner 08',
+interface ClientProject {
+  name: string;
+  category: string;
+  image: string;
+}
+
+const clientProjects: ClientProject[] = [
+  {
+    name: 'Apoorvaa Furniture & Interior',
+    category: 'Web Application',
+    image: '/clients/apoorvaa.webp',
+  },
+  {
+    name: 'ATOM India - Precision Instrumentation',
+    category: 'Web & Industrial Application',
+    image: '/clients/atom-india.webp',
+  },
+  {
+    name: 'TecFind Project',
+    category: 'Mobile & Web Application',
+    image: '/clients/tecfind.webp',
+  },
+  {
+    name: 'EVAARA',
+    category: 'E-Commerce Web Application',
+    image: '/clients/evaara.webp',
+  },
+  {
+    name: 'OceanFresh',
+    category: 'Seafood E-Commerce',
+    image: '/clients/oceanfresh.webp',
+  },
+  {
+    name: 'MSIR India - Precision Calibration',
+    category: 'Industrial Calibration Web App',
+    image: '/clients/msir-india.webp',
+  },
+  {
+    name: 'Reva Calibration Laboratories',
+    category: 'Industrial Calibration Web App',
+    image: '/clients/reva-calibration.webp',
+  },
+  {
+    name: 'Reva Phoenix Labs & Consultants',
+    category: 'Consulting & Auditing Portal',
+    image: '/clients/reva-phoenix.webp',
+  },
 ];
 
 export function IndustriesSection() {
   const [activeSector, setActiveSector] = useState<string>('All');
+  const [previewClient, setPreviewClient] = useState<ClientProject | null>(null);
+
   const filtered =
     activeSector === 'All'
       ? industriesData
@@ -133,27 +174,68 @@ export function IndustriesSection() {
         </motion.div>
       </div>
 
-      {/* Smooth Infinite Horizontal Client Placeholder Marquee */}
-      <div className="mt-14 pt-8 border-t border-[#EAEEFA]">
-        <p className="text-center text-[11px] font-bold uppercase tracking-[0.2em] text-[#6A7390] mb-5">
-          Clients &amp; Partners &middot; Placeholder Logos (To Be Updated)
+      {/* Smooth Infinite Horizontal Real Client Showcase Marquee (hover pauses, click previews) */}
+      <div className="mt-14 pt-10 border-t border-[#EAEEFA]">
+        <p className="text-center text-[11px] font-bold uppercase tracking-[0.22em] text-[#5436E8] mb-6">
+          Clients &amp; Delivered Projects
         </p>
-        <div className="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+        <div className="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
           <div className="animate-marquee gap-5 pr-5">
-            {[...clientSlots, ...clientSlots].map((label, idx) => (
-              <div
-                key={`${label}-${idx}`}
-                className="flex shrink-0 items-center gap-3 rounded-xl border border-dashed border-[#CBD5E1] bg-[#F8FAFF] px-6 py-3.5 text-xs font-semibold text-[#4E5775]"
+            {[...clientProjects, ...clientProjects].map((client, idx) => (
+              <button
+                key={`${client.name}-${idx}`}
+                type="button"
+                onClick={() => setPreviewClient(client)}
+                className="group flex w-[260px] shrink-0 flex-col overflow-hidden rounded-2xl border border-[#E2E7F5] bg-white text-left shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-[#C4B5FD] hover:shadow-card-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6D4AFF]"
               >
-                <span className="h-7 w-7 rounded-lg bg-[#E7E0FF] text-[#5436E8] flex items-center justify-center font-heading text-[11px] font-bold">
-                  {(idx % clientSlots.length) + 1}
-                </span>
-                <span className="whitespace-nowrap tracking-wide">{label}</span>
-              </div>
+                <div className="aspect-[16/10] w-full overflow-hidden bg-[#F4F6FD]">
+                  <img
+                    src={client.image}
+                    alt={`${client.name} preview`}
+                    width={480}
+                    height={300}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                  />
+                </div>
+                <div className="p-3.5">
+                  <p className="font-heading text-xs font-bold text-[#0B1033] truncate">
+                    {client.name}
+                  </p>
+                  <p className="mt-0.5 text-[11px] text-[#5B6482] truncate">
+                    {client.category}
+                  </p>
+                </div>
+              </button>
             ))}
           </div>
         </div>
       </div>
+
+      {/* Inline Client Preview Modal (zero page jump!) */}
+      <Modal
+        isOpen={Boolean(previewClient)}
+        onClose={() => setPreviewClient(null)}
+        title={previewClient?.name}
+        maxWidthClass="max-w-2xl"
+      >
+        {previewClient && (
+          <div className="space-y-4">
+            <div className="overflow-hidden rounded-2xl border border-[#DCE2F2] bg-[#F4F6FD]">
+              <img
+                src={previewClient.image}
+                alt={`${previewClient.name} preview`}
+                className="w-full h-auto object-cover"
+              />
+            </div>
+            <div className="flex items-center justify-between gap-3">
+              <Badge variant="blue">{previewClient.category}</Badge>
+              <span className="text-xs text-[#6A7390]">Client Showcase</span>
+            </div>
+          </div>
+        )}
+      </Modal>
     </section>
   );
 }

@@ -168,7 +168,7 @@ export function Footer() {
               ))}
               <li>
                 <Link to="/services" className="text-[#E6BF67] font-medium hover:underline">
-                  View all 11 services →
+                  View all {servicesData.length} services →
                 </Link>
               </li>
             </ul>

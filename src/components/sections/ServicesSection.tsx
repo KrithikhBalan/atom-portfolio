@@ -20,7 +20,7 @@ import {
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Button } from '@/components/ui/Button';
 import { servicesData, type ServiceItem } from '@/data/services';
-import { fadeUp, staggerContainer, defaultViewport } from '@/lib/animations';
+import { fadeUp, staggerContainer } from '@/lib/animations';
 
 export const serviceIconMap: Record<ServiceItem['iconName'], LucideIcon> = {
   Code2,
@@ -37,27 +37,14 @@ export const serviceIconMap: Record<ServiceItem['iconName'], LucideIcon> = {
 };
 
 const GROUPS = [
-  { id: 'all', label: 'All Services (11)' },
-  { id: 'Engineering', label: 'Engineering' },
-  { id: 'Product & Design', label: 'Design & Creative' },
-  { id: 'Growth & Media', label: 'Marketing & Solutions' },
+  { id: 'all', label: 'All Services (5)' },
+  { id: 'Engineering', label: 'Web, Mobile & Product' },
+  { id: 'Design & Brand', label: 'Brochure Design' },
 ] as const;
 
 function matchesGroup(service: ServiceItem, groupId: string) {
   if (groupId === 'all') return true;
-  if (groupId === 'Engineering') {
-    return ['Software Engineering', 'Web Solutions', 'Mobile Solutions', 'Product Engineering'].includes(
-      service.category
-    ) || service.title.includes('Software') || service.title.includes('Web') || service.title.includes('Mobile') || service.title.includes('Technology');
-  }
-  if (groupId === 'Product & Design') {
-    return ['Design', 'Branding', 'Creative', 'Product'].some((k) =>
-      service.category.toLowerCase().includes(k.toLowerCase()) || service.title.toLowerCase().includes(k.toLowerCase())
-    );
-  }
-  return ['Marketing', 'Media', 'Editing', 'Advertising', 'Solutions'].some((k) =>
-    service.category.toLowerCase().includes(k.toLowerCase()) || service.title.toLowerCase().includes(k.toLowerCase())
-  );
+  return service.category === groupId;
 }
 
 /**
@@ -111,8 +98,7 @@ export function ServicesSection() {
           key={activeGroup}
           variants={staggerContainer}
           initial="hidden"
-          whileInView="visible"
-          viewport={defaultViewport}
+          animate="visible"
           className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
         >
           {visible.map((service) => {

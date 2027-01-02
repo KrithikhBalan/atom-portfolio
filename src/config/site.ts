@@ -27,8 +27,6 @@ export const siteConfig = {
     { label: 'About Us', to: '/about' },
     { label: 'Services', to: '/services' },
     { label: 'Industries', to: '/industries' },
-    { label: 'Technology', to: '/technology' },
-    { label: 'Insights', to: '/insights' },
     { label: 'Careers', to: '/careers' },
   ],
 } as const;

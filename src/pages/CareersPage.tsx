@@ -56,16 +56,16 @@ export function CareersPage() {
   return (
     <>
       <SEO
-        title="Careers"
+        title="Internship Program"
         path="/careers"
-        description="Explore open software engineering, UI/UX design, and mobile development roles at ATOM AI TECH."
+        description="Apply for the 6-month internship program at ATOM AI TECH and gain hands-on experience building websites, web apps, and mobile solutions."
       />
 
       <PageHero
-        eyebrow="CAREERS AT ATOM AI TECH"
-        title="Grow With a Modern"
-        highlight="Technology Startup"
-        description="We value thoughtful builders who care about clean code, intuitive user experiences, and solving real-world problems."
+        eyebrow="INTERNSHIP AT ATOM AI TECH"
+        title="6-Month"
+        highlight="Internship Program"
+        description="Build practical skills on real-world web, mobile, and product projects during our focused 6-month internship."
         breadcrumbs={[{ label: 'Careers' }]}
       />
 
@@ -104,10 +104,10 @@ export function CareersPage() {
       <section className="py-20 bg-alabaster-100 border-t border-alabaster-300">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            eyebrow="OPEN POSITIONS"
-            title="Current Roles &"
-            highlight="Collaborations"
-            description="Don’t see an exact fit? Apply to any role or send your portfolio—we love meeting talented developers and designers."
+            eyebrow="OPEN INTERNSHIP"
+            title="6-Month Intern"
+            highlight="Opportunity"
+            description="We are currently welcoming interns for our 6-month program. Share your details and portfolio or GitHub profile to apply."
           />
 
           <div className="mt-12 space-y-5">

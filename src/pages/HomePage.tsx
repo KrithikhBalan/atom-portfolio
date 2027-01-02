@@ -3,11 +3,7 @@ import { CTABanner } from '@/components/ui/CTABanner';
 import { HeroSection } from '@/components/sections/HeroSection';
 import { IntroSection } from '@/components/sections/IntroSection';
 import { ServicesSection } from '@/components/sections/ServicesSection';
-import { TechnologySection } from '@/components/sections/TechnologySection';
 import { IndustriesSection } from '@/components/sections/IndustriesSection';
-import { WhyChooseUsSection } from '@/components/sections/WhyChooseUsSection';
-import { CustomersSection } from '@/components/sections/CustomersSection';
-import { InsightsSection } from '@/components/sections/InsightsSection';
 import { JoinTeamSection } from '@/components/sections/JoinTeamSection';
 
 export function HomePage() {
@@ -15,22 +11,18 @@ export function HomePage() {
     <>
       <SEO
         path="/"
-        description="ATOM AI TECH designs, engineers, and delivers modern software, AI-enabled platforms, web applications, and mobile products built for lasting business growth."
+        description="ATOM AI TECH designs, engineers, and delivers modern websites, web applications, mobile apps, digital products, and company brochures built for lasting business growth."
       />
       <HeroSection />
       <IntroSection />
       <ServicesSection />
-      <TechnologySection />
       <IndustriesSection />
-      <WhyChooseUsSection />
-      <CustomersSection />
-      <InsightsSection />
       <JoinTeamSection />
       <CTABanner
         eyebrow="START YOUR PROJECT"
         title="Let's build something"
         highlight="remarkable together"
-        description="Have a software idea, website refresh, or AI initiative on your roadmap? Share your goals with ATOM AI TECH and let's plan the right solution."
+        description="Have a website, web app, mobile app, or product idea on your roadmap? Share your goals with ATOM AI TECH and let's plan the right solution."
         primaryLabel="Schedule a Consultation"
         primaryTo="/contact"
         secondaryLabel="Explore Services"

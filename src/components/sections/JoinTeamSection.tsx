@@ -23,18 +23,18 @@ export function JoinTeamSection() {
                 JOIN OUR TEAM
               </p>
               <h2 className="font-heading text-2xl sm:text-3xl font-bold text-ink-900">
-                Build Modern Software With Us
+                6-Month Internship Program
               </h2>
               <p className="mt-2 text-sm text-ink-600 leading-relaxed">
-                We welcome curious engineers, thoughtful UI/UX designers, and creative builders
-                looking to make a meaningful mark at ATOM AI TECH.
+                Looking to gain real-world software experience? Apply for our 6-month internship
+                at ATOM AI TECH and learn directly on live digital products.
               </p>
             </div>
           </div>
 
           <div className="shrink-0">
             <Button variant="primary" size="lg" to="/careers" iconRight={<ArrowRight className="h-4 w-4" />}>
-              View Open Roles
+              Apply for Internship
             </Button>
           </div>
         </motion.div>

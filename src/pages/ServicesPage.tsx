@@ -15,7 +15,6 @@ const categories = [
   { id: 'All', label: 'All Services' },
   { id: 'Engineering', label: 'Engineering' },
   { id: 'Design & Brand', label: 'Design & Brand' },
-  { id: 'Growth & Strategy', label: 'Growth & Strategy' },
 ];
 
 export function ServicesPage() {
